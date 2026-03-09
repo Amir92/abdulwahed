@@ -1,6 +1,7 @@
 "use client"
 
-import { useState, useEffect, useCallback, useSearchParams } from "react"
+import { useState, useEffect, useCallback } from "react"
+import { useSearchParams } from "next/navigation"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
