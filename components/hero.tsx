@@ -421,7 +421,7 @@ function HeroV3() {
       <div className="flex gap-3">
         <a
           href={secondRowBanners[0].href}
-          className="group relative flex-1 overflow-hidden rounded-xl"
+          className="group relative flex-1 h-[100px] overflow-hidden rounded-xl"
         >
           <Image
             src={secondRowBanners[0].image}
@@ -438,7 +438,7 @@ function HeroV3() {
 
         <a
           href={secondRowBanners[1].href}
-          className="group relative flex-1 overflow-hidden rounded-xl"
+          className="group relative flex-1 h-[100px] overflow-hidden rounded-xl"
         >
           <Image
             src={secondRowBanners[1].image}
