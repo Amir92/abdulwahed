@@ -1,5 +1,5 @@
 import { HeaderV2 } from "@/components/header-v2"
-import { HeroV2 } from "@/components/hero-v2"
+import { Hero } from "@/components/hero"
 import { CategoryGrid } from "@/components/category-grid"
 import { FlashDeals } from "@/components/flash-deals"
 import { TopSellers } from "@/components/top-sellers"
@@ -83,7 +83,7 @@ export default function Home2Page() {
 
       <main className="mx-auto max-w-[1440px] px-4 py-4 lg:px-6">
         {/* Hero with side banners */}
-        <HeroV2 />
+        <Hero />
 
         {/* Shop by Category */}
         <CategoryGrid />
