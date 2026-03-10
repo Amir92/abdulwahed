@@ -105,38 +105,27 @@ export function HeaderV2() {
   }, [])
 
   const cartTotal = cartItems.reduce((a, b) => a + b.price, 0)
-  const currentMessage = showEid ? eidMessage : trustMessages[trustIndex]
-  const TrustIcon = currentMessage.icon
+  const regularMessage = trustMessages[trustIndex]
+  const TrustIcon = showEid ? eidMessage.icon : regularMessage.icon
 
   return (
     <>
       {/* === ANIMATED TOP BAR with rotating trust messages === */}
       <div className="bg-brand-gradient text-white animate-gradient overflow-hidden">
         <div className="mx-auto flex max-w-[1440px] items-center justify-center px-4 py-2 lg:px-6">
-          {/* Desktop: show all 4 trust messages spread across */}
-          <div className="hidden items-center justify-center gap-8 lg:flex">
-            {trustMessages.map((msg, i) => {
-              const Icon = msg.icon
-              return (
-                <div key={i} className="flex items-center gap-1.5 text-xs">
-                  <Icon className="h-3.5 w-3.5 flex-shrink-0" />
-                  <span className="font-bold">{msg.text}</span>
-                  <span className="text-white/70">{msg.highlight}</span>
-                </div>
-              )
-            })}
-          </div>
-          {/* Mobile: rotate through messages with slide animation */}
-          <div className="flex items-center gap-2 text-xs font-medium lg:hidden overflow-hidden h-5">
-            <div className={`flex items-center gap-2 transition-all duration-500 ease-in-out ${showEid ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'}`}>
+          {/* Desktop & Mobile: sliding animation between regular messages and EID */}
+          <div className="flex items-center gap-2 text-xs font-medium overflow-hidden h-5">
+            {/* Regular message slide in from left */}
+            <div className={`flex items-center gap-2 transition-all duration-500 ease-in-out whitespace-nowrap ${showEid ? '-translate-x-full opacity-0' : 'translate-x-0 opacity-100'}`}>
               <TrustIcon className="h-3.5 w-3.5 flex-shrink-0" />
-              <span className="font-bold">{currentMessage.text}</span>
-              <span className="text-white/70">{currentMessage.highlight}</span>
+              <span className="font-bold">{trustMessages[trustIndex].text}</span>
+              <span className="text-white/70">{trustMessages[trustIndex].highlight}</span>
             </div>
-            <div className={`flex items-center gap-2 absolute transition-all duration-500 ease-in-out ${!showEid ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'}`}>
+            {/* EID message slide in from right */}
+            <div className={`flex items-center gap-2 absolute transition-all duration-500 ease-in-out whitespace-nowrap ${!showEid ? 'translate-x-full opacity-0' : 'translate-x-0 opacity-100'}`}>
               <TrustIcon className="h-3.5 w-3.5 flex-shrink-0" />
-              <span className="font-bold">{currentMessage.text}</span>
-              <span className="text-white/70">{currentMessage.highlight}</span>
+              <span className="font-bold">{eidMessage.text}</span>
+              <span className="text-white/70">{eidMessage.highlight}</span>
             </div>
           </div>
         </div>
