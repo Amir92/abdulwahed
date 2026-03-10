@@ -1,4 +1,5 @@
 import { HeaderV2 } from "@/components/header-v2"
+import { BottomNav } from "@/components/bottom-nav"
 import { Hero } from "@/components/hero"
 import { CategoryGrid } from "@/components/category-grid"
 import { FlashDeals } from "@/components/flash-deals"
@@ -78,7 +79,7 @@ const airPurifierProducts = [
 
 export default function Home2Page() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-20 md:pb-0">
       <HeaderV2 />
 
       <main className="mx-auto max-w-[1440px] px-4 py-4 lg:px-6">
@@ -153,6 +154,8 @@ export default function Home2Page() {
       </main>
 
       <Footer />
+
+      <BottomNav />
     </div>
   )
 }

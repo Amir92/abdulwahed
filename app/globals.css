@@ -165,6 +165,16 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  /* Safe Area Support for notched devices (iPhone 14+, Android devices) */
+  @supports (padding: max(0px)) {
+    body {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+      padding-top: max(0.5rem, env(safe-area-inset-top));
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+  }
 }
 
 /* Custom animations */
@@ -310,4 +320,54 @@
 /* Tabular nums */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Safe Area Inset Utilities for Mobile */
+.safe-area-inset-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.safe-area-inset-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-area-inset-left {
+  padding-left: env(safe-area-inset-left);
+}
+.safe-area-inset-right {
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 768px) {
+  /* Edge-to-edge display */
+  .edge-to-edge {
+    margin-left: -1rem;
+    margin-right: -1rem;
+  }
+
+  /* Optimize touch targets to 44px minimum */
+  button, a[role="button"], input, select, textarea {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+
+  /* Smooth scrolling on mobile */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Prevent zooming on input focus */
+  input, textarea, select {
+    font-size: 16px;
+  }
+}
+
+/* Prevent text selection on buttons */
+button, [role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Smooth transitions for mobile */
+* {
+  @apply transition-colors duration-200;
 }

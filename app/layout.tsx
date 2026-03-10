@@ -12,6 +12,13 @@ export const metadata: Metadata = {
   title: 'Abdulwahed - Online Shopping KSA',
   description: 'Shop electronics, cameras, home appliances, personal care, and more with fast delivery across Saudi Arabia',
   generator: 'v0.app',
+  viewport: {
+    width: 'device-width',
+    initialScale: 1,
+    maximumScale: 1,
+    userScalable: false,
+    viewportFit: 'cover',
+  },
   icons: {
     icon: [
       {
@@ -37,8 +44,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`font-sans antialiased`}>
+    <html lang="en" className="scroll-smooth">
+      <body className={`font-sans antialiased min-h-screen`} style={{ paddingLeft: 'env(safe-area-inset-left)', paddingRight: 'env(safe-area-inset-right)', paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
         {children}
         <ThemeSwitcher />
         <Analytics />

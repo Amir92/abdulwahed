@@ -87,63 +87,62 @@ export function ProductCard({
       </div>
 
       {/* Content */}
-      <div className="flex flex-1 flex-col p-3">
-        {/* Express Badge */}
+      <div className="flex flex-1 flex-col p-2 md:p-3">
+        {/* Express Badge - hidden on mobile */}
         {expressDelivery && (
-          <div className="mb-2 flex items-center gap-1">
+          <div className="hidden md:flex mb-2 items-center gap-1">
             <Truck className="h-3 w-3 text-primary" />
             <span className="text-xs font-medium text-primary">Express</span>
           </div>
         )}
 
-        {/* Name */}
-        <h3 className="mb-2 line-clamp-2 text-sm font-medium text-foreground transition-colors group-hover:text-primary">
+        {/* Name - single line on mobile */}
+        <h3 className="line-clamp-1 md:line-clamp-2 text-xs md:text-sm font-medium text-foreground transition-colors group-hover:text-primary mb-1 md:mb-2">
           {name}
         </h3>
 
-        {/* Rating with animated stars */}
-        <div className="mb-2 flex items-center gap-1">
+        {/* Rating - compact on mobile */}
+        <div className="mb-1 md:mb-2 flex items-center gap-0.5 md:gap-1">
           <div className="flex">
             {[...Array(5)].map((_, i) => (
               <Star 
                 key={i} 
-                className={`h-3 w-3 transition-all duration-300 ${
+                className={`h-2.5 w-2.5 md:h-3 md:w-3 transition-all duration-300 ${
                   i < Math.floor(rating) 
                     ? 'fill-yellow-400 text-yellow-400' 
                     : 'fill-gray-200 text-gray-200'
                 }`}
-                style={{ animationDelay: `${i * 0.1}s` }}
               />
             ))}
           </div>
-          <span className="text-xs text-muted-foreground">
+          <span className="text-[9px] md:text-xs text-muted-foreground">
             ({reviews})
           </span>
         </div>
 
-        {/* Price with highlight animation */}
+        {/* Price */}
         <div className="mt-auto">
-          <div className="flex items-baseline gap-2">
-            <span className="text-lg font-bold text-foreground transition-colors group-hover:text-primary">
+          <div className="flex items-baseline gap-1 md:gap-2">
+            <span className="text-base md:text-lg font-bold text-foreground transition-colors group-hover:text-primary">
               SAR {price.toFixed(2)}
             </span>
             {discount > 0 && (
-              <span className="animate-pulse rounded bg-red-100 px-1.5 py-0.5 text-xs font-semibold text-red-600">
+              <span className="animate-pulse rounded bg-red-100 px-1 md:px-1.5 py-0.5 text-[9px] md:text-xs font-semibold text-red-600">
                 -{discount}%
               </span>
             )}
           </div>
           {originalPrice && (
-            <span className="text-xs text-muted-foreground line-through">
+            <span className="text-[9px] md:text-xs text-muted-foreground line-through">
               SAR {originalPrice.toFixed(2)}
             </span>
           )}
         </div>
 
-        {/* Spec pills */}
+        {/* Spec pills - hidden on mobile, visible on desktop */}
         {specs && specs.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-1">
-            {specs.map((spec) => (
+          <div className="hidden md:flex mt-2 flex-wrap gap-1">
+            {specs.slice(0, 2).map((spec) => (
               <span key={spec} className="rounded bg-secondary px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
                 {spec}
               </span>
