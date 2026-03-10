@@ -128,6 +128,7 @@ function HeroV1() {
                 fill
                 className="object-cover"
                 priority={index === 0}
+                loading="eager"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
               <div className="absolute inset-0 flex flex-col justify-center px-6 sm:px-10">
@@ -245,6 +246,7 @@ function HeroV2() {
                 fill
                 className="object-cover"
                 priority={index === 0}
+                loading="eager"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
               <div className="absolute inset-0 flex flex-col justify-center px-6 sm:px-10">
@@ -362,6 +364,7 @@ function HeroV3() {
                 fill
                 className="object-cover"
                 priority={index === 0}
+                loading="eager"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
               <div className="absolute inset-0 flex flex-col justify-center px-6 sm:px-10 lg:px-14">
