@@ -16,6 +16,7 @@ const trustMessages = [
   { icon: Truck, text: "Free Shipping", highlight: "on orders over SAR 49" },
   { icon: CreditCard, text: "4 Monthly Installments", highlight: "with Tamara & Tabby" },
   { icon: Award, text: "3 Years Warranty", highlight: "on selected products" },
+  { icon: Award, text: "Special Discount on EID", highlight: "Use code EID10 to get 10% discount" },
 ]
 
 const megaCategories = [
@@ -64,9 +65,12 @@ export function HeaderV2() {
   const [cityOpen, setCityOpen] = useState(false)
   const [selectedCity, setSelectedCity] = useState("Riyadh")
   const [trustIndex, setTrustIndex] = useState(0)
+  const [languageOpen, setLanguageOpen] = useState(false)
+  const [selectedLanguage, setSelectedLanguage] = useState("English")
   const searchRef = useRef<HTMLDivElement>(null)
   const cartRef = useRef<HTMLDivElement>(null)
   const cityRef = useRef<HTMLDivElement>(null)
+  const languageRef = useRef<HTMLDivElement>(null)
 
   /* Rotate trust messages */
   useEffect(() => {
@@ -84,6 +88,7 @@ export function HeaderV2() {
       }
       if (cartRef.current && !cartRef.current.contains(e.target as Node)) setCartOpen(false)
       if (cityRef.current && !cityRef.current.contains(e.target as Node)) setCityOpen(false)
+      if (languageRef.current && !languageRef.current.contains(e.target as Node)) setLanguageOpen(false)
     }
     document.addEventListener("mousedown", handleClickOutside)
     return () => document.removeEventListener("mousedown", handleClickOutside)
@@ -279,6 +284,43 @@ export function HeaderV2() {
                   <p className="text-xs font-bold text-foreground">Orders</p>
                 </div>
               </a>
+
+              {/* Language Switcher */}
+              <div className="relative hidden xl:block" ref={languageRef}>
+                <button
+                  onClick={() => setLanguageOpen(!languageOpen)}
+                  className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 transition-colors hover:bg-secondary"
+                >
+                  <Image src="/images/saudi-flag.png" alt="Language" width={16} height={16} className="h-4 w-4" />
+                  <div className="leading-none">
+                    <p className="text-[10px] text-muted-foreground">Language</p>
+                    <p className="text-xs font-bold text-foreground">العربية</p>
+                  </div>
+                  <ChevronDown className="h-3 w-3 text-muted-foreground" />
+                </button>
+                {languageOpen && (
+                  <div className="absolute right-0 top-full z-50 mt-1 w-40 rounded-xl border border-border bg-card p-1.5 shadow-xl">
+                    <button
+                      onClick={() => { setSelectedLanguage("English"); setLanguageOpen(false) }}
+                      className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${
+                        selectedLanguage === "English" ? "bg-primary/10 font-semibold text-primary" : "text-foreground hover:bg-secondary"
+                      }`}
+                    >
+                      <span>🇬🇧</span>
+                      English
+                    </button>
+                    <button
+                      onClick={() => { setSelectedLanguage("العربية"); setLanguageOpen(false) }}
+                      className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${
+                        selectedLanguage === "العربية" ? "bg-primary/10 font-semibold text-primary" : "text-foreground hover:bg-secondary"
+                      }`}
+                    >
+                      <Image src="/images/saudi-flag.png" alt="Arabic" width={16} height={16} className="h-4 w-4" />
+                      العربية
+                    </button>
+                  </div>
+                )}
+              </div>
 
               <Button variant="ghost" size="icon" className="group relative transition-all hover:scale-105">
                 <Heart className="h-5 w-5 transition-colors group-hover:fill-red-500 group-hover:text-red-500" />
