@@ -16,8 +16,9 @@ const trustMessages = [
   { icon: Truck, text: "Free Shipping", highlight: "on orders over SAR 49" },
   { icon: CreditCard, text: "4 Monthly Installments", highlight: "with Tamara & Tabby" },
   { icon: Award, text: "3 Years Warranty", highlight: "on selected products" },
-  { icon: Award, text: "Special Discount on EID", highlight: "Use code EID10 to get 10% discount" },
 ]
+
+const eidMessage = { icon: Award, text: "Special Discount on EID", highlight: "Use code EID10 to get 10% discount" }
 
 const megaCategories = [
   { name: "Cameras & Photography", icon: Camera, href: "/cameras", count: 284, featured: true },
@@ -65,6 +66,7 @@ export function HeaderV2() {
   const [cityOpen, setCityOpen] = useState(false)
   const [selectedCity, setSelectedCity] = useState("Riyadh")
   const [trustIndex, setTrustIndex] = useState(0)
+  const [showEid, setShowEid] = useState(false)
   const [languageOpen, setLanguageOpen] = useState(false)
   const [selectedLanguage, setSelectedLanguage] = useState("English")
   const searchRef = useRef<HTMLDivElement>(null)
@@ -72,12 +74,20 @@ export function HeaderV2() {
   const cityRef = useRef<HTMLDivElement>(null)
   const languageRef = useRef<HTMLDivElement>(null)
 
-  /* Rotate trust messages */
+  /* Rotate trust messages and toggle EID message */
   useEffect(() => {
     const timer = setInterval(() => {
       setTrustIndex((prev) => (prev + 1) % trustMessages.length)
     }, 3500)
     return () => clearInterval(timer)
+  }, [])
+
+  /* Toggle EID message every 7 seconds (cycles between regular and EID) */
+  useEffect(() => {
+    const eidTimer = setInterval(() => {
+      setShowEid((prev) => !prev)
+    }, 7000)
+    return () => clearInterval(eidTimer)
   }, [])
 
   useEffect(() => {
@@ -95,7 +105,8 @@ export function HeaderV2() {
   }, [])
 
   const cartTotal = cartItems.reduce((a, b) => a + b.price, 0)
-  const TrustIcon = trustMessages[trustIndex].icon
+  const currentMessage = showEid ? eidMessage : trustMessages[trustIndex]
+  const TrustIcon = currentMessage.icon
 
   return (
     <>
@@ -115,11 +126,18 @@ export function HeaderV2() {
               )
             })}
           </div>
-          {/* Mobile: rotate through messages one at a time */}
-          <div className="flex items-center gap-2 text-xs font-medium lg:hidden">
-            <TrustIcon className="h-3.5 w-3.5 flex-shrink-0" />
-            <span className="font-bold">{trustMessages[trustIndex].text}</span>
-            <span className="text-white/70">{trustMessages[trustIndex].highlight}</span>
+          {/* Mobile: rotate through messages with slide animation */}
+          <div className="flex items-center gap-2 text-xs font-medium lg:hidden overflow-hidden h-5">
+            <div className={`flex items-center gap-2 transition-all duration-500 ease-in-out ${showEid ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'}`}>
+              <TrustIcon className="h-3.5 w-3.5 flex-shrink-0" />
+              <span className="font-bold">{currentMessage.text}</span>
+              <span className="text-white/70">{currentMessage.highlight}</span>
+            </div>
+            <div className={`flex items-center gap-2 absolute transition-all duration-500 ease-in-out ${!showEid ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'}`}>
+              <TrustIcon className="h-3.5 w-3.5 flex-shrink-0" />
+              <span className="font-bold">{currentMessage.text}</span>
+              <span className="text-white/70">{currentMessage.highlight}</span>
+            </div>
           </div>
         </div>
       </div>
@@ -291,12 +309,8 @@ export function HeaderV2() {
                   onClick={() => setLanguageOpen(!languageOpen)}
                   className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 transition-colors hover:bg-secondary"
                 >
-                  <Image src="/images/saudi-flag.png" alt="Language" width={16} height={16} className="h-4 w-4" />
-                  <div className="leading-none">
-                    <p className="text-[10px] text-muted-foreground">Language</p>
-                    <p className="text-xs font-bold text-foreground">العربية</p>
-                  </div>
-                  <ChevronDown className="h-3 w-3 text-muted-foreground" />
+                  <Image src="/images/saudi-flag.png" alt="Language" width={18} height={18} className="h-[18px] w-[18px]" />
+                  <span className="text-xs font-bold text-foreground">العربية</span>
                 </button>
                 {languageOpen && (
                   <div className="absolute right-0 top-full z-50 mt-1 w-40 rounded-xl border border-border bg-card p-1.5 shadow-xl">
