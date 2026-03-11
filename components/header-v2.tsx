@@ -28,7 +28,8 @@ const megaCategories = [
 
 const cities = ['Riyadh', 'Jeddah', 'Dammam', 'Makkah', 'Madinah', 'Khobar']
 const searchCategories = ['All Categories', 'Cameras', 'Coffee Machines', 'Vacuum Cleaners', 'Kitchen', 'Personal Care']
-const trendingSearches = ['Canon R6 III', 'Dyson V15', 'DeLonghi Magnifica', 'Airwrap', 'Air Fryer']
+const trendingSearches = ['Canon R6 III', 'Dyson V15', 'DeLonghi Magnifica', 'Airwrap', 'Air Fryer', 'Godox LED']
+const recentSearches = ['Wireless headphones', 'Nikon Z8', 'Vacuum cleaner']
 
 export function HeaderV2() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -80,7 +81,7 @@ export function HeaderV2() {
   return (
     <>
       {/* TOP BAR - Hidden on mobile, only desktop */}
-      <div className="hidden bg-brand-gradient text-white lg:block overflow-hidden">
+      <div className="hidden bg-brand-gradient animate-gradient text-white lg:block overflow-hidden">
         <div className="mx-auto flex max-w-[1440px] items-center justify-center px-6 py-2">
           <div className="flex items-center gap-2 text-xs font-medium overflow-hidden h-5">
             <div className={`flex items-center gap-2 transition-all duration-500 ease-in-out whitespace-nowrap ${showEid ? '-translate-x-full opacity-0' : 'translate-x-0 opacity-100'}`}>
@@ -99,17 +100,35 @@ export function HeaderV2() {
 
       {/* MAIN HEADER - 56px on mobile, sticky search only below on mobile */}
       <header className="sticky top-0 z-50 border-b border-border bg-card shadow-sm">
-        {/* MOBILE HEADER - Logo + Menu (56px) */}
-        <div className="md:hidden px-4 h-14 flex items-center justify-between">
-          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-2 -ml-2" aria-label="Menu">
+        {/* MOBILE HEADER - Logo + Search (56px) */}
+        <div className="md:hidden px-3 h-14 flex items-center gap-2">
+          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-2 -ml-2 flex-shrink-0" aria-label="Menu">
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
-          <a href="/" className="flex-1 flex justify-center">
-            <div className="h-8 relative w-auto">
+          
+          {/* Logo */}
+          <a href="/" className="flex-shrink-0 w-12">
+            <div className="h-7 relative w-full">
               <Image src="/images/aw-logo.png" alt="Abdulwahed" fill className="object-contain" />
             </div>
           </a>
-          <div className="w-10 flex justify-end" />
+          
+          {/* Search Box */}
+          <div className="flex-1 flex items-center" ref={searchRef}>
+            <div className="relative w-full">
+              <input
+                type="text"
+                placeholder="Search..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onFocus={() => setSearchFocused(true)}
+                className="h-9 w-full border border-primary/20 rounded-lg bg-secondary pl-3 pr-9 text-xs outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20"
+              />
+              <button className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+                <Search className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* DESKTOP HEADER */}
@@ -147,10 +166,10 @@ export function HeaderV2() {
           </div>
 
           {/* Search Bar */}
-          <div className="flex-1" ref={searchRef}>
+          <div className="flex-1 relative" ref={searchRef}>
             <div className="relative flex">
               <button onClick={() => setSearchCatOpen(!searchCatOpen)} className="flex items-center gap-1 rounded-l-xl border-2 border-r-0 border-primary/20 bg-secondary px-3 text-xs font-medium hover:bg-secondary/80">
-                {searchCategory === 'All Categories' ? 'All' : searchCategory}
+                {searchCategory}
                 <ChevronDown className="h-3 w-3" />
               </button>
               {searchCatOpen && (
@@ -182,6 +201,50 @@ export function HeaderV2() {
                 <Search className="h-4 w-4" />
               </button>
             </div>
+
+            {/* Desktop Search Dropdown */}
+            {searchFocused && (
+              <div className="absolute left-0 right-0 top-full z-50 mt-1 rounded-2xl border border-border bg-card shadow-2xl p-4">
+                {/* Recent */}
+                <div className="mb-4">
+                  <p className="mb-2 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                    Recent
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {recentSearches.map((r) => (
+                      <button
+                        key={r}
+                        onClick={() => { setSearchQuery(r); setSearchFocused(false) }}
+                        className="rounded-full border border-border px-3 py-1 text-xs font-medium text-foreground hover:border-primary hover:text-primary transition-colors"
+                      >
+                        {r}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Trending */}
+                <div>
+                  <p className="mb-3 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-primary">
+                    Trending
+                  </p>
+                  <div className="grid grid-cols-2 gap-x-6 gap-y-3">
+                    {trendingSearches.map((t, i) => (
+                      <button
+                        key={t}
+                        onClick={() => { setSearchQuery(t); setSearchFocused(false) }}
+                        className="flex items-center gap-3 text-left text-sm text-foreground hover:text-primary transition-colors"
+                      >
+                        <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-white">
+                          {i + 1}
+                        </span>
+                        {t}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Right Actions */}
@@ -221,24 +284,44 @@ export function HeaderV2() {
         </div>
       </header>
 
-      {/* STICKY SEARCH BAR - Mobile only, below header */}
-      <div className="sticky top-14 z-40 md:hidden bg-card border-b border-border px-4 py-3">
-        <div className="flex gap-2" ref={searchRef}>
-          <div className="relative flex-1 flex">
-            <input
-              type="text"
-              placeholder="Search..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              onFocus={() => setSearchFocused(true)}
-              className="h-9 w-full border border-primary/20 rounded-lg bg-secondary px-3 text-xs outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20"
-            />
+      {/* SEARCH SUGGESTIONS - Mobile only, shown when search is focused */}
+      {searchFocused && (
+        <div className="md:hidden fixed top-14 left-0 right-0 z-30 bg-card border-b border-border px-4 py-4 max-h-96 overflow-y-auto shadow-xl">
+          {/* Recent */}
+          <div className="mb-4">
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Recent</p>
+            <div className="flex flex-wrap gap-2">
+              {recentSearches.map((r) => (
+                <button
+                  key={r}
+                  onClick={() => { setSearchQuery(r); setSearchFocused(false) }}
+                  className="rounded-full border border-border px-3 py-1 text-xs font-medium text-foreground hover:border-primary hover:text-primary transition-colors"
+                >
+                  {r}
+                </button>
+              ))}
+            </div>
           </div>
-          <button className="flex items-center justify-center rounded-lg bg-brand-gradient px-3 text-white">
-            <Search className="h-4 w-4" />
-          </button>
+          {/* Trending */}
+          <div>
+            <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-primary">Trending</p>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-3">
+              {trendingSearches.map((t, i) => (
+                <button
+                  key={t}
+                  onClick={() => { setSearchQuery(t); setSearchFocused(false) }}
+                  className="flex items-center gap-2.5 text-left text-sm text-foreground hover:text-primary transition-colors"
+                >
+                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-white">
+                    {i + 1}
+                  </span>
+                  {t}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* MOBILE HAMBURGER MENU - Slides from left */}
       {mobileMenuOpen && (
