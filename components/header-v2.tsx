@@ -81,7 +81,7 @@ export function HeaderV2() {
   return (
     <>
       {/* TOP BAR - Hidden on mobile, only desktop */}
-      <div className="hidden bg-brand-gradient text-white lg:block overflow-hidden">
+      <div className="hidden bg-brand-gradient animate-gradient text-white lg:block overflow-hidden">
         <div className="mx-auto flex max-w-[1440px] items-center justify-center px-6 py-2">
           <div className="flex items-center gap-2 text-xs font-medium overflow-hidden h-5">
             <div className={`flex items-center gap-2 transition-all duration-500 ease-in-out whitespace-nowrap ${showEid ? '-translate-x-full opacity-0' : 'translate-x-0 opacity-100'}`}>
