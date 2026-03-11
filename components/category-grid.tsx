@@ -18,8 +18,73 @@ const categories = [
 export function CategoryGrid() {
   return (
     <section className="py-6">
-      <h2 className="mb-4 text-xl font-bold text-foreground">Shop by Category</h2>
-      <div className="grid grid-cols-5 gap-3 sm:grid-cols-5 md:grid-cols-10">
+      <h2 className="mb-4 px-4 md:px-0 text-xl font-bold text-foreground">Shop by Category</h2>
+      
+      {/* Mobile: Horizontal scrollable carousel (2 rows x 3+ items per row) */}
+      <div className="md:hidden overflow-x-auto -mx-4 px-4 pb-2">
+        <div className="flex gap-2 pb-2">
+          {/* First Row */}
+          <div className="flex gap-2 min-w-max">
+            {categories.slice(0, 5).map((category, index) => (
+              <a
+                key={category.name}
+                href={category.href}
+                className="group flex flex-col items-center gap-2 rounded-xl border border-border bg-card p-3 opacity-0 animate-scale-in transition-all duration-300 hover:border-primary/30 hover:shadow-lg flex-shrink-0 w-24"
+                style={{
+                  animationDelay: `${index * 0.04}s`,
+                  animationFillMode: "forwards",
+                }}
+              >
+                <div className="relative h-16 w-16 overflow-hidden rounded-lg bg-secondary/50">
+                  <Image
+                    src={category.image}
+                    alt={category.name}
+                    fill
+                    className="object-contain p-1 transition-transform duration-300 group-hover:scale-110"
+                  />
+                </div>
+                <div className="text-center">
+                  <span className="block text-[10px] font-semibold leading-tight text-foreground transition-colors duration-300 group-hover:text-primary">
+                    {category.name}
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Second Row */}
+        <div className="flex gap-2 min-w-max pb-2 overflow-x-auto">
+          {categories.slice(5, 10).map((category, index) => (
+            <a
+              key={category.name}
+              href={category.href}
+              className="group flex flex-col items-center gap-2 rounded-xl border border-border bg-card p-3 opacity-0 animate-scale-in transition-all duration-300 hover:border-primary/30 hover:shadow-lg flex-shrink-0 w-24"
+              style={{
+                animationDelay: `${(index + 5) * 0.04}s`,
+                animationFillMode: "forwards",
+              }}
+            >
+              <div className="relative h-16 w-16 overflow-hidden rounded-lg bg-secondary/50">
+                <Image
+                  src={category.image}
+                  alt={category.name}
+                  fill
+                  className="object-contain p-1 transition-transform duration-300 group-hover:scale-110"
+                />
+              </div>
+              <div className="text-center">
+                <span className="block text-[10px] font-semibold leading-tight text-foreground transition-colors duration-300 group-hover:text-primary">
+                  {category.name}
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {/* Desktop: Grid layout (unchanged) */}
+      <div className="hidden md:grid grid-cols-5 md:grid-cols-10 gap-3">
         {categories.map((category, index) => (
           <a
             key={category.name}
