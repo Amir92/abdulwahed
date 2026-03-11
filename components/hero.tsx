@@ -142,15 +142,15 @@ export function Hero() {
         {/* Navigation arrows */}
         <button
           onClick={prevSlide}
-          className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-1.5 md:p-2 shadow-lg transition-all hover:scale-110 hover:bg-white z-10"
+          className="absolute left-1.5 md:left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-1 md:p-2 shadow-lg transition-all hover:scale-110 hover:bg-white z-10"
         >
-          <ChevronLeft className="h-3 w-3 md:h-4 md:w-4 text-foreground" />
+          <ChevronLeft className="h-3.5 w-3.5 md:h-4 md:w-4 text-foreground" />
         </button>
         <button
           onClick={nextSlide}
-          className="absolute right-2 md:right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-1.5 md:p-2 shadow-lg transition-all hover:scale-110 hover:bg-white z-10"
+          className="absolute right-1.5 md:right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-1 md:p-2 shadow-lg transition-all hover:scale-110 hover:bg-white z-10"
         >
-          <ChevronRight className="h-3 w-3 md:h-4 md:w-4 text-foreground" />
+          <ChevronRight className="h-3.5 w-3.5 md:h-4 md:w-4 text-foreground" />
         </button>
 
         {/* Dots */}

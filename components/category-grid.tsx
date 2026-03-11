@@ -18,8 +18,6 @@ const categories = [
 export function CategoryGrid() {
   return (
     <section className="py-6">
-      <h2 className="mb-4 px-4 md:px-0 text-xl font-bold text-foreground">Shop by Category</h2>
-      
       {/* Mobile: Horizontal scrollable carousel (2 rows x 3+ items per row) */}
       <div className="md:hidden overflow-x-auto -mx-4 px-4 pb-2">
         <div className="flex gap-2 pb-2">
