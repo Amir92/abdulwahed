@@ -105,7 +105,9 @@ export function HeaderV2() {
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
           <a href="/" className="flex-1 flex justify-center">
-            <Image src="/images/aw-logo.png" alt="Abdulwahed" width={100} height={32} className="h-8" style={{ width: "auto" }} />
+            <div className="h-8 relative w-auto">
+              <Image src="/images/aw-logo.png" alt="Abdulwahed" fill className="object-contain" />
+            </div>
           </a>
           <div className="w-10 flex justify-end" />
         </div>
@@ -114,7 +116,9 @@ export function HeaderV2() {
         <div className="hidden md:flex items-center gap-4 px-6 py-3 max-w-[1440px] mx-auto">
           {/* Logo */}
           <a href="/" className="flex-shrink-0">
-            <Image src="/images/aw-logo.png" alt="Abdulwahed" width={120} height={40} className="h-10" style={{ width: "auto" }} />
+            <div className="h-10 w-auto relative" style={{ width: "120px" }}>
+              <Image src="/images/aw-logo.png" alt="Abdulwahed" fill className="object-contain" />
+            </div>
           </a>
 
           {/* City Selector */}
