@@ -150,12 +150,12 @@ export function Hero() {
             ))}
           </div>
           {/* Dots - mobile */}
-          <div className="flex justify-center gap-2 mt-2">
+          <div className="flex justify-center gap-1.5 mt-2">
             {slides.map((_, index) => (
-              <button
+              <span
                 key={index}
                 onClick={() => goToSlide(index)}
-                className={`h-2 rounded-full transition-all ${index === currentSlide ? "w-6 bg-primary" : "w-2 bg-border"}`}
+                className={`block rounded-full transition-all cursor-pointer ${index === currentSlide ? "w-5 h-1.5 bg-primary" : "w-1.5 h-1.5 bg-border"}`}
               />
             ))}
           </div>

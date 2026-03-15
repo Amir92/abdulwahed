@@ -122,7 +122,7 @@ export function HeaderV2() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onFocus={() => setSearchFocused(true)}
-                style={{ minHeight: 0, height: '28px' }}
+                style={{ minHeight: 0, height: '34px' }}
                 className="w-full border border-primary/20 rounded-lg bg-secondary pl-3 pr-8 text-xs outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20"
               />
               <button className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
