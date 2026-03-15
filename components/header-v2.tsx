@@ -122,10 +122,10 @@ export function HeaderV2() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onFocus={() => setSearchFocused(true)}
-                className="h-9 w-full border border-primary/20 rounded-lg bg-secondary pl-3 pr-9 text-xs outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20"
+                className="h-7 w-full border border-primary/20 rounded-lg bg-secondary pl-3 pr-9 text-xs outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20"
               />
               <button className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
-                <Search className="h-4 w-4" />
+                <Search className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>

@@ -97,73 +97,94 @@ export function Hero() {
         </div>
       </a>
 
-      {/* Main Carousel - 60% on desktop, 100% on mobile */}
-      <div className="relative w-full md:w-[60%] overflow-hidden rounded-xl shadow-lg flex-shrink-0 h-[200px] md:h-[260px]">
-        <div
-          className="flex transition-transform duration-700 ease-out"
-          style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-        >
-          {slides.map((slide, index) => (
-            <div key={slide.id} className="relative min-w-full h-[200px] md:h-[260px]">
-              <Image
-                src={slide.image}
-                alt={slide.title}
-                fill
-                className="object-cover"
-                priority={index === 0}
-                loading="eager"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
-              <div className="absolute inset-0 flex flex-col justify-center px-4 md:px-6 lg:px-10">
-                <span className="mb-1 md:mb-2 inline-flex w-fit items-center rounded-full bg-white/15 px-2 md:px-3 py-0.5 md:py-1 text-[9px] md:text-[10px] font-bold uppercase tracking-[0.15em] text-white backdrop-blur-sm">
-                  {slide.subtitle}
-                </span>
-                <h2 className="text-base md:text-xl lg:text-2xl font-bold text-white text-balance leading-[1.1]">
-                  {slide.title}
-                </h2>
-                <p className="mt-0.5 md:mt-1 max-w-md text-[11px] md:text-sm text-white/70 leading-relaxed hidden sm:block">{slide.desc}</p>
-                <p className="mt-0.5 md:mt-1 text-[10px] md:text-sm font-bold text-white">{slide.price}</p>
-                <div className="mt-2 md:mt-3">
-                  <Button
-                    asChild
-                    className="bg-white text-foreground text-[10px] md:text-sm px-2 md:px-4 py-1 md:py-2 h-7 md:h-9 transition-all hover:scale-105 hover:bg-white/90 hover:shadow-lg"
-                  >
-                    <a href={slide.href}>
-                      {slide.cta}
-                      <ChevronRight className="ml-1 h-3 w-3" />
-                    </a>
-                  </Button>
+      {/* Main Carousel - 60% on desktop, peek on mobile */}
+      <div className="relative w-full md:w-[60%] flex-shrink-0">
+        {/* Mobile: overflow visible to show peek of next slide */}
+        <div className="md:hidden overflow-hidden rounded-xl shadow-lg">
+          <div
+            className="flex transition-transform duration-700 ease-out"
+            style={{ transform: `translateX(calc(-${currentSlide * 100}% + ${currentSlide > 0 ? '0px' : '0px'}))` }}
+          >
+            {slides.map((slide, index) => (
+              <div key={slide.id} className="relative min-w-[90%] h-[200px] rounded-xl overflow-hidden mr-2 flex-shrink-0">
+                <Image
+                  src={slide.image}
+                  alt={slide.title}
+                  fill
+                  className="object-cover"
+                  priority={index === 0}
+                  loading="eager"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
+                <div className="absolute inset-0 flex flex-col justify-center px-4">
+                  <span className="mb-1 inline-flex w-fit items-center rounded-full bg-white/15 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.15em] text-white backdrop-blur-sm">
+                    {slide.subtitle}
+                  </span>
+                  <h2 className="text-base font-bold text-white text-balance leading-[1.1]">{slide.title}</h2>
+                  <p className="mt-0.5 text-[10px] font-bold text-white">{slide.price}</p>
+                  <div className="mt-2">
+                    <Button asChild className="bg-white text-foreground text-[10px] px-2 py-1 h-7 hover:bg-white/90">
+                      <a href={slide.href}>{slide.cta}<ChevronRight className="ml-1 h-3 w-3" /></a>
+                    </Button>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
-        {/* Navigation arrows */}
-        <button
-          onClick={prevSlide}
-          className="absolute left-1.5 md:left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-1 md:p-2 shadow-lg transition-all hover:scale-110 hover:bg-white z-10"
-        >
-          <ChevronLeft className="h-3.5 w-3.5 md:h-4 md:w-4 text-foreground" />
-        </button>
-        <button
-          onClick={nextSlide}
-          className="absolute right-1.5 md:right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-1 md:p-2 shadow-lg transition-all hover:scale-110 hover:bg-white z-10"
-        >
-          <ChevronRight className="h-3.5 w-3.5 md:h-4 md:w-4 text-foreground" />
-        </button>
+        {/* Desktop: full carousel with arrows and dots */}
+        <div className="hidden md:block relative overflow-hidden rounded-xl shadow-lg h-[260px]">
+          <div
+            className="flex transition-transform duration-700 ease-out"
+            style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+          >
+            {slides.map((slide, index) => (
+              <div key={slide.id} className="relative min-w-full h-[260px]">
+                <Image
+                  src={slide.image}
+                  alt={slide.title}
+                  fill
+                  className="object-cover"
+                  priority={index === 0}
+                  loading="eager"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
+                <div className="absolute inset-0 flex flex-col justify-center px-6 lg:px-10">
+                  <span className="mb-2 inline-flex w-fit items-center rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-white backdrop-blur-sm">
+                    {slide.subtitle}
+                  </span>
+                  <h2 className="text-xl lg:text-2xl font-bold text-white text-balance leading-[1.1]">{slide.title}</h2>
+                  <p className="mt-1 max-w-md text-sm text-white/70 leading-relaxed">{slide.desc}</p>
+                  <p className="mt-1 text-sm font-bold text-white">{slide.price}</p>
+                  <div className="mt-3">
+                    <Button asChild className="bg-white text-foreground text-sm transition-all hover:scale-105 hover:bg-white/90 hover:shadow-lg">
+                      <a href={slide.href}>{slide.cta}<ChevronRight className="ml-1 h-3 w-3" /></a>
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
 
-        {/* Dots */}
-        <div className="absolute bottom-2 md:bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 md:gap-2 z-10">
-          {slides.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => goToSlide(index)}
-              className={`h-1.5 md:h-2 rounded-full transition-all ${
-                index === currentSlide ? "w-5 md:w-6 bg-white" : "w-1.5 md:w-2 bg-white/40 hover:bg-white/60"
-              }`}
-            />
-          ))}
+          {/* Arrows - desktop only */}
+          <button onClick={prevSlide} className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-2 shadow-lg transition-all hover:scale-110 hover:bg-white z-10">
+            <ChevronLeft className="h-4 w-4 text-foreground" />
+          </button>
+          <button onClick={nextSlide} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-2 shadow-lg transition-all hover:scale-110 hover:bg-white z-10">
+            <ChevronRight className="h-4 w-4 text-foreground" />
+          </button>
+
+          {/* Dots - desktop only */}
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2 z-10">
+            {slides.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => goToSlide(index)}
+                className={`h-2 rounded-full transition-all ${index === currentSlide ? "w-6 bg-white" : "w-2 bg-white/40 hover:bg-white/60"}`}
+              />
+            ))}
+          </div>
         </div>
       </div>
 
