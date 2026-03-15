@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, useRef } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
@@ -56,6 +56,8 @@ const sideBanners = [
 export function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0)
   const [isAnimating, setIsAnimating] = useState(false)
+  const touchStartX = useRef<number>(0)
+  const touchEndX = useRef<number>(0)
 
   const goToSlide = useCallback(
     (index: number) => {
@@ -76,6 +78,18 @@ export function Hero() {
 
   const nextSlide = () => goToSlide((currentSlide + 1) % slides.length)
   const prevSlide = () => goToSlide((currentSlide - 1 + slides.length) % slides.length)
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX
+  }
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    touchEndX.current = e.changedTouches[0].clientX
+    const diff = touchStartX.current - touchEndX.current
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) nextSlide()
+      else prevSlide()
+    }
+  }
 
   return (
     <div className="flex flex-col md:flex-row gap-3">
@@ -99,14 +113,18 @@ export function Hero() {
 
       {/* Main Carousel - 60% on desktop, peek on mobile */}
       <div className="relative w-full md:w-[60%] flex-shrink-0">
-        {/* Mobile: overflow visible to show peek of next slide */}
-        <div className="md:hidden overflow-hidden rounded-xl shadow-lg">
+        {/* Mobile: swipeable with peek of next slide and dots */}
+        <div
+          className="md:hidden overflow-hidden rounded-xl shadow-lg"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
           <div
             className="flex transition-transform duration-700 ease-out"
-            style={{ transform: `translateX(calc(-${currentSlide * 100}% + ${currentSlide > 0 ? '0px' : '0px'}))` }}
+            style={{ transform: `translateX(calc(-${currentSlide * 92}% - ${currentSlide * 8}px))` }}
           >
             {slides.map((slide, index) => (
-              <div key={slide.id} className="relative min-w-[90%] h-[200px] rounded-xl overflow-hidden mr-2 flex-shrink-0">
+              <div key={slide.id} className="relative min-w-[92%] h-[190px] rounded-xl overflow-hidden mr-2 flex-shrink-0">
                 <Image
                   src={slide.image}
                   alt={slide.title}
@@ -129,6 +147,16 @@ export function Hero() {
                   </div>
                 </div>
               </div>
+            ))}
+          </div>
+          {/* Dots - mobile */}
+          <div className="flex justify-center gap-2 mt-2">
+            {slides.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => goToSlide(index)}
+                className={`h-2 rounded-full transition-all ${index === currentSlide ? "w-6 bg-primary" : "w-2 bg-border"}`}
+              />
             ))}
           </div>
         </div>
