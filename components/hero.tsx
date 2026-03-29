@@ -86,8 +86,8 @@ export function Hero() {
     touchEndX.current = e.changedTouches[0].clientX
     const diff = touchStartX.current - touchEndX.current
     if (Math.abs(diff) > 50) {
-      if (diff > 0) nextSlide()
-      else prevSlide()
+      if (diff > 0) goToSlide((currentSlide + 1) % slides.length)
+      else goToSlide((currentSlide - 1 + slides.length) % slides.length)
     }
   }
 
@@ -115,7 +115,7 @@ export function Hero() {
       <div className="relative w-full md:w-[60%] flex-shrink-0">
         {/* Mobile: swipeable with peek of next slide and dots */}
         <div
-          className="md:hidden overflow-hidden rounded-xl shadow-lg"
+          className="md:hidden overflow-hidden"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
