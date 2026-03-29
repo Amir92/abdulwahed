@@ -30,7 +30,7 @@ export function CategoryGrid() {
               key={category.name}
               href={category.href}
               className="group flex flex-col items-center gap-1.5 rounded-xl border border-border bg-card p-2.5 flex-shrink-0"
-              style={{ width: 'calc((100vw - 2rem) / 3.4)' }}
+              style={{ width: 'calc((100vw - 2rem) / 3.75)' }}
             >
               <div className="relative w-full aspect-square overflow-hidden rounded-lg bg-secondary/50">
                 <Image
@@ -57,7 +57,7 @@ export function CategoryGrid() {
               key={category.name}
               href={category.href}
               className="group flex flex-col items-center gap-1.5 rounded-xl border border-border bg-card p-2.5 flex-shrink-0"
-              style={{ width: 'calc((100vw - 2rem) / 3.4)' }}
+              style={{ width: 'calc((100vw - 2rem) / 3.75)' }}
             >
               <div className="relative w-full aspect-square overflow-hidden rounded-lg bg-secondary/50">
                 <Image
