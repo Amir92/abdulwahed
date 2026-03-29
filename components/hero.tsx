@@ -56,27 +56,51 @@ const sideBanners = [
 export function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0)
   const [isAnimating, setIsAnimating] = useState(false)
+  const [disableTransition, setDisableTransition] = useState(false)
   const touchStartX = useRef<number>(0)
   const touchEndX = useRef<number>(0)
+
+  // Clone first slide appended at end for infinite loop feel
+  const mobileSlides = [...slides, slides[0]]
 
   const goToSlide = useCallback(
     (index: number) => {
       if (isAnimating) return
       setIsAnimating(true)
+      setDisableTransition(false)
       setCurrentSlide(index)
       setTimeout(() => setIsAnimating(false), 700)
     },
     [isAnimating]
   )
 
+  // After transitioning to the clone (index = slides.length), silently jump to real index 0
+  useEffect(() => {
+    if (currentSlide === slides.length) {
+      const timer = setTimeout(() => {
+        setDisableTransition(true)
+        setCurrentSlide(0)
+      }, 700)
+      return () => clearTimeout(timer)
+    }
+  }, [currentSlide])
+
+  // Re-enable transition after silent jump
+  useEffect(() => {
+    if (disableTransition) {
+      const timer = setTimeout(() => setDisableTransition(false), 50)
+      return () => clearTimeout(timer)
+    }
+  }, [disableTransition])
+
   useEffect(() => {
     const timer = setInterval(() => {
-      goToSlide((currentSlide + 1) % slides.length)
+      setCurrentSlide((prev) => prev + 1)
     }, 5000)
     return () => clearInterval(timer)
-  }, [currentSlide, goToSlide])
+  }, [])
 
-  const nextSlide = () => goToSlide((currentSlide + 1) % slides.length)
+  const nextSlide = () => { if (!isAnimating) { setIsAnimating(true); setCurrentSlide((prev) => prev + 1); setTimeout(() => setIsAnimating(false), 700) } }
   const prevSlide = () => goToSlide((currentSlide - 1 + slides.length) % slides.length)
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -86,8 +110,8 @@ export function Hero() {
     touchEndX.current = e.changedTouches[0].clientX
     const diff = touchStartX.current - touchEndX.current
     if (Math.abs(diff) > 50) {
-      if (diff > 0) goToSlide((currentSlide + 1) % slides.length)
-      else goToSlide((currentSlide - 1 + slides.length) % slides.length)
+      if (diff > 0) nextSlide()
+      else prevSlide()
     }
   }
 
@@ -120,11 +144,11 @@ export function Hero() {
           onTouchEnd={handleTouchEnd}
         >
           <div
-            className="flex transition-transform duration-700 ease-out"
+            className={`flex ${disableTransition ? '' : 'transition-transform duration-700 ease-out'}`}
             style={{ transform: `translateX(calc(-${currentSlide * 92}% - ${currentSlide * 8}px))` }}
           >
-            {slides.map((slide, index) => (
-              <div key={slide.id} className="relative min-w-[92%] h-[190px] rounded-xl overflow-hidden mr-2 flex-shrink-0">
+            {mobileSlides.map((slide, index) => (
+              <div key={`${slide.id}-${index}`} className="relative min-w-[92%] h-[190px] rounded-xl overflow-hidden mr-2 flex-shrink-0">
                 <Image
                   src={slide.image}
                   alt={slide.title}
