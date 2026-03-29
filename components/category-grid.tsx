@@ -23,8 +23,8 @@ export function CategoryGrid() {
         className="md:hidden overflow-x-auto px-4 pb-2"
         style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' } as React.CSSProperties}
       >
-        {/* Each card is 27vw — shows 3 full cards + ~75% of the 4th naturally */}
-        <div className="flex flex-col gap-2" style={{ width: 'calc(27vw * 5 + 0.5rem * 4)' }}>
+        {/* card = (viewport - 32px padding - 24px gaps) / 3.75 → shows 3 full + 75% of 4th */}
+        <div className="flex flex-col gap-2" style={{ width: 'calc(((100vw - 56px) / 3.75) * 5 + 8px * 4)' }}>
           {[categories.slice(0, 5), categories.slice(5, 10)].map((row, rowIndex) => (
             <div key={rowIndex} className="flex gap-2">
               {row.map((category) => (
@@ -32,7 +32,7 @@ export function CategoryGrid() {
                   key={category.name}
                   href={category.href}
                   className="group flex flex-col items-center gap-1.5 rounded-xl border border-border bg-card p-2.5 flex-shrink-0"
-                  style={{ width: '27vw' }}
+                  style={{ width: 'calc((100vw - 56px) / 3.75)' }}
                 >
                   <div className="relative w-full aspect-square overflow-hidden rounded-lg bg-secondary/50">
                     <Image src={category.image} alt={category.name} fill className="object-contain p-1 transition-transform duration-300 group-hover:scale-110" />
