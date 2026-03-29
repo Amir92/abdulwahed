@@ -131,9 +131,14 @@ export function TopSellers() {
       <div
         ref={scrollRef}
         className="scrollbar-hide flex gap-3 overflow-x-auto pb-2"
+        style={{ WebkitOverflowScrolling: 'touch' } as React.CSSProperties}
       >
         {topSellers.map((p) => (
-          <div key={p.rank} className="relative w-[180px] flex-shrink-0 sm:w-[200px]">
+          <div
+            key={p.rank}
+            className="relative flex-shrink-0"
+            style={{ width: 'calc((100vw - 2rem - 1.5rem) / 2.3)' }}
+          >
             {/* Rank badge */}
             <div className="absolute left-2 top-2 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-foreground text-[10px] font-bold text-background">
               {p.rank}
