@@ -18,59 +18,34 @@ const categories = [
 export function CategoryGrid() {
   return (
     <section className="py-6">
-      {/* Mobile: Two native-scroll rows — 4th item peeks to hint scrollability */}
-      <div className="md:hidden space-y-2">
-        {/* Row 1 */}
+      {/* Mobile: single scroll container wrapping both rows so they move together */}
+      <div
+        className="md:hidden overflow-x-auto px-4 pb-2"
+        style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' } as React.CSSProperties}
+      >
+        {/* Fixed-width inner block = 5 cards wide, both rows align perfectly */}
         <div
-          className="flex gap-2 overflow-x-auto px-4 pb-1"
-          style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' }}
+          className="flex flex-col gap-2"
+          style={{ width: 'calc(((100vw - 2rem) / 3.25) * 5 + 0.5rem * 4)' }}
         >
-          {categories.slice(0, 5).map((category, index) => (
-            <a
-              key={category.name}
-              href={category.href}
-              className="group flex flex-col items-center gap-1.5 rounded-xl border border-border bg-card p-2.5 flex-shrink-0"
-              style={{ width: 'calc((100vw - 2rem) / 3.75)' }}
-            >
-              <div className="relative w-full aspect-square overflow-hidden rounded-lg bg-secondary/50">
-                <Image
-                  src={category.image}
-                  alt={category.name}
-                  fill
-                  className="object-contain p-1 transition-transform duration-300 group-hover:scale-110"
-                />
-              </div>
-              <span className="block text-[10px] font-semibold leading-tight text-center text-foreground group-hover:text-primary w-full truncate">
-                {category.name}
-              </span>
-            </a>
-          ))}
-        </div>
-
-        {/* Row 2 */}
-        <div
-          className="flex gap-2 overflow-x-auto px-4 pb-1"
-          style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' }}
-        >
-          {categories.slice(5, 10).map((category, index) => (
-            <a
-              key={category.name}
-              href={category.href}
-              className="group flex flex-col items-center gap-1.5 rounded-xl border border-border bg-card p-2.5 flex-shrink-0"
-              style={{ width: 'calc((100vw - 2rem) / 3.75)' }}
-            >
-              <div className="relative w-full aspect-square overflow-hidden rounded-lg bg-secondary/50">
-                <Image
-                  src={category.image}
-                  alt={category.name}
-                  fill
-                  className="object-contain p-1 transition-transform duration-300 group-hover:scale-110"
-                />
-              </div>
-              <span className="block text-[10px] font-semibold leading-tight text-center text-foreground group-hover:text-primary w-full truncate">
-                {category.name}
-              </span>
-            </a>
+          {[categories.slice(0, 5), categories.slice(5, 10)].map((row, rowIndex) => (
+            <div key={rowIndex} className="flex gap-2">
+              {row.map((category) => (
+                <a
+                  key={category.name}
+                  href={category.href}
+                  className="group flex flex-col items-center gap-1.5 rounded-xl border border-border bg-card p-2.5 flex-shrink-0"
+                  style={{ width: 'calc((100vw - 2rem) / 3.25)' }}
+                >
+                  <div className="relative w-full aspect-square overflow-hidden rounded-lg bg-secondary/50">
+                    <Image src={category.image} alt={category.name} fill className="object-contain p-1 transition-transform duration-300 group-hover:scale-110" />
+                  </div>
+                  <span className="block text-[10px] font-semibold leading-tight text-center text-foreground group-hover:text-primary w-full truncate">
+                    {category.name}
+                  </span>
+                </a>
+              ))}
+            </div>
           ))}
         </div>
       </div>
