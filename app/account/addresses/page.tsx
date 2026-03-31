@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import dynamic from "next/dynamic"
 import { HeaderV2 } from "@/components/header-v2"
 import { BottomNav } from "@/components/bottom-nav"
 import { Footer } from "@/components/footer"
@@ -23,15 +24,18 @@ import {
   Briefcase,
   X,
   Check,
+  Navigation,
+  Info,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
+const MapPicker = dynamic(
+  () => import("@/components/map-picker").then((m) => m.MapPicker),
+  { ssr: false, loading: () => <div className="w-full h-[280px] rounded-xl bg-secondary animate-pulse" /> }
+)
+
 /* ─── Shared ─── */
-const user = {
-  name: "Ahmed Al-Rashidi",
-  tier: "Gold",
-  points: 2340,
-}
+const user = { name: "Ahmed Al-Rashidi", tier: "Gold", points: 2340 }
 
 const navItems = [
   { label: "Dashboard", href: "/account", icon: User },
@@ -45,17 +49,39 @@ const navItems = [
   { label: "Security", href: "/account/security", icon: Shield },
 ]
 
+/* ─── Types ─── */
 type Address = {
   id: number
   label: "Home" | "Work" | "Other"
   name: string
   phone: string
-  line1: string
-  line2?: string
-  city: string
+  // National Address fields (Saudi Arabia mandatory)
+  buildingNo: string
+  streetName: string
+  secondaryNo: string
+  unitNo: string
   district: string
+  city: string
   postalCode: string
+  // Map pin
+  lat: number
+  lng: number
   isDefault: boolean
+}
+
+const emptyForm = {
+  label: "Home" as Address["label"],
+  name: "",
+  phone: "",
+  buildingNo: "",
+  streetName: "",
+  secondaryNo: "",
+  unitNo: "",
+  district: "",
+  city: "",
+  postalCode: "",
+  lat: 24.7136,
+  lng: 46.6753,
 }
 
 const initialAddresses: Address[] = [
@@ -64,11 +90,15 @@ const initialAddresses: Address[] = [
     label: "Home",
     name: "Ahmed Al-Rashidi",
     phone: "+966 55 123 4567",
-    line1: "Villa 12, Street 45",
-    line2: "Al Olaya District",
-    city: "Riyadh",
+    buildingNo: "3452",
+    streetName: "Prince Mohammed bin Abdulaziz",
+    secondaryNo: "6781",
+    unitNo: "12",
     district: "Al Olaya",
+    city: "Riyadh",
     postalCode: "12213",
+    lat: 24.7136,
+    lng: 46.6753,
     isDefault: true,
   },
   {
@@ -76,42 +106,24 @@ const initialAddresses: Address[] = [
     label: "Work",
     name: "Ahmed Al-Rashidi",
     phone: "+966 55 123 4567",
-    line1: "King Fahd Road, Building 7",
-    line2: "Floor 3, Office 301",
-    city: "Riyadh",
+    buildingNo: "7823",
+    streetName: "King Fahd Road",
+    secondaryNo: "4521",
+    unitNo: "301",
     district: "Al Malaz",
+    city: "Riyadh",
     postalCode: "12432",
-    isDefault: false,
-  },
-  {
-    id: 3,
-    label: "Other",
-    name: "Sara Al-Rashidi",
-    phone: "+966 55 987 6543",
-    line1: "Apartment 5B, Block 2",
-    city: "Jeddah",
-    district: "Al Hamra",
-    postalCode: "23435",
+    lat: 24.6748,
+    lng: 46.6942,
     isDefault: false,
   },
 ]
 
-const emptyForm = {
-  label: "Home" as Address["label"],
-  name: "",
-  phone: "",
-  line1: "",
-  line2: "",
-  city: "",
-  district: "",
-  postalCode: "",
-}
-
+/* ─── Sidebar ─── */
 function SidebarNav() {
   return (
     <aside className="hidden lg:block w-64 flex-shrink-0">
       <div className="rounded-2xl border border-border bg-card p-4 sticky top-24">
-        {/* Profile summary */}
         <div className="flex items-center gap-3 pb-4 border-b border-border mb-3">
           <div className="h-11 w-11 rounded-full bg-brand-gradient flex items-center justify-center text-white font-bold text-base flex-shrink-0">
             {user.name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
@@ -123,7 +135,6 @@ function SidebarNav() {
             </span>
           </div>
         </div>
-
         <nav className="space-y-0.5">
           {navItems.map((item) => {
             const Icon = item.icon
@@ -170,8 +181,9 @@ function AddressForm({
 }) {
   const [form, setForm] = useState({ ...emptyForm, ...initial })
   const [errors, setErrors] = useState<Partial<Record<keyof typeof emptyForm, string>>>({})
+  const [locating, setLocating] = useState(false)
 
-  const set = (key: keyof typeof emptyForm, val: string) => {
+  const set = (key: keyof typeof emptyForm, val: string | number) => {
     setForm((f) => ({ ...f, [key]: val }))
     if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }))
   }
@@ -180,22 +192,35 @@ function AddressForm({
     const e: typeof errors = {}
     if (!form.name.trim()) e.name = "Full name is required"
     if (!form.phone.trim()) e.phone = "Phone number is required"
-    if (!form.line1.trim()) e.line1 = "Address line 1 is required"
-    if (!form.city.trim()) e.city = "City is required"
+    if (!form.buildingNo.trim()) e.buildingNo = "Building number is required"
+    if (!form.streetName.trim()) e.streetName = "Street name is required"
+    if (!form.secondaryNo.trim()) e.secondaryNo = "Secondary number is required"
     if (!form.district.trim()) e.district = "District is required"
+    if (!form.city.trim()) e.city = "City is required"
+    if (!form.postalCode.trim()) e.postalCode = "Postal code is required"
     setErrors(e)
     return Object.keys(e).length === 0
   }
 
-  const handleSubmit = () => {
-    if (validate()) onSave(form)
+  const handleGeolocate = () => {
+    if (!navigator.geolocation) return
+    setLocating(true)
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        set("lat", pos.coords.latitude)
+        set("lng", pos.coords.longitude)
+        setLocating(false)
+      },
+      () => setLocating(false)
+    )
   }
 
   const labelIcons = { Home, Work: Briefcase, Other: MapPin }
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 space-y-5">
-      {/* Label selector */}
+    <div className="rounded-2xl border border-border bg-card p-5 space-y-6">
+
+      {/* Address Type */}
       <div>
         <p className="text-sm font-semibold text-foreground mb-2">Address Type</p>
         <div className="flex gap-2">
@@ -220,7 +245,7 @@ function AddressForm({
         </div>
       </div>
 
-      {/* Name & Phone */}
+      {/* Contact Info */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-semibold text-foreground mb-1.5">Full Name *</label>
@@ -246,69 +271,160 @@ function AddressForm({
         </div>
       </div>
 
-      {/* Address lines */}
-      <div>
-        <label className="block text-xs font-semibold text-foreground mb-1.5">Address Line 1 *</label>
-        <input
-          value={form.line1}
-          onChange={(e) => set("line1", e.target.value)}
-          placeholder="Street, building, villa number"
-          style={{ minHeight: 0 }}
-          className={`w-full rounded-xl border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${errors.line1 ? "border-red-400" : "border-border"}`}
-        />
-        {errors.line1 && <p className="text-[11px] text-red-500 mt-1">{errors.line1}</p>}
-      </div>
-      <div>
-        <label className="block text-xs font-semibold text-foreground mb-1.5">Address Line 2 <span className="font-normal text-muted-foreground">(Optional)</span></label>
-        <input
-          value={form.line2}
-          onChange={(e) => set("line2", e.target.value)}
-          placeholder="Floor, apartment, additional info"
-          style={{ minHeight: 0 }}
-          className="w-full rounded-xl border border-border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20"
-        />
+      {/* National Address Section */}
+      <div className="space-y-3">
+        <div className="flex items-center gap-2">
+          <p className="text-sm font-bold text-foreground">National Address</p>
+          <span className="rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-600">Required in KSA</span>
+          <a
+            href="https://www.spa.gov.sa"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-auto flex items-center gap-1 text-[11px] text-primary hover:underline"
+          >
+            <Info className="h-3 w-3" /> What is National Address?
+          </a>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          The Saudi National Address is a standardized addressing system required for all deliveries in the Kingdom.
+        </p>
+
+        {/* Row 1: Building No + Street Name */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs font-semibold text-foreground mb-1.5">
+              Building Number *
+              <span className="font-normal text-muted-foreground ml-1">(4 digits)</span>
+            </label>
+            <input
+              value={form.buildingNo}
+              onChange={(e) => set("buildingNo", e.target.value.replace(/\D/g, "").slice(0, 4))}
+              placeholder="e.g. 3452"
+              maxLength={4}
+              style={{ minHeight: 0 }}
+              className={`w-full rounded-xl border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${errors.buildingNo ? "border-red-400" : "border-border"}`}
+            />
+            {errors.buildingNo && <p className="text-[11px] text-red-500 mt-1">{errors.buildingNo}</p>}
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-foreground mb-1.5">Street Name *</label>
+            <input
+              value={form.streetName}
+              onChange={(e) => set("streetName", e.target.value)}
+              placeholder="e.g. King Fahd Road"
+              style={{ minHeight: 0 }}
+              className={`w-full rounded-xl border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${errors.streetName ? "border-red-400" : "border-border"}`}
+            />
+            {errors.streetName && <p className="text-[11px] text-red-500 mt-1">{errors.streetName}</p>}
+          </div>
+        </div>
+
+        {/* Row 2: Secondary No + Unit No */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs font-semibold text-foreground mb-1.5">
+              Secondary Number *
+              <span className="font-normal text-muted-foreground ml-1">(4 digits)</span>
+            </label>
+            <input
+              value={form.secondaryNo}
+              onChange={(e) => set("secondaryNo", e.target.value.replace(/\D/g, "").slice(0, 4))}
+              placeholder="e.g. 6781"
+              maxLength={4}
+              style={{ minHeight: 0 }}
+              className={`w-full rounded-xl border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${errors.secondaryNo ? "border-red-400" : "border-border"}`}
+            />
+            {errors.secondaryNo && <p className="text-[11px] text-red-500 mt-1">{errors.secondaryNo}</p>}
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-foreground mb-1.5">
+              Unit Number
+              <span className="font-normal text-muted-foreground ml-1">(Optional)</span>
+            </label>
+            <input
+              value={form.unitNo}
+              onChange={(e) => set("unitNo", e.target.value)}
+              placeholder="e.g. Apt 5, Office 301"
+              style={{ minHeight: 0 }}
+              className="w-full rounded-xl border border-border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20"
+            />
+          </div>
+        </div>
+
+        {/* Row 3: District + City + Postal Code */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label className="block text-xs font-semibold text-foreground mb-1.5">District *</label>
+            <input
+              value={form.district}
+              onChange={(e) => set("district", e.target.value)}
+              placeholder="e.g. Al Olaya"
+              style={{ minHeight: 0 }}
+              className={`w-full rounded-xl border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${errors.district ? "border-red-400" : "border-border"}`}
+            />
+            {errors.district && <p className="text-[11px] text-red-500 mt-1">{errors.district}</p>}
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-foreground mb-1.5">City *</label>
+            <input
+              value={form.city}
+              onChange={(e) => set("city", e.target.value)}
+              placeholder="e.g. Riyadh"
+              style={{ minHeight: 0 }}
+              className={`w-full rounded-xl border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${errors.city ? "border-red-400" : "border-border"}`}
+            />
+            {errors.city && <p className="text-[11px] text-red-500 mt-1">{errors.city}</p>}
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-foreground mb-1.5">
+              Postal Code *
+              <span className="font-normal text-muted-foreground ml-1">(5 digits)</span>
+            </label>
+            <input
+              value={form.postalCode}
+              onChange={(e) => set("postalCode", e.target.value.replace(/\D/g, "").slice(0, 5))}
+              placeholder="e.g. 12213"
+              maxLength={5}
+              style={{ minHeight: 0 }}
+              className={`w-full rounded-xl border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${errors.postalCode ? "border-red-400" : "border-border"}`}
+            />
+            {errors.postalCode && <p className="text-[11px] text-red-500 mt-1">{errors.postalCode}</p>}
+          </div>
+        </div>
       </div>
 
-      {/* City, District, Postal */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div>
-          <label className="block text-xs font-semibold text-foreground mb-1.5">City *</label>
-          <input
-            value={form.city}
-            onChange={(e) => set("city", e.target.value)}
-            placeholder="e.g. Riyadh"
+      {/* Map Picker */}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <p className="text-sm font-bold text-foreground">Pin Location on Map</p>
+          <button
+            onClick={handleGeolocate}
             style={{ minHeight: 0 }}
-            className={`w-full rounded-xl border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${errors.city ? "border-red-400" : "border-border"}`}
-          />
-          {errors.city && <p className="text-[11px] text-red-500 mt-1">{errors.city}</p>}
+            disabled={locating}
+            className="flex items-center gap-1.5 rounded-xl border border-primary/30 bg-primary/5 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/10 transition-colors disabled:opacity-50"
+          >
+            <Navigation className={`h-3.5 w-3.5 ${locating ? "animate-pulse" : ""}`} />
+            {locating ? "Locating..." : "Use My Location"}
+          </button>
         </div>
-        <div>
-          <label className="block text-xs font-semibold text-foreground mb-1.5">District *</label>
-          <input
-            value={form.district}
-            onChange={(e) => set("district", e.target.value)}
-            placeholder="e.g. Al Olaya"
-            style={{ minHeight: 0 }}
-            className={`w-full rounded-xl border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${errors.district ? "border-red-400" : "border-border"}`}
-          />
-          {errors.district && <p className="text-[11px] text-red-500 mt-1">{errors.district}</p>}
-        </div>
-        <div>
-          <label className="block text-xs font-semibold text-foreground mb-1.5">Postal Code <span className="font-normal text-muted-foreground">(Optional)</span></label>
-          <input
-            value={form.postalCode}
-            onChange={(e) => set("postalCode", e.target.value)}
-            placeholder="e.g. 12213"
-            style={{ minHeight: 0 }}
-            className="w-full rounded-xl border border-border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20"
-          />
+        <p className="text-xs text-muted-foreground">Drag the pin or click on the map to set your exact delivery location.</p>
+        <MapPicker
+          lat={form.lat}
+          lng={form.lng}
+          onChange={(lat, lng) => { set("lat", lat); set("lng", lng) }}
+        />
+        <div className="flex items-center gap-2 rounded-xl bg-secondary px-3 py-2">
+          <MapPin className="h-3.5 w-3.5 text-muted-foreground flex-shrink-0" />
+          <span className="text-xs text-muted-foreground font-mono">
+            {form.lat.toFixed(6)}, {form.lng.toFixed(6)}
+          </span>
         </div>
       </div>
 
       {/* Actions */}
       <div className="flex gap-3 pt-1">
         <Button
-          onClick={handleSubmit}
+          onClick={() => { if (validate()) onSave(form) }}
           className="flex-1 h-11 rounded-xl bg-brand-gradient text-white font-bold hover:opacity-90 transition-opacity"
         >
           <Check className="h-4 w-4 mr-1.5" />
@@ -344,14 +460,12 @@ function AddressCard({
 
   return (
     <div className={`relative rounded-2xl border-2 bg-card p-4 transition-all ${address.isDefault ? "border-primary" : "border-border"}`}>
-      {/* Default badge */}
       {address.isDefault && (
         <span className="absolute right-4 top-4 flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold text-primary">
           <CheckCircle2 className="h-3 w-3" /> Default
         </span>
       )}
 
-      {/* Label */}
       <div className="flex items-center gap-2 mb-3">
         <div className={`flex h-8 w-8 items-center justify-center rounded-xl ${address.isDefault ? "bg-primary/10" : "bg-secondary"}`}>
           <Icon className={`h-4 w-4 ${address.isDefault ? "text-primary" : "text-muted-foreground"}`} />
@@ -359,19 +473,20 @@ function AddressCard({
         <span className="text-sm font-bold text-foreground">{address.label}</span>
       </div>
 
-      {/* Address details */}
-      <div className="space-y-0.5 mb-4">
+      <div className="space-y-0.5 mb-3">
         <p className="text-sm font-semibold text-foreground">{address.name}</p>
         <p className="text-xs text-muted-foreground">{address.phone}</p>
-        <p className="text-xs text-muted-foreground mt-1">{address.line1}</p>
-        {address.line2 && <p className="text-xs text-muted-foreground">{address.line2}</p>}
+        <p className="text-xs text-muted-foreground mt-1">
+          {address.buildingNo} {address.streetName}
+        </p>
         <p className="text-xs text-muted-foreground">
-          {address.district}, {address.city}
-          {address.postalCode && ` ${address.postalCode}`}
+          {address.district}, {address.city} {address.postalCode}
+        </p>
+        <p className="text-[11px] text-muted-foreground mt-1 font-mono">
+          NA: {address.buildingNo} {address.secondaryNo} {address.postalCode}
         </p>
       </div>
 
-      {/* Actions */}
       <div className="flex items-center gap-2 flex-wrap">
         {!address.isDefault && (
           <button
@@ -439,9 +554,7 @@ export default function AddressesPage() {
   }
 
   const handleSetDefault = (id: number) => {
-    setAddresses((prev) =>
-      prev.map((a) => ({ ...a, isDefault: a.id === id }))
-    )
+    setAddresses((prev) => prev.map((a) => ({ ...a, isDefault: a.id === id })))
   }
 
   return (
@@ -449,7 +562,6 @@ export default function AddressesPage() {
       <HeaderV2 />
 
       <main className="mx-auto max-w-6xl px-4 py-6 pb-24 md:pb-10">
-        {/* Breadcrumb */}
         <nav className="mb-6 flex items-center gap-1.5 text-xs text-muted-foreground">
           <a href="/" className="hover:text-primary transition-colors">Home</a>
           <ChevronRight className="h-3 w-3" />
@@ -463,7 +575,6 @@ export default function AddressesPage() {
 
           <div className="flex-1 min-w-0 space-y-5">
 
-            {/* Header row */}
             <div className="flex items-center justify-between">
               <div>
                 <h1 className="text-xl font-bold text-foreground">Saved Addresses</h1>
@@ -480,7 +591,6 @@ export default function AddressesPage() {
               )}
             </div>
 
-            {/* Saved success toast */}
             {savedMsg && (
               <div className="flex items-center gap-2 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700">
                 <CheckCircle2 className="h-4 w-4 flex-shrink-0" />
@@ -488,7 +598,6 @@ export default function AddressesPage() {
               </div>
             )}
 
-            {/* Add / Edit form */}
             {(mode === "add" || mode === "edit") && (
               <div>
                 <h2 className="text-base font-bold text-foreground mb-3">
@@ -501,11 +610,15 @@ export default function AddressesPage() {
                           label: editingAddress.label,
                           name: editingAddress.name,
                           phone: editingAddress.phone,
-                          line1: editingAddress.line1,
-                          line2: editingAddress.line2 ?? "",
-                          city: editingAddress.city,
+                          buildingNo: editingAddress.buildingNo,
+                          streetName: editingAddress.streetName,
+                          secondaryNo: editingAddress.secondaryNo,
+                          unitNo: editingAddress.unitNo,
                           district: editingAddress.district,
+                          city: editingAddress.city,
                           postalCode: editingAddress.postalCode,
+                          lat: editingAddress.lat,
+                          lng: editingAddress.lng,
                         }
                       : undefined
                   }
@@ -515,7 +628,6 @@ export default function AddressesPage() {
               </div>
             )}
 
-            {/* Address list */}
             {mode === "list" && (
               <>
                 {addresses.length === 0 ? (
@@ -540,7 +652,7 @@ export default function AddressesPage() {
                         {deleteConfirmId === address.id ? (
                           <div className="rounded-2xl border-2 border-red-200 bg-red-50 p-5 space-y-3">
                             <p className="text-sm font-semibold text-red-700">Delete this address?</p>
-                            <p className="text-xs text-red-500">{address.line1}, {address.city}</p>
+                            <p className="text-xs text-red-500">{address.streetName}, {address.city}</p>
                             <div className="flex gap-2">
                               <Button
                                 onClick={() => handleDelete(address.id)}
@@ -568,7 +680,6 @@ export default function AddressesPage() {
                       </div>
                     ))}
 
-                    {/* Add another tile */}
                     <button
                       onClick={() => setMode("add")}
                       style={{ minHeight: 0 }}
@@ -581,7 +692,6 @@ export default function AddressesPage() {
                 )}
               </>
             )}
-
           </div>
         </div>
       </main>
