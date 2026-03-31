@@ -210,51 +210,27 @@ function AddressForm({
       if (addr.city)       next.city        = addr.city
       if (addr.postalCode) next.postalCode  = addr.postalCode
       if (addr.buildingNo) next.buildingNo  = addr.buildingNo
-      // Auto-compose short code from what we have
-      const bNo   = addr.buildingNo  || f.buildingNo
-      const secNo = f.secondaryNo
-      const post  = addr.postalCode  || f.postalCode
-      if (bNo || secNo || post) {
-        next.shortCode = [bNo, secNo, post].filter(Boolean).join(" ")
-      }
       return next
     })
   }
 
-  // When short code is typed manually, try to parse it into parts
-  const handleShortCode = (val: string) => {
-    const clean = val.replace(/[^\d\s]/g, "")
-    set("shortCode", clean)
-    const parts = clean.trim().split(/\s+/)
-    if (parts.length >= 1 && parts[0]) set("buildingNo",  parts[0].slice(0, 4))
-    if (parts.length >= 2 && parts[1]) set("secondaryNo", parts[1].slice(0, 4))
-    if (parts.length >= 3 && parts[2]) set("postalCode",  parts[2].slice(0, 5))
-  }
-
-  // When individual national address fields change, sync the short code
+  // Individual national address field change — just update the field, no short code sync
   const setNAField = (key: "buildingNo" | "secondaryNo" | "postalCode", val: string) => {
-    setForm((f) => {
-      const next = { ...f, [key]: val, mapSynced: false }
-      next.shortCode = [
-        key === "buildingNo"  ? val : f.buildingNo,
-        key === "secondaryNo" ? val : f.secondaryNo,
-        key === "postalCode"  ? val : f.postalCode,
-      ].filter(Boolean).join(" ")
-      return next
-    })
+    setForm((f) => ({ ...f, [key]: val, mapSynced: false }))
     if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }))
   }
 
   const validate = () => {
     const e: typeof errors = {}
-    if (!form.name.trim())       e.name        = "Full name is required"
-    if (!form.phone.trim())      e.phone       = "Phone number is required"
-    if (!form.buildingNo.trim()) e.buildingNo  = "Building number is required"
-    if (!form.streetName.trim()) e.streetName  = "Street name is required"
+    if (!form.name.trim())        e.name        = "Full name is required"
+    if (!form.phone.trim())       e.phone       = "Phone number is required"
+    if (!form.shortCode.trim())   e.shortCode   = "National address short code is required"
+    if (!form.buildingNo.trim())  e.buildingNo  = "Building number is required"
+    if (!form.streetName.trim())  e.streetName  = "Street name is required"
     if (!form.secondaryNo.trim()) e.secondaryNo = "Secondary number is required"
-    if (!form.district.trim())   e.district    = "District is required"
-    if (!form.city.trim())       e.city        = "City is required"
-    if (!form.postalCode.trim()) e.postalCode  = "Postal code is required"
+    if (!form.district.trim())    e.district    = "District is required"
+    if (!form.city.trim())        e.city        = "City is required"
+    if (!form.postalCode.trim())  e.postalCode  = "Postal code is required"
     setErrors(e)
     return Object.keys(e).length === 0
   }
@@ -381,29 +357,32 @@ function AddressForm({
 
       {/* ── 4. National Address Short Code ── */}
       <div>
-        <label className="block text-xs font-semibold text-foreground mb-1">
-          National Address Short Code
-          <span className="font-normal text-muted-foreground ml-1">— auto-filled from map or enter manually</span>
-        </label>
-        <p className="text-[11px] text-muted-foreground mb-2">
-          Format: Building No (4) + Secondary No (4) + Postal Code (5), e.g. <span className="font-mono font-semibold">3452 6781 12213</span>
-        </p>
-        <div className="relative">
-          <input
-            value={form.shortCode}
-            onChange={(e) => handleShortCode(e.target.value)}
-            placeholder="e.g. 3452 6781 12213"
-            style={{ minHeight: 0 }}
-            className={`w-full rounded-xl border px-3 py-2.5 text-sm font-mono bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 pr-24 ${
-              form.mapSynced ? "border-green-400 bg-green-50/30" : "border-border"
-            }`}
-          />
-          {form.mapSynced && (
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 text-[10px] font-semibold text-green-600">
-              <MapPinned className="h-3 w-3" /> from map
-            </span>
-          )}
+        <div className="flex items-center justify-between mb-1">
+          <label className="text-xs font-semibold text-foreground">
+            National Address Short Code *
+          </label>
+          <a
+            href="https://splonline.com.sa/en/national-address-1/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[11px] text-primary hover:underline"
+          >
+            Find your code on splonline.com.sa
+          </a>
         </div>
+        <p className="text-[11px] text-muted-foreground mb-2">
+          This is your unique address code issued by Saudi Post — you can find it at splonline.com.sa.
+        </p>
+        <input
+          value={form.shortCode}
+          onChange={(e) => set("shortCode", e.target.value)}
+          placeholder="e.g. RYNE6846"
+          style={{ minHeight: 0 }}
+          className={`w-full rounded-xl border px-3 py-2.5 text-sm font-mono bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${
+            errors.shortCode ? "border-red-400" : "border-border"
+          }`}
+        />
+        {errors.shortCode && <p className="text-[11px] text-red-500 mt-1">{errors.shortCode}</p>}
       </div>
 
       {/* ── 5. National Address Fields ── */}
