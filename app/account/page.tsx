@@ -77,7 +77,7 @@ const menuSections = [
     title: "My Orders",
     items: [
       { label: "Order History", icon: ShoppingBag, href: "/account/orders", badge: null },
-      { label: "Returns & Refunds", icon: RotateCcw, href: "#", badge: null },
+      { label: "Returns & Refunds", icon: RotateCcw, href: "/account/returns", badge: null },
       { label: "Reviews", icon: Star, href: "#", badge: "2 pending" },
     ],
   },

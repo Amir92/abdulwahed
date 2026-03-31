@@ -34,7 +34,7 @@ const menuSections = [
     title: "My Orders",
     items: [
       { label: "Order History", icon: ShoppingBag, href: "/account/orders" },
-      { label: "Returns & Refunds", icon: RotateCcw, href: "#" },
+      { label: "Returns & Refunds", icon: RotateCcw, href: "/account/returns" },
     ],
   },
   {
