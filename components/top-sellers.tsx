@@ -128,9 +128,10 @@ export function TopSellers() {
           </button>
         </div>
       </div>
+      {/* Mobile: horizontal scroll, 3rd card peeks ~70% */}
       <div
         ref={scrollRef}
-        className="scrollbar-hide flex gap-3 overflow-x-auto pb-2"
+        className="md:hidden scrollbar-hide flex gap-3 overflow-x-auto pb-2"
         style={{ WebkitOverflowScrolling: 'touch' } as React.CSSProperties}
       >
         {topSellers.map((p) => (
@@ -139,7 +140,30 @@ export function TopSellers() {
             className="relative flex-shrink-0"
             style={{ width: 'calc((100vw - 2rem - 1.5rem) / 2.3)' }}
           >
-            {/* Rank badge */}
+            <div className="absolute left-2 top-2 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-foreground text-[10px] font-bold text-background">
+              {p.rank}
+            </div>
+            <ProductCard
+              name={p.name}
+              price={p.price}
+              originalPrice={p.originalPrice}
+              rating={p.rating}
+              reviews={p.reviews}
+              image={p.image}
+              badge={p.badge}
+            />
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop: same grid layout as other product sections */}
+      <div className="hidden md:grid grid-cols-4 gap-3 lg:grid-cols-5 xl:grid-cols-6">
+        {topSellers.map((p, index) => (
+          <div
+            key={p.rank}
+            className="relative opacity-0 animate-slide-up"
+            style={{ animationDelay: `${index * 0.05}s`, animationFillMode: 'forwards' }}
+          >
             <div className="absolute left-2 top-2 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-foreground text-[10px] font-bold text-background">
               {p.rank}
             </div>
