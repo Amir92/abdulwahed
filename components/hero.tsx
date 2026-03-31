@@ -69,18 +69,18 @@ export function Hero() {
       setIsAnimating(true)
       setDisableTransition(false)
       setCurrentSlide(index)
-      setTimeout(() => setIsAnimating(false), 500)
+      setTimeout(() => setIsAnimating(false), 300)
     },
     [isAnimating]
   )
 
-  // After transitioning to the clone (index = slides.length), silently snap back to index 0
+  // After transitioning to the clone, silently snap back to index 0
   useEffect(() => {
     if (currentSlide === slides.length) {
       const timer = setTimeout(() => {
         setDisableTransition(true)
         setCurrentSlide(0)
-      }, 500)
+      }, 310)
       return () => clearTimeout(timer)
     }
   }, [currentSlide])
@@ -88,7 +88,7 @@ export function Hero() {
   // Re-enable transition after silent snap
   useEffect(() => {
     if (disableTransition) {
-      const timer = setTimeout(() => setDisableTransition(false), 20)
+      const timer = setTimeout(() => setDisableTransition(false), 10)
       return () => clearTimeout(timer)
     }
   }, [disableTransition])
@@ -100,7 +100,7 @@ export function Hero() {
     return () => clearInterval(timer)
   }, [])
 
-  const nextSlide = () => { if (!isAnimating) { setIsAnimating(true); setCurrentSlide((prev) => prev + 1); setTimeout(() => setIsAnimating(false), 500) } }
+  const nextSlide = () => { if (!isAnimating) { setIsAnimating(true); setCurrentSlide((prev) => prev + 1); setTimeout(() => setIsAnimating(false), 300) } }
   const prevSlide = () => goToSlide((currentSlide - 1 + slides.length) % slides.length)
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -144,7 +144,7 @@ export function Hero() {
           onTouchEnd={handleTouchEnd}
         >
           <div
-            className={`flex ${disableTransition ? '' : 'transition-transform duration-500 ease-out'}`}
+            className={`flex ${disableTransition ? '' : 'transition-transform duration-300 ease-out'}`}
             style={{ transform: `translateX(calc(-${currentSlide * 92}% - ${currentSlide * 8}px))` }}
           >
             {mobileSlides.map((slide, index) => (
