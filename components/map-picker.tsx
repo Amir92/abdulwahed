@@ -2,23 +2,54 @@
 
 import { useEffect, useRef } from "react"
 
+interface GeocodedAddress {
+  streetName: string
+  district: string
+  city: string
+  postalCode: string
+  buildingNo: string
+  secondaryNo: string
+}
+
 interface MapPickerProps {
   lat: number
   lng: number
   onChange: (lat: number, lng: number) => void
+  onGeocode?: (address: Partial<GeocodedAddress>) => void
 }
 
-export function MapPicker({ lat, lng, onChange }: MapPickerProps) {
+export function MapPicker({ lat, lng, onChange, onGeocode }: MapPickerProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<any>(null)
   const markerRef = useRef<any>(null)
 
+  const reverseGeocode = async (lat: number, lng: number) => {
+    if (!onGeocode) return
+    try {
+      const res = await fetch(
+        `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&addressdetails=1`,
+        { headers: { "Accept-Language": "en" } }
+      )
+      const data = await res.json()
+      const addr = data.address || {}
+      onGeocode({
+        streetName: addr.road || addr.street || "",
+        district: addr.suburb || addr.neighbourhood || addr.quarter || addr.district || "",
+        city: addr.city || addr.town || addr.village || addr.county || "",
+        postalCode: addr.postcode ? addr.postcode.replace(/\D/g, "").slice(0, 5) : "",
+        buildingNo: addr.house_number || "",
+        secondaryNo: "",
+      })
+    } catch {
+      // silently fail — user can still fill manually
+    }
+  }
+
   useEffect(() => {
     if (typeof window === "undefined" || !containerRef.current) return
-    if (mapRef.current) return // already initialized
+    if (mapRef.current) return
 
     import("leaflet").then((L) => {
-      // Fix default icon paths broken by webpack
       delete (L.Icon.Default.prototype as any)._getIconUrl
       L.Icon.Default.mergeOptions({
         iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
@@ -38,18 +69,19 @@ export function MapPicker({ lat, lng, onChange }: MapPickerProps) {
       marker.on("dragend", () => {
         const pos = marker.getLatLng()
         onChange(pos.lat, pos.lng)
+        reverseGeocode(pos.lat, pos.lng)
       })
 
       map.on("click", (e: any) => {
         marker.setLatLng(e.latlng)
         onChange(e.latlng.lat, e.latlng.lng)
+        reverseGeocode(e.latlng.lat, e.latlng.lng)
       })
 
       mapRef.current = map
       markerRef.current = marker
     })
 
-    // Load Leaflet CSS
     const link = document.createElement("link")
     link.rel = "stylesheet"
     link.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -64,7 +96,6 @@ export function MapPicker({ lat, lng, onChange }: MapPickerProps) {
     }
   }, [])
 
-  // Update marker when lat/lng props change externally
   useEffect(() => {
     if (markerRef.current && mapRef.current) {
       markerRef.current.setLatLng([lat, lng])
@@ -76,7 +107,7 @@ export function MapPicker({ lat, lng, onChange }: MapPickerProps) {
     <div
       ref={containerRef}
       className="w-full rounded-xl overflow-hidden border border-border"
-      style={{ height: "280px" }}
+      style={{ height: "300px" }}
     />
   )
 }

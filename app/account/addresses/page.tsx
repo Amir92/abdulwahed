@@ -25,7 +25,8 @@ import {
   X,
   Check,
   Navigation,
-  Info,
+  MapPinned,
+  RefreshCw,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -73,6 +74,7 @@ const emptyForm = {
   label: "Home" as Address["label"],
   name: "",
   phone: "",
+  shortCode: "",      // e.g. "3452 6781 12213" — National Address short code
   buildingNo: "",
   streetName: "",
   secondaryNo: "",
@@ -82,6 +84,7 @@ const emptyForm = {
   postalCode: "",
   lat: 24.7136,
   lng: 46.6753,
+  mapSynced: false,   // true when fields were last filled from map
 }
 
 const initialAddresses: Address[] = [
@@ -182,22 +185,76 @@ function AddressForm({
   const [form, setForm] = useState({ ...emptyForm, ...initial })
   const [errors, setErrors] = useState<Partial<Record<keyof typeof emptyForm, string>>>({})
   const [locating, setLocating] = useState(false)
+  const [geocoding, setGeocoding] = useState(false)
 
-  const set = (key: keyof typeof emptyForm, val: string | number) => {
-    setForm((f) => ({ ...f, [key]: val }))
+  const set = (key: keyof typeof emptyForm, val: string | number | boolean, fromMap = false) => {
+    setForm((f) => ({
+      ...f,
+      [key]: val,
+      // if user manually edits a field that was synced, mark as un-synced
+      mapSynced: fromMap ? f.mapSynced : false,
+    }))
+    if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }))
+  }
+
+  // Called when map returns geocoded data — fills fields and marks synced
+  const handleGeocode = (addr: Partial<{
+    streetName: string; district: string; city: string
+    postalCode: string; buildingNo: string; secondaryNo: string
+  }>) => {
+    setGeocoding(false)
+    setForm((f) => {
+      const next = { ...f, mapSynced: true }
+      if (addr.streetName) next.streetName = addr.streetName
+      if (addr.district)   next.district   = addr.district
+      if (addr.city)       next.city        = addr.city
+      if (addr.postalCode) next.postalCode  = addr.postalCode
+      if (addr.buildingNo) next.buildingNo  = addr.buildingNo
+      // Auto-compose short code from what we have
+      const bNo   = addr.buildingNo  || f.buildingNo
+      const secNo = f.secondaryNo
+      const post  = addr.postalCode  || f.postalCode
+      if (bNo || secNo || post) {
+        next.shortCode = [bNo, secNo, post].filter(Boolean).join(" ")
+      }
+      return next
+    })
+  }
+
+  // When short code is typed manually, try to parse it into parts
+  const handleShortCode = (val: string) => {
+    const clean = val.replace(/[^\d\s]/g, "")
+    set("shortCode", clean)
+    const parts = clean.trim().split(/\s+/)
+    if (parts.length >= 1 && parts[0]) set("buildingNo",  parts[0].slice(0, 4))
+    if (parts.length >= 2 && parts[1]) set("secondaryNo", parts[1].slice(0, 4))
+    if (parts.length >= 3 && parts[2]) set("postalCode",  parts[2].slice(0, 5))
+  }
+
+  // When individual national address fields change, sync the short code
+  const setNAField = (key: "buildingNo" | "secondaryNo" | "postalCode", val: string) => {
+    setForm((f) => {
+      const next = { ...f, [key]: val, mapSynced: false }
+      next.shortCode = [
+        key === "buildingNo"  ? val : f.buildingNo,
+        key === "secondaryNo" ? val : f.secondaryNo,
+        key === "postalCode"  ? val : f.postalCode,
+      ].filter(Boolean).join(" ")
+      return next
+    })
     if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }))
   }
 
   const validate = () => {
     const e: typeof errors = {}
-    if (!form.name.trim()) e.name = "Full name is required"
-    if (!form.phone.trim()) e.phone = "Phone number is required"
-    if (!form.buildingNo.trim()) e.buildingNo = "Building number is required"
-    if (!form.streetName.trim()) e.streetName = "Street name is required"
+    if (!form.name.trim())       e.name        = "Full name is required"
+    if (!form.phone.trim())      e.phone       = "Phone number is required"
+    if (!form.buildingNo.trim()) e.buildingNo  = "Building number is required"
+    if (!form.streetName.trim()) e.streetName  = "Street name is required"
     if (!form.secondaryNo.trim()) e.secondaryNo = "Secondary number is required"
-    if (!form.district.trim()) e.district = "District is required"
-    if (!form.city.trim()) e.city = "City is required"
-    if (!form.postalCode.trim()) e.postalCode = "Postal code is required"
+    if (!form.district.trim())   e.district    = "District is required"
+    if (!form.city.trim())       e.city        = "City is required"
+    if (!form.postalCode.trim()) e.postalCode  = "Postal code is required"
     setErrors(e)
     return Object.keys(e).length === 0
   }
@@ -205,13 +262,15 @@ function AddressForm({
   const handleGeolocate = () => {
     if (!navigator.geolocation) return
     setLocating(true)
+    setGeocoding(true)
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        set("lat", pos.coords.latitude)
-        set("lng", pos.coords.longitude)
+        set("lat", pos.coords.latitude, true)
+        set("lng", pos.coords.longitude, true)
         setLocating(false)
+        // geocoding will be triggered by map's onGeocode callback when marker moves
       },
-      () => setLocating(false)
+      () => { setLocating(false); setGeocoding(false) }
     )
   }
 
@@ -220,7 +279,56 @@ function AddressForm({
   return (
     <div className="rounded-2xl border border-border bg-card p-5 space-y-6">
 
-      {/* Address Type */}
+      {/* ── 1. Map on top ── */}
+      <div className="space-y-2">
+        <div className="flex items-center justify-between">
+          <p className="text-sm font-bold text-foreground">Pin Your Location</p>
+          <button
+            onClick={handleGeolocate}
+            style={{ minHeight: 0 }}
+            disabled={locating}
+            className="flex items-center gap-1.5 rounded-xl border border-primary/30 bg-primary/5 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/10 transition-colors disabled:opacity-50"
+          >
+            <Navigation className={`h-3.5 w-3.5 ${locating ? "animate-pulse" : ""}`} />
+            {locating ? "Locating..." : "Use My Location"}
+          </button>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          Click or drag the pin on the map — address fields below will fill automatically.
+        </p>
+        <MapPicker
+          lat={form.lat}
+          lng={form.lng}
+          onChange={(lat, lng) => {
+            set("lat", lat, true)
+            set("lng", lng, true)
+            setGeocoding(true)
+          }}
+          onGeocode={handleGeocode}
+        />
+        <div className="flex items-center justify-between rounded-xl bg-secondary px-3 py-2">
+          <div className="flex items-center gap-2">
+            <MapPin className="h-3.5 w-3.5 text-muted-foreground flex-shrink-0" />
+            <span className="text-xs text-muted-foreground font-mono">
+              {form.lat.toFixed(6)}, {form.lng.toFixed(6)}
+            </span>
+          </div>
+          {geocoding && (
+            <div className="flex items-center gap-1 text-[11px] text-primary">
+              <RefreshCw className="h-3 w-3 animate-spin" />
+              Filling address...
+            </div>
+          )}
+          {form.mapSynced && !geocoding && (
+            <div className="flex items-center gap-1 text-[11px] text-green-600">
+              <MapPinned className="h-3 w-3" />
+              Filled from map
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* ── 2. Address Type ── */}
       <div>
         <p className="text-sm font-semibold text-foreground mb-2">Address Type</p>
         <div className="flex gap-2">
@@ -245,7 +353,7 @@ function AddressForm({
         </div>
       </div>
 
-      {/* Contact Info */}
+      {/* ── 3. Contact Info ── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-semibold text-foreground mb-1.5">Full Name *</label>
@@ -271,38 +379,51 @@ function AddressForm({
         </div>
       </div>
 
-      {/* National Address Section */}
-      <div className="space-y-3">
-        <div className="flex items-center gap-2">
-          <p className="text-sm font-bold text-foreground">National Address</p>
-          <span className="rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-600">Required in KSA</span>
-          <a
-            href="https://www.spa.gov.sa"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ml-auto flex items-center gap-1 text-[11px] text-primary hover:underline"
-          >
-            <Info className="h-3 w-3" /> What is National Address?
-          </a>
-        </div>
-        <p className="text-xs text-muted-foreground">
-          The Saudi National Address is a standardized addressing system required for all deliveries in the Kingdom.
+      {/* ── 4. National Address Short Code ── */}
+      <div>
+        <label className="block text-xs font-semibold text-foreground mb-1">
+          National Address Short Code
+          <span className="font-normal text-muted-foreground ml-1">— auto-filled from map or enter manually</span>
+        </label>
+        <p className="text-[11px] text-muted-foreground mb-2">
+          Format: Building No (4) + Secondary No (4) + Postal Code (5), e.g. <span className="font-mono font-semibold">3452 6781 12213</span>
         </p>
+        <div className="relative">
+          <input
+            value={form.shortCode}
+            onChange={(e) => handleShortCode(e.target.value)}
+            placeholder="e.g. 3452 6781 12213"
+            style={{ minHeight: 0 }}
+            className={`w-full rounded-xl border px-3 py-2.5 text-sm font-mono bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 pr-24 ${
+              form.mapSynced ? "border-green-400 bg-green-50/30" : "border-border"
+            }`}
+          />
+          {form.mapSynced && (
+            <span className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 text-[10px] font-semibold text-green-600">
+              <MapPinned className="h-3 w-3" /> from map
+            </span>
+          )}
+        </div>
+      </div>
 
-        {/* Row 1: Building No + Street Name */}
+      {/* ── 5. National Address Fields ── */}
+      <div className="space-y-3">
+        <p className="text-sm font-bold text-foreground">National Address Details</p>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-semibold text-foreground mb-1.5">
-              Building Number *
-              <span className="font-normal text-muted-foreground ml-1">(4 digits)</span>
+              Building Number * <span className="font-normal text-muted-foreground">(4 digits)</span>
             </label>
             <input
               value={form.buildingNo}
-              onChange={(e) => set("buildingNo", e.target.value.replace(/\D/g, "").slice(0, 4))}
+              onChange={(e) => setNAField("buildingNo", e.target.value.replace(/\D/g, "").slice(0, 4))}
               placeholder="e.g. 3452"
               maxLength={4}
               style={{ minHeight: 0 }}
-              className={`w-full rounded-xl border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${errors.buildingNo ? "border-red-400" : "border-border"}`}
+              className={`w-full rounded-xl border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${
+                form.mapSynced && form.buildingNo ? "border-green-400" : errors.buildingNo ? "border-red-400" : "border-border"
+              }`}
             />
             {errors.buildingNo && <p className="text-[11px] text-red-500 mt-1">{errors.buildingNo}</p>}
           </div>
@@ -313,22 +434,22 @@ function AddressForm({
               onChange={(e) => set("streetName", e.target.value)}
               placeholder="e.g. King Fahd Road"
               style={{ minHeight: 0 }}
-              className={`w-full rounded-xl border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${errors.streetName ? "border-red-400" : "border-border"}`}
+              className={`w-full rounded-xl border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${
+                form.mapSynced && form.streetName ? "border-green-400" : errors.streetName ? "border-red-400" : "border-border"
+              }`}
             />
             {errors.streetName && <p className="text-[11px] text-red-500 mt-1">{errors.streetName}</p>}
           </div>
         </div>
 
-        {/* Row 2: Secondary No + Unit No */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-semibold text-foreground mb-1.5">
-              Secondary Number *
-              <span className="font-normal text-muted-foreground ml-1">(4 digits)</span>
+              Secondary Number * <span className="font-normal text-muted-foreground">(4 digits)</span>
             </label>
             <input
               value={form.secondaryNo}
-              onChange={(e) => set("secondaryNo", e.target.value.replace(/\D/g, "").slice(0, 4))}
+              onChange={(e) => setNAField("secondaryNo", e.target.value.replace(/\D/g, "").slice(0, 4))}
               placeholder="e.g. 6781"
               maxLength={4}
               style={{ minHeight: 0 }}
@@ -338,8 +459,7 @@ function AddressForm({
           </div>
           <div>
             <label className="block text-xs font-semibold text-foreground mb-1.5">
-              Unit Number
-              <span className="font-normal text-muted-foreground ml-1">(Optional)</span>
+              Unit Number <span className="font-normal text-muted-foreground">(Optional)</span>
             </label>
             <input
               value={form.unitNo}
@@ -351,7 +471,6 @@ function AddressForm({
           </div>
         </div>
 
-        {/* Row 3: District + City + Postal Code */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label className="block text-xs font-semibold text-foreground mb-1.5">District *</label>
@@ -360,7 +479,9 @@ function AddressForm({
               onChange={(e) => set("district", e.target.value)}
               placeholder="e.g. Al Olaya"
               style={{ minHeight: 0 }}
-              className={`w-full rounded-xl border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${errors.district ? "border-red-400" : "border-border"}`}
+              className={`w-full rounded-xl border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${
+                form.mapSynced && form.district ? "border-green-400" : errors.district ? "border-red-400" : "border-border"
+              }`}
             />
             {errors.district && <p className="text-[11px] text-red-500 mt-1">{errors.district}</p>}
           </div>
@@ -371,57 +492,45 @@ function AddressForm({
               onChange={(e) => set("city", e.target.value)}
               placeholder="e.g. Riyadh"
               style={{ minHeight: 0 }}
-              className={`w-full rounded-xl border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${errors.city ? "border-red-400" : "border-border"}`}
+              className={`w-full rounded-xl border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${
+                form.mapSynced && form.city ? "border-green-400" : errors.city ? "border-red-400" : "border-border"
+              }`}
             />
             {errors.city && <p className="text-[11px] text-red-500 mt-1">{errors.city}</p>}
           </div>
           <div>
             <label className="block text-xs font-semibold text-foreground mb-1.5">
-              Postal Code *
-              <span className="font-normal text-muted-foreground ml-1">(5 digits)</span>
+              Postal Code * <span className="font-normal text-muted-foreground">(5 digits)</span>
             </label>
             <input
               value={form.postalCode}
-              onChange={(e) => set("postalCode", e.target.value.replace(/\D/g, "").slice(0, 5))}
+              onChange={(e) => setNAField("postalCode", e.target.value.replace(/\D/g, "").slice(0, 5))}
               placeholder="e.g. 12213"
               maxLength={5}
               style={{ minHeight: 0 }}
-              className={`w-full rounded-xl border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${errors.postalCode ? "border-red-400" : "border-border"}`}
+              className={`w-full rounded-xl border px-3 py-2.5 text-sm bg-secondary outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20 ${
+                form.mapSynced && form.postalCode ? "border-green-400" : errors.postalCode ? "border-red-400" : "border-border"
+              }`}
             />
             {errors.postalCode && <p className="text-[11px] text-red-500 mt-1">{errors.postalCode}</p>}
           </div>
         </div>
+
+        {/* Sync status hint */}
+        {form.mapSynced ? (
+          <p className="text-[11px] text-green-600 flex items-center gap-1">
+            <MapPinned className="h-3 w-3" />
+            Fields highlighted in green were filled from the map. You can still edit them manually.
+          </p>
+        ) : (
+          <p className="text-[11px] text-muted-foreground flex items-center gap-1">
+            <MapPin className="h-3 w-3" />
+            Click on the map above to auto-fill address fields from your pin location.
+          </p>
+        )}
       </div>
 
-      {/* Map Picker */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between">
-          <p className="text-sm font-bold text-foreground">Pin Location on Map</p>
-          <button
-            onClick={handleGeolocate}
-            style={{ minHeight: 0 }}
-            disabled={locating}
-            className="flex items-center gap-1.5 rounded-xl border border-primary/30 bg-primary/5 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/10 transition-colors disabled:opacity-50"
-          >
-            <Navigation className={`h-3.5 w-3.5 ${locating ? "animate-pulse" : ""}`} />
-            {locating ? "Locating..." : "Use My Location"}
-          </button>
-        </div>
-        <p className="text-xs text-muted-foreground">Drag the pin or click on the map to set your exact delivery location.</p>
-        <MapPicker
-          lat={form.lat}
-          lng={form.lng}
-          onChange={(lat, lng) => { set("lat", lat); set("lng", lng) }}
-        />
-        <div className="flex items-center gap-2 rounded-xl bg-secondary px-3 py-2">
-          <MapPin className="h-3.5 w-3.5 text-muted-foreground flex-shrink-0" />
-          <span className="text-xs text-muted-foreground font-mono">
-            {form.lat.toFixed(6)}, {form.lng.toFixed(6)}
-          </span>
-        </div>
-      </div>
-
-      {/* Actions */}
+      {/* ── Actions ── */}
       <div className="flex gap-3 pt-1">
         <Button
           onClick={() => { if (validate()) onSave(form) }}
