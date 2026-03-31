@@ -416,9 +416,11 @@ export default function CartPage() {
                   <span className="text-xl font-bold text-foreground">SAR {total.toLocaleString()}</span>
                 </div>
 
-                <Button className="w-full h-12 rounded-xl bg-brand-gradient text-white font-bold text-base hover:opacity-90 transition-opacity">
-                  Proceed to Checkout
-                  <ChevronRight className="ml-2 h-4 w-4" />
+                <Button asChild className="w-full h-12 rounded-xl bg-brand-gradient text-white font-bold text-base hover:opacity-90 transition-opacity">
+                  <a href="/checkout">
+                    Proceed to Checkout
+                    <ChevronRight className="ml-2 h-4 w-4" />
+                  </a>
                 </Button>
 
                 <Button asChild variant="outline" className="w-full h-10 rounded-xl border-border text-sm">
