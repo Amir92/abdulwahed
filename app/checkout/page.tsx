@@ -10,7 +10,6 @@ import {
   MapPin,
   Plus,
   Truck,
-  Zap,
   CreditCard,
   Smartphone,
   Building2,
@@ -22,9 +21,9 @@ import {
   Lock,
   Tag,
   Package,
+  CalendarClock,
+  Info,
 } from "lucide-react"
-import { Button } from "@/components/ui/button"
-
 /* ─── Types ─── */
 interface Address {
   id: number
@@ -36,7 +35,6 @@ interface Address {
   default?: boolean
 }
 
-type DeliveryOption = "standard" | "express"
 type PaymentMethod = "card" | "applepay" | "tabby" | "tamara" | "cod" | "bank"
 
 /* ─── Static Data ─── */
@@ -131,53 +129,11 @@ const paymentMethods: { id: PaymentMethod; label: string; sub?: string; icon: Re
   },
 ]
 
-/* ─── Step Indicator ─── */
-const steps = ["Cart", "Checkout", "Confirmation"]
-
-function StepBar({ current }: { current: number }) {
-  return (
-    <div className="flex items-center gap-0 w-full max-w-sm mx-auto mb-8">
-      {steps.map((step, i) => (
-        <div key={step} className="flex items-center flex-1 last:flex-none">
-          <div className="flex flex-col items-center">
-            <div
-              className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-all ${
-                i < current
-                  ? "bg-brand-gradient text-white"
-                  : i === current
-                  ? "border-2 border-primary bg-card text-primary"
-                  : "border-2 border-border bg-card text-muted-foreground"
-              }`}
-            >
-              {i < current ? <CheckCircle2 className="h-4 w-4" /> : i + 1}
-            </div>
-            <span
-              className={`mt-1 text-[10px] font-medium ${
-                i === current ? "text-primary" : i < current ? "text-foreground" : "text-muted-foreground"
-              }`}
-            >
-              {step}
-            </span>
-          </div>
-          {i < steps.length - 1 && (
-            <div
-              className={`h-[2px] flex-1 mx-1 rounded-full mb-4 transition-all ${
-                i < current ? "bg-primary" : "bg-border"
-              }`}
-            />
-          )}
-        </div>
-      ))}
-    </div>
-  )
-}
-
 /* ─── Main Page ─── */
 export default function CheckoutPage() {
   const [selectedAddress, setSelectedAddress] = useState(1)
   const [showAddresses, setShowAddresses] = useState(false)
-  const [delivery, setDelivery] = useState<DeliveryOption>("standard")
-  const [payment, setPayment] = useState<PaymentMethod>("card")
+  const [payment, setPayment] = useState<PaymentMethod | null>(null)
   const [cardNumber, setCardNumber] = useState("")
   const [cardName, setCardName] = useState("")
   const [cardExpiry, setCardExpiry] = useState("")
@@ -185,13 +141,16 @@ export default function CheckoutPage() {
   const [saveCard, setSaveCard] = useState(false)
   const [showSummary, setShowSummary] = useState(false)
   const [orderPlaced, setOrderPlaced] = useState(false)
-  const [promoCode, setPromoCode] = useState("EID10")
+  const [promoCode] = useState("EID10")
 
   const subtotal = orderItems.reduce((s, i) => s + i.price * i.qty, 0)
   const savings = orderItems.reduce((s, i) => s + ((i.originalPrice ?? i.price) - i.price) * i.qty, 0)
-  const couponDiscount = Math.round(subtotal * 0.1) // EID10 = 10%
-  const deliveryFee = delivery === "express" ? 49 : 0
-  const total = subtotal - couponDiscount + deliveryFee
+  const couponDiscount = Math.round(subtotal * 0.1)
+  const total = subtotal - couponDiscount
+
+  // Order is ready when: address selected + payment chosen + (if card: all fields filled)
+  const cardComplete = cardNumber.replace(/\s/g, "").length === 16 && cardName.trim().length > 0 && cardExpiry.length === 5 && cardCvc.length >= 3
+  const isOrderReady = !!selectedAddress && !!payment && (payment !== "card" || cardComplete)
 
   const formatCard = (val: string) =>
     val.replace(/\D/g, "").slice(0, 16).replace(/(.{4})/g, "$1 ").trim()
@@ -223,13 +182,11 @@ export default function CheckoutPage() {
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">Estimated Delivery</span>
-              <span className="font-semibold text-foreground">
-                {delivery === "express" ? "Tomorrow, by 10 PM" : "2-4 Business Days"}
-              </span>
+              <span className="font-semibold text-foreground">2-4 Business Days</span>
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">Payment</span>
-              <span className="font-semibold text-foreground capitalize">{payment === "card" ? "Credit Card" : payment}</span>
+              <span className="font-semibold text-foreground capitalize">{payment === "card" ? "Credit Card" : payment ?? "—"}</span>
             </div>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 w-full">
@@ -260,8 +217,6 @@ export default function CheckoutPage() {
           <ChevronRight className="h-3.5 w-3.5" />
           <span className="font-semibold text-foreground">Checkout</span>
         </div>
-
-        <StepBar current={1} />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
 
@@ -342,68 +297,31 @@ export default function CheckoutPage() {
               )}
             </section>
 
-            {/* ── 2. Delivery Options ── */}
+            {/* ── 2. Delivery Info ── */}
             <section className="rounded-2xl border border-border bg-card p-4 md:p-5">
-              <div className="flex items-center gap-2 mb-4">
+              <div className="flex items-center gap-2 mb-3">
                 <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-bold">2</div>
-                <h2 className="text-base font-bold text-foreground">Delivery Options</h2>
+                <h2 className="text-base font-bold text-foreground">Delivery</h2>
               </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {/* Standard */}
-                <button
-                  onClick={() => setDelivery("standard")}
-                  style={{ minHeight: 0 }}
-                  className={`flex items-start gap-3 rounded-xl border-2 p-3.5 text-left transition-all ${
-                    delivery === "standard" ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"
-                  }`}
-                >
-                  <div className={`mt-0.5 rounded-lg p-1.5 ${delivery === "standard" ? "bg-primary/10" : "bg-secondary"}`}>
-                    <Truck className={`h-4 w-4 ${delivery === "standard" ? "text-primary" : "text-muted-foreground"}`} />
+              <div className="flex items-start gap-3 rounded-xl bg-primary/5 border border-primary/20 p-3.5">
+                <div className="rounded-lg bg-primary/10 p-2 mt-0.5 flex-shrink-0">
+                  <Truck className="h-4 w-4 text-primary" />
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center justify-between">
+                    <p className="text-sm font-semibold text-foreground">Standard Delivery</p>
+                    <span className="text-sm font-bold text-green-600">FREE</span>
                   </div>
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between">
-                      <p className="text-sm font-semibold text-foreground">Standard Delivery</p>
-                      <span className="text-sm font-bold text-green-600">FREE</span>
-                    </div>
-                    <p className="text-xs text-muted-foreground mt-0.5">2-4 business days</p>
-                    <p className="text-[10px] text-muted-foreground mt-0.5">Estimated: Apr 3 - Apr 5</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">Estimated arrival: 2-4 business days</p>
+                  <div className="mt-2 flex items-center gap-1.5">
+                    <CalendarClock className="h-3.5 w-3.5 text-muted-foreground" />
+                    <span className="text-[11px] text-muted-foreground">Expected by <span className="font-semibold text-foreground">Apr 3 - Apr 5</span></span>
                   </div>
-                  <div className={`mt-1 h-4 w-4 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
-                    delivery === "standard" ? "border-primary" : "border-border"
-                  }`}>
-                    {delivery === "standard" && <div className="h-2 w-2 rounded-full bg-primary" />}
-                  </div>
-                </button>
-
-                {/* Express */}
-                <button
-                  onClick={() => setDelivery("express")}
-                  style={{ minHeight: 0 }}
-                  className={`flex items-start gap-3 rounded-xl border-2 p-3.5 text-left transition-all ${
-                    delivery === "express" ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"
-                  }`}
-                >
-                  <div className={`mt-0.5 rounded-lg p-1.5 ${delivery === "express" ? "bg-primary/10" : "bg-secondary"}`}>
-                    <Zap className={`h-4 w-4 ${delivery === "express" ? "text-primary" : "text-muted-foreground"}`} />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
-                        <p className="text-sm font-semibold text-foreground">Express Delivery</p>
-                        <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-700">FAST</span>
-                      </div>
-                      <span className="text-sm font-bold text-foreground">SAR 49</span>
-                    </div>
-                    <p className="text-xs text-muted-foreground mt-0.5">Next day delivery</p>
-                    <p className="text-[10px] text-muted-foreground mt-0.5">Order before 10 PM tonight</p>
-                  </div>
-                  <div className={`mt-1 h-4 w-4 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
-                    delivery === "express" ? "border-primary" : "border-border"
-                  }`}>
-                    {delivery === "express" && <div className="h-2 w-2 rounded-full bg-primary" />}
-                  </div>
-                </button>
+                </div>
+              </div>
+              <div className="mt-3 flex items-start gap-2 text-[11px] text-muted-foreground">
+                <Info className="h-3.5 w-3.5 flex-shrink-0 mt-0.5" />
+                <span>Free delivery on all orders. Delivery times may vary for remote areas.</span>
               </div>
             </section>
 
@@ -613,9 +531,7 @@ export default function CheckoutPage() {
                   )}
                   <div className="flex justify-between text-muted-foreground">
                     <span>Delivery</span>
-                    <span className={`font-medium ${deliveryFee === 0 ? "text-green-600" : "text-foreground"}`}>
-                      {deliveryFee === 0 ? "FREE" : `SAR ${deliveryFee}`}
-                    </span>
+                    <span className="font-medium text-green-600">FREE</span>
                   </div>
                 </div>
 
@@ -629,7 +545,8 @@ export default function CheckoutPage() {
 
                 <Button
                   onClick={() => setOrderPlaced(true)}
-                  className="w-full h-12 rounded-xl bg-brand-gradient text-white font-bold text-base hover:opacity-90 transition-opacity"
+                  disabled={!isOrderReady}
+                  className="w-full h-12 rounded-xl bg-brand-gradient text-white font-bold text-base transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <Lock className="h-4 w-4 mr-2" />
                   Place Order
@@ -657,7 +574,8 @@ export default function CheckoutPage() {
         </div>
         <Button
           onClick={() => setOrderPlaced(true)}
-          className="w-full h-12 rounded-xl bg-brand-gradient text-white font-bold text-sm"
+          disabled={!isOrderReady}
+          className="w-full h-12 rounded-xl bg-brand-gradient text-white font-bold text-sm disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <Lock className="h-4 w-4 mr-2" />
           Place Order · SAR {total.toLocaleString()}
