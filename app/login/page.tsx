@@ -19,7 +19,7 @@ type Tab = "email" | "phone"
 type Mode = "login" | "register" | "forgot"
 
 export default function LoginPage() {
-  const [tab, setTab] = useState<Tab>("email")
+  const [tab, setTab] = useState<Tab>("phone")
   const [mode, setMode] = useState<Mode>("login")
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirm, setShowConfirm] = useState(false)
@@ -138,15 +138,6 @@ export default function LoginPage() {
             {/* Tabs — Email / Phone */}
             <div className="mb-5 flex rounded-xl bg-secondary p-1 gap-1">
               <button
-                onClick={() => { setTab("email"); setOtpSent(false) }}
-                style={{ minHeight: 0 }}
-                className={`flex-1 flex items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-medium transition-all ${
-                  tab === "email" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <Mail className="h-3.5 w-3.5" /> Email
-              </button>
-              <button
                 onClick={() => { setTab("phone"); setOtpSent(false) }}
                 style={{ minHeight: 0 }}
                 className={`flex-1 flex items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-medium transition-all ${
@@ -154,6 +145,15 @@ export default function LoginPage() {
                 }`}
               >
                 <Phone className="h-3.5 w-3.5" /> Phone
+              </button>
+              <button
+                onClick={() => { setTab("email"); setOtpSent(false) }}
+                style={{ minHeight: 0 }}
+                className={`flex-1 flex items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-medium transition-all ${
+                  tab === "email" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Mail className="h-3.5 w-3.5" /> Email
               </button>
             </div>
 
