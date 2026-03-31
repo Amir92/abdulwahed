@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import {
-  Search, Menu, X, MapPin, ChevronDown, User, Package,
+  Search, Menu, X, MapPin, ChevronDown, User, Package, ShoppingCart,
   ShieldCheck, Truck, CreditCard, Award, Home, LayoutGrid, Zap, LogOut,
   Camera, Coffee, Wind, Scissors, Lamp, UtensilsCrossed, Gamepad2, Shirt,
 } from 'lucide-react'
@@ -256,6 +256,15 @@ export function HeaderV2() {
                 <p className="text-[10px] text-muted-foreground">Sign in</p>
                 <p className="text-xs font-bold">Account</p>
               </div>
+            </a>
+
+            <a href="/cart" className="relative flex items-center gap-1.5 rounded-lg px-3 py-2 hover:bg-secondary text-sm">
+              <ShoppingCart className="h-4 w-4" />
+              <div className="leading-none hidden xl:block">
+                <p className="text-[10px] text-muted-foreground">My</p>
+                <p className="text-xs font-bold">Cart</p>
+              </div>
+              <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-gradient text-[9px] font-bold text-white">3</span>
             </a>
 
             <a href="#" className="flex items-center gap-1.5 rounded-lg px-3 py-2 hover:bg-secondary text-sm">
