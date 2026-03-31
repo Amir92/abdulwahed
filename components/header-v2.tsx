@@ -250,7 +250,7 @@ export function HeaderV2() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-2">
-            <a href="#" className="flex items-center gap-1.5 rounded-lg px-3 py-2 hover:bg-secondary text-sm">
+            <a href="/login" className="flex items-center gap-1.5 rounded-lg px-3 py-2 hover:bg-secondary text-sm">
               <User className="h-4 w-4" />
               <div className="leading-none hidden xl:block">
                 <p className="text-[10px] text-muted-foreground">Sign in</p>
