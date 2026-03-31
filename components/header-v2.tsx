@@ -258,15 +258,6 @@ export function HeaderV2() {
               </div>
             </a>
 
-            <a href="/cart" className="relative flex items-center gap-1.5 rounded-lg px-3 py-2 hover:bg-secondary text-sm">
-              <ShoppingCart className="h-4 w-4" />
-              <div className="leading-none hidden xl:block">
-                <p className="text-[10px] text-muted-foreground">My</p>
-                <p className="text-xs font-bold">Cart</p>
-              </div>
-              <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-gradient text-[9px] font-bold text-white">3</span>
-            </a>
-
             <a href="#" className="flex items-center gap-1.5 rounded-lg px-3 py-2 hover:bg-secondary text-sm">
               <Package className="h-4 w-4" />
               <span className="hidden xl:inline text-xs font-bold">Orders</span>
@@ -290,6 +281,13 @@ export function HeaderV2() {
                 </div>
               )}
             </div>
+
+            {/* Cart - last */}
+            <a href="/cart" className="relative flex items-center gap-1.5 rounded-lg px-3 py-2 hover:bg-secondary text-sm">
+              <ShoppingCart className="h-4 w-4" />
+              <span className="hidden xl:inline text-xs font-bold">Cart</span>
+              <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-gradient text-[9px] font-bold text-white">3</span>
+            </a>
           </div>
         </div>
       </header>
