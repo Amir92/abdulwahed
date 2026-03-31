@@ -5,6 +5,7 @@ import { HeaderV2 } from "@/components/header-v2"
 import { BottomNav } from "@/components/bottom-nav"
 import { Footer } from "@/components/footer"
 import Image from "next/image"
+import { Button } from "@/components/ui/button"
 import {
   ChevronRight,
   MapPin,
