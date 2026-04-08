@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import {
-  Search, Menu, X, MapPin, ChevronDown, User, Package,
+  Search, Menu, X, MapPin, ChevronDown, User, Package, ShoppingCart,
   ShieldCheck, Truck, CreditCard, Award, Home, LayoutGrid, Zap, LogOut,
   Camera, Coffee, Wind, Scissors, Lamp, UtensilsCrossed, Gamepad2, Shirt,
 } from 'lucide-react'
@@ -122,10 +122,11 @@ export function HeaderV2() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onFocus={() => setSearchFocused(true)}
-                className="h-9 w-full border border-primary/20 rounded-lg bg-secondary pl-3 pr-9 text-xs outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20"
+                style={{ minHeight: 0, height: '34px' }}
+                className="w-full border border-primary/20 rounded-lg bg-secondary pl-3 pr-8 text-xs outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary/20"
               />
               <button className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
-                <Search className="h-4 w-4" />
+                <Search className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
@@ -249,7 +250,7 @@ export function HeaderV2() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-2">
-            <a href="#" className="flex items-center gap-1.5 rounded-lg px-3 py-2 hover:bg-secondary text-sm">
+            <a href="/account" className="flex items-center gap-1.5 rounded-lg px-3 py-2 hover:bg-secondary text-sm">
               <User className="h-4 w-4" />
               <div className="leading-none hidden xl:block">
                 <p className="text-[10px] text-muted-foreground">Sign in</p>
@@ -280,6 +281,13 @@ export function HeaderV2() {
                 </div>
               )}
             </div>
+
+            {/* Cart - last */}
+            <a href="/cart" className="relative flex items-center gap-1.5 rounded-lg px-3 py-2 hover:bg-secondary text-sm">
+              <ShoppingCart className="h-4 w-4" />
+              <span className="hidden xl:inline text-xs font-bold">Cart</span>
+              <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-gradient text-[9px] font-bold text-white">3</span>
+            </a>
           </div>
         </div>
       </header>

@@ -344,8 +344,8 @@
     margin-right: -1rem;
   }
 
-  /* Optimize touch targets to 44px minimum */
-  button, a[role="button"], input, select, textarea {
+  /* Optimize touch targets to 44px minimum - buttons only, not inputs */
+  button, a[role="button"] {
     min-height: 2.75rem;
     min-width: 2.75rem;
   }
