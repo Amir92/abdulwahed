@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { HeaderV2 } from "@/components/header-v2"
+import { CategoryNav } from "@/components/category-nav"
 import { BottomNav } from "@/components/bottom-nav"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
@@ -272,6 +273,7 @@ export default function PaymentMethodsPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background font-sans">
       <HeaderV2 />
+      <CategoryNav />
 
       <main className="flex-1 py-6 md:py-10">
         <div className="mx-auto max-w-6xl px-4">

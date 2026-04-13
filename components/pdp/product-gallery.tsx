@@ -66,10 +66,10 @@ export function ProductGallery() {
   }
 
   return (
-    <div className="sticky top-28">
+    <div className="md:sticky md:top-28">
       <div className="flex gap-3">
-        {/* Vertical Thumbnails */}
-        <div className="flex flex-col items-center gap-1">
+        {/* Vertical Thumbnails - Hidden on mobile */}
+        <div className="hidden md:flex flex-col items-center gap-1">
           <button
             onClick={() => scrollThumbs("up")}
             className="rounded p-0.5 text-muted-foreground transition-colors hover:text-foreground"
@@ -108,8 +108,8 @@ export function ProductGallery() {
           </button>
         </div>
 
-        {/* Main Image */}
-        <div className="flex-1">
+        {/* Main Image - Desktop only */}
+        <div className="hidden md:flex flex-1 flex-col">
           <div
             className="relative aspect-square cursor-crosshair overflow-hidden rounded-xl border border-border bg-white"
             onMouseEnter={() => setZoomed(true)}
@@ -133,10 +133,13 @@ export function ProductGallery() {
               </div>
             )}
           </div>
-          {/* Mobile Pinch Zoom Overlay */}
+        </div>
+
+        {/* Mobile View - Pinch Zoom Only */}
+        <div className="md:hidden flex-1 flex flex-col">
           <div
             ref={mobileImgRef}
-            className="relative mt-3 aspect-square overflow-hidden rounded-xl border border-border bg-white md:hidden touch-none"
+            className="relative aspect-square overflow-hidden rounded-xl border border-border bg-white touch-none"
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
@@ -171,8 +174,8 @@ export function ProductGallery() {
               </button>
             ))}
           </div>
-          {/* Share & Save */}
-          <div className="mt-3 flex items-center justify-center gap-6">
+          {/* Share & Save - Mobile only positioned at bottom */}
+          <div className="md:hidden mt-3 flex items-center justify-center gap-6">
             <button className="flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
               <Share2 className="h-4 w-4" /> Share
             </button>

@@ -15,6 +15,7 @@ import { SamplePhotos } from "@/components/pdp/sample-photos"
 import { ComparisonTable } from "@/components/pdp/comparison-table"
 import { VideoReview } from "@/components/pdp/video-review"
 import { StickyCartBar } from "@/components/pdp/sticky-cart-bar"
+import { MobileCartBar } from "@/components/pdp/mobile-cart-bar"
 import { RecentlyViewed } from "@/components/pdp/recently-viewed"
 import { ConsultationCTA } from "@/components/pdp/consultation-cta"
 import { SectionNav } from "@/components/pdp/section-nav"
@@ -254,6 +255,7 @@ export default function ProductPage() {
 
       {/* Sticky Cart Bar */}
       <StickyCartBar />
+      <MobileCartBar />
 
       <Footer />
     </div>

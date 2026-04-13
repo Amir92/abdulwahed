@@ -26,6 +26,19 @@ const megaCategories = [
   { name: 'Kitchen Appliances', icon: UtensilsCrossed, href: '#', count: 324 },
 ]
 
+const navCategories = [
+  { name: 'Cameras', href: '/cameras' },
+  { name: 'Hand Blender', href: '#' },
+  { name: 'Coffee Machines', href: '#' },
+  { name: 'Vacuum Cleaners', href: '#' },
+  { name: 'Personal Care', href: '#' },
+  { name: 'Home Lighting', href: '#' },
+  { name: 'Garment Care', href: '#' },
+  { name: 'Air Fryer', href: '#' },
+  { name: 'Kitchen Machine', href: '#' },
+  { name: 'Gaming & Acc', href: '#' },
+]
+
 const cities = ['Riyadh', 'Jeddah', 'Dammam', 'Makkah', 'Madinah', 'Khobar']
 const searchCategories = ['All Categories', 'Cameras', 'Coffee Machines', 'Vacuum Cleaners', 'Kitchen', 'Personal Care']
 const trendingSearches = ['Canon R6 III', 'Dyson V15', 'DeLonghi Magnifica', 'Airwrap', 'Air Fryer', 'Godox LED']
@@ -33,6 +46,7 @@ const recentSearches = ['Wireless headphones', 'Nikon Z8', 'Vacuum cleaner']
 
 export function HeaderV2() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const [searchFocused, setSearchFocused] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [searchCategory, setSearchCategory] = useState('All Categories')
@@ -47,6 +61,12 @@ export function HeaderV2() {
   const searchRef = useRef<HTMLDivElement>(null)
   const cityRef = useRef<HTMLDivElement>(null)
   const languageRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 10)
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -290,6 +310,25 @@ export function HeaderV2() {
             </a>
           </div>
         </div>
+
+        {/* CATEGORY NAV BAR - Desktop only, hides on scroll */}
+        <nav className={`hidden border-t border-border md:block transition-all duration-300 overflow-hidden ${scrolled ? 'max-h-0 opacity-0' : 'max-h-12 opacity-100'}`}>
+          <div className="mx-auto max-w-[1440px] px-6">
+            <ul className="flex items-center gap-1 overflow-x-auto py-2">
+              {navCategories.map((cat, index) => (
+                <li key={cat.name}>
+                  <a
+                    href={cat.href}
+                    className="relative whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-foreground transition-all duration-300 hover:bg-primary/10 hover:text-primary inline-block"
+                  >
+                    {cat.name}
+                    <span className="absolute inset-x-0 bottom-0 h-0.5 scale-x-0 bg-brand-gradient transition-transform duration-300 group-hover:scale-x-100" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
       </header>
 
       {/* SEARCH SUGGESTIONS - Mobile only, shown when search is focused */}
