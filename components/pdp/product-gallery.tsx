@@ -66,7 +66,7 @@ export function ProductGallery() {
   }
 
   return (
-    <div className="sticky top-28 md:top-28 z-0 md:z-auto">
+    <div className="md:sticky md:top-28">
       <div className="flex gap-3">
         {/* Vertical Thumbnails */}
         <div className="flex flex-col items-center gap-1">
