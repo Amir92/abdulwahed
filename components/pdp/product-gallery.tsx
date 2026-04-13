@@ -130,13 +130,16 @@ export function ProductGallery() {
             {!zoomed && (
               <div className="absolute bottom-3 right-3 rounded-full bg-card/80 p-2 text-muted-foreground backdrop-blur-sm">
                 <ZoomIn className="h-4 w-4" />
+              </div>
+            )}
           </div>
         </div>
 
         {/* Mobile View - Pinch Zoom Only */}
-        <div className="md:hidden flex-1">
+        <div className="md:hidden flex-1 flex flex-col">
+          <div
             ref={mobileImgRef}
-            className="relative mt-3 aspect-square overflow-hidden rounded-xl border border-border bg-white md:hidden touch-none"
+            className="relative aspect-square overflow-hidden rounded-xl border border-border bg-white touch-none"
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
