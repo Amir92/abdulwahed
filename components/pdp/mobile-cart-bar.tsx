@@ -14,10 +14,10 @@ export function MobileCartBar() {
 
   return (
     <div className="md:hidden fixed bottom-20 left-0 right-0 z-40 border-t border-border bg-card shadow-[0_-4px_20px_rgba(0,0,0,0.1)]">
-      <div className="mx-auto max-w-[1440px] px-4 py-3">
+      <div className="mx-auto max-w-[1440px] px-4 py-2">
         <Button
           onClick={handleAddToCart}
-          className={`w-full h-12 text-base font-semibold transition-all duration-300 ${
+          className={`w-full h-11 text-base font-semibold transition-all duration-300 ${
             addedToCart
               ? "bg-green-600 hover:bg-green-700"
               : "bg-brand-gradient hover:opacity-90"
