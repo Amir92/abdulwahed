@@ -155,7 +155,7 @@ export default function Home2Page() {
 
       <Footer />
 
-      <BottomNav />
+      {/* <BottomNav /> */}
     </div>
   )
 }
