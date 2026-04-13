@@ -1,4 +1,5 @@
 import { HeaderV2 } from "@/components/header-v2"
+import { CategoryNav } from "@/components/category-nav"
 import { BottomNav } from "@/components/bottom-nav"
 import { Hero } from "@/components/hero"
 import { CategoryGrid } from "@/components/category-grid"
@@ -81,6 +82,7 @@ export default function Home2Page() {
   return (
     <div className="min-h-screen bg-background pb-20 md:pb-0">
       <HeaderV2 />
+      <CategoryNav />
 
       <main className="mx-auto max-w-[1440px] px-4 py-4 lg:px-6">
         {/* Hero with side banners */}

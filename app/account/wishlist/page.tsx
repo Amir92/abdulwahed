@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { HeaderV2 } from "@/components/header-v2"
+import { CategoryNav } from "@/components/category-nav"
 import { BottomNav } from "@/components/bottom-nav"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
@@ -376,6 +377,7 @@ export default function WishlistPage() {
   return (
     <div className="min-h-screen bg-background font-sans">
       <HeaderV2 />
+      <CategoryNav />
 
       <main className="container mx-auto max-w-7xl px-4 py-6 pb-24 md:pb-8">
         {/* Breadcrumb */}

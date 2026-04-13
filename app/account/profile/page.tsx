@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react"
 import { HeaderV2 } from "@/components/header-v2"
+import { CategoryNav } from "@/components/category-nav"
 import { BottomNav } from "@/components/bottom-nav"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
@@ -260,6 +261,7 @@ export default function ProfilePage() {
   return (
     <div className="min-h-screen bg-background">
       <HeaderV2 />
+      <CategoryNav />
 
       <main className="mx-auto max-w-6xl px-4 py-6 pb-28 md:pb-16">
         <div className="mb-6">
