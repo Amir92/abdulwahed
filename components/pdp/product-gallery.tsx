@@ -68,8 +68,8 @@ export function ProductGallery() {
   return (
     <div className="md:sticky md:top-28">
       <div className="flex gap-3">
-        {/* Vertical Thumbnails */}
-        <div className="flex flex-col items-center gap-1">
+        {/* Vertical Thumbnails - Hidden on mobile */}
+        <div className="hidden md:flex flex-col items-center gap-1">
           <button
             onClick={() => scrollThumbs("up")}
             className="rounded p-0.5 text-muted-foreground transition-colors hover:text-foreground"
