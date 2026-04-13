@@ -13,7 +13,7 @@ export function MobileCartBar() {
   }
 
   return (
-    <div className="md:hidden fixed bottom-20 left-0 right-0 z-40 border-t border-border bg-card shadow-[0_-4px_20px_rgba(0,0,0,0.1)]">
+    <div className="md:hidden fixed bottom-[88px] left-0 right-0 z-40 border-t border-border bg-card shadow-[0_-4px_20px_rgba(0,0,0,0.1)]">
       <div className="mx-auto max-w-[1440px] px-4 py-2">
         <Button
           onClick={handleAddToCart}
