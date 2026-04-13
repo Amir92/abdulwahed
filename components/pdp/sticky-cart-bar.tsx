@@ -23,7 +23,7 @@ export function StickyCartBar() {
 
   return (
     <div
-      className={`fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-card/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.1)] transition-transform duration-300 ${
+      className={`hidden md:block fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-card/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.1)] transition-transform duration-300 ${
         visible ? "translate-y-0" : "translate-y-full"
       }`}
     >
