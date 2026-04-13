@@ -1,10 +1,10 @@
 'use client'
 
-import { Camera, Wind, Scissors, Lamp, UtensilsCrossed, Gamepad2, Shirt, Coffee, Blender } from 'lucide-react'
+import { Camera, Wind, Scissors, Lamp, UtensilsCrossed, Gamepad2, Shirt, Coffee, Blend } from 'lucide-react'
 
 const categories = [
   { name: 'Cameras', icon: Camera, href: '#' },
-  { name: 'Hand Blender', icon: Blender, href: '#' },
+  { name: 'Hand Blender', icon: Blend, href: '#' },
   { name: 'Coffee Machines', icon: Coffee, href: '#' },
   { name: 'Vacuum Cleaners', icon: Wind, href: '#' },
   { name: 'Personal Care', icon: Scissors, href: '#' },
