@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -33,6 +33,7 @@ export default function LoginPage() {
   const [otp, setOtp] = useState(["", "", "", ""])
   const [otpSent, setOtpSent] = useState(false)
   const [agreed, setAgreed] = useState(false)
+  const [resendTimer, setResendTimer] = useState(0)
 
   // Validation
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
@@ -69,10 +70,28 @@ export default function LoginPage() {
     }
   }
 
+  useEffect(() => {
+    if (resendTimer <= 0) return
+    const timer = setInterval(() => {
+      setResendTimer((prev) => prev - 1)
+    }, 1000)
+    return () => clearInterval(timer)
+  }, [resendTimer])
+
   const handleOtpKey = (e: React.KeyboardEvent, idx: number) => {
     if (e.key === "Backspace" && !otp[idx] && idx > 0) {
       document.getElementById(`otp-${idx - 1}`)?.focus()
     }
+  }
+
+  const handleSendOtp = () => {
+    setOtpSent(true)
+    setResendTimer(60)
+  }
+
+  const handleResendOtp = () => {
+    setResendTimer(60)
+    setOtp(["", "", "", ""])
   }
 
   const title =
@@ -138,7 +157,7 @@ export default function LoginPage() {
             {/* Tabs — Email / Phone */}
             <div className="mb-5 flex rounded-xl bg-secondary p-1 gap-1">
               <button
-                onClick={() => { setTab("phone"); setOtpSent(false) }}
+                onClick={() => { setTab("phone"); setOtpSent(false); setResendTimer(0) }}
                 style={{ minHeight: 0 }}
                 className={`flex-1 flex items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-medium transition-all ${
                   tab === "phone" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
@@ -147,7 +166,7 @@ export default function LoginPage() {
                 <Phone className="h-3.5 w-3.5" /> Phone
               </button>
               <button
-                onClick={() => { setTab("email"); setOtpSent(false) }}
+                onClick={() => { setTab("email"); setOtpSent(false); setResendTimer(0) }}
                 style={{ minHeight: 0 }}
                 className={`flex-1 flex items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-medium transition-all ${
                   tab === "email" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
@@ -249,11 +268,19 @@ export default function LoginPage() {
                   </div>
                   <div className="mt-3 text-center">
                     <button
+                      disabled={resendTimer > 0}
+                      onClick={handleResendOtp}
                       style={{ minHeight: 0 }}
-                      className="text-xs text-muted-foreground hover:text-primary"
-                      onClick={() => setOtp(["", "", "", ""])}
+                      className={`text-xs ${
+                        resendTimer > 0
+                          ? "text-muted-foreground cursor-not-allowed"
+                          : "text-muted-foreground hover:text-primary"
+                      }`}
                     >
-                      Didn&apos;t receive? <span className="font-semibold text-primary">Resend OTP</span>
+                      Didn&apos;t receive?{" "}
+                      <span className={resendTimer > 0 ? "text-muted-foreground" : "text-primary font-semibold"}>
+                        {resendTimer > 0 ? `Resend in ${resendTimer}s` : "Resend OTP"}
+                      </span>
                     </button>
                   </div>
                 </div>
@@ -363,7 +390,7 @@ export default function LoginPage() {
               {/* Primary CTA */}
               {tab === "phone" && !otpSent ? (
                 <Button
-                  onClick={() => setOtpSent(true)}
+                  onClick={handleSendOtp}
                   disabled={!phoneValid || (mode === "register" && fullName.trim().length < 2)}
                   className="w-full h-11 rounded-xl bg-brand-gradient text-white font-bold text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-opacity"
                 >
