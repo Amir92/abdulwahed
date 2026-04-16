@@ -105,7 +105,7 @@ export function CompleteYourKit() {
               <h3 className="text-xs font-semibold text-foreground leading-tight line-clamp-2">{item.name}</h3>
               <p className="mt-1 text-[10px] text-muted-foreground leading-tight">{item.reason}</p>
               <div className="mt-2 flex items-center justify-between">
-                <span className="text-sm font-bold text-foreground">﷼ {item.price}</span>
+                <span className="text-sm font-bold text-foreground">&#x20C1; {item.price}</span>
                 <button
                   onClick={() => toggleItem(item.id)}
                   className={`flex h-7 w-7 items-center justify-center rounded-full transition-all ${

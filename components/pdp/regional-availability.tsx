@@ -62,7 +62,7 @@ export function RegionalAvailability() {
         ))}
       </div>
       <p className="mt-3 text-xs text-muted-foreground">
-        Free standard delivery on orders over ﷼ 200. Express delivery available for an additional ﷼ 29.
+        Free standard delivery on orders over &#x20C1; 200. Express delivery available for an additional &#x20C1; 29.
       </p>
     </section>
   )

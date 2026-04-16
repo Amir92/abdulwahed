@@ -353,7 +353,7 @@ function ReturnForm({ onClose }: { onClose: () => void }) {
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium text-foreground truncate">{item.name}</p>
-                        <p className="text-xs text-muted-foreground">﷼ {item.price.toLocaleString()}</p>
+                        <p className="text-xs text-muted-foreground">&#x20C1; {item.price.toLocaleString()}</p>
                       </div>
                       <div className={`h-4 w-4 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
                         selectedItem === item.name ? "border-primary" : "border-border"
@@ -522,7 +522,7 @@ function ReturnCard({ ret }: { ret: typeof allReturns[0] }) {
           <div className="flex items-center gap-2">
             <RefundCard className="h-3.5 w-3.5 text-green-600" />
             <span className="text-xs font-medium text-green-700">
-              {ret.status === "refunded" ? "Refunded" : "Expected Refund"}: ﷼ {ret.refundAmount.toLocaleString()}
+              {ret.status === "refunded" ? "Refunded" : "Expected Refund"}: &#x20C1; {ret.refundAmount.toLocaleString()}
             </span>
           </div>
           <span className="text-[11px] text-green-600">

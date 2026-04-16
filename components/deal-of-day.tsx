@@ -147,12 +147,12 @@ export function DealOfDay() {
                 <span className="text-xs text-muted-foreground">({deal.reviews})</span>
               </div>
               <div className="mt-3 flex items-baseline gap-3">
-                <span className="text-2xl font-bold text-foreground">﷼ {deal.price.toLocaleString()}</span>
+                <span className="text-2xl font-bold text-foreground">&#x20C1; {deal.price.toLocaleString()}</span>
                 <span className="text-sm text-muted-foreground line-through">
-                  ﷼ {deal.originalPrice.toLocaleString()}
+                  &#x20C1; {deal.originalPrice.toLocaleString()}
                 </span>
                 <span className="text-xs font-semibold text-emerald-600">
-                  Save ﷼ {(deal.originalPrice - deal.price).toLocaleString()}
+                  Save &#x20C1; {(deal.originalPrice - deal.price).toLocaleString()}
                 </span>
               </div>
               <ul className="mt-4 space-y-1.5">
@@ -177,7 +177,7 @@ export function DealOfDay() {
                 Add to Cart
               </Button>
               <p className="mt-2 text-center text-[10px] text-muted-foreground">
-                Split into 4 payments of ﷼ {Math.ceil(deal.price / 4)} with Tamara
+                Split into 4 payments of &#x20C1; {Math.ceil(deal.price / 4)} with Tamara
               </p>
             </div>
           </div>
@@ -203,7 +203,7 @@ export function DealOfDay() {
                 <div className="min-w-0">
                   <p className="truncate text-xs font-semibold text-foreground">{d.name}</p>
                   <div className="mt-0.5 flex items-baseline gap-1.5">
-                    <span className="text-sm font-bold text-foreground">﷼ {d.price.toLocaleString()}</span>
+                    <span className="text-sm font-bold text-foreground">&#x20C1; {d.price.toLocaleString()}</span>
                     <span className="rounded bg-red-50 px-1 py-0.5 text-[10px] font-bold text-red-600 dark:bg-red-950/30">
                       -{disc}%
                     </span>

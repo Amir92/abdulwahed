@@ -16,7 +16,7 @@ const promos = [
   {
     id: 2,
     title: "Coffee Machines",
-    subtitle: "From ﷼ 749",
+    subtitle: "From &#x20C1; 749",
     image: "/images/home/cat-coffee.jpg",
     href: "#",
     span: "",

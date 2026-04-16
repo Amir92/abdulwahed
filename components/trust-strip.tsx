@@ -2,7 +2,7 @@ import { Truck, Shield, CreditCard, Headphones, RotateCcw } from "lucide-react"
 
 const badges = [
   { icon: Shield, label: "Authorized Dealer", desc: "100% Genuine Products" },
-  { icon: Truck, label: "Free Shipping", desc: "On orders ﷼ 200+" },
+  { icon: Truck, label: "Free Shipping", desc: "On orders &#x20C1; 200+" },
   { icon: CreditCard, label: "Split Payments", desc: "4 installments with Tamara" },
   { icon: RotateCcw, label: "Easy Returns", desc: "14-day return policy" },
   { icon: Headphones, label: "Expert Support", desc: "7 days a week" },
