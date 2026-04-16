@@ -86,8 +86,8 @@ export function FlashDeals() {
                   <span className="text-[10px] text-muted-foreground">{deal.rating}</span>
                 </div>
                 <div className="mt-1 flex items-baseline gap-1.5">
-                  <span className="text-sm font-bold text-foreground">SAR {deal.price.toLocaleString()}</span>
-                  <span className="text-[10px] text-muted-foreground line-through">SAR {deal.originalPrice.toLocaleString()}</span>
+                  <span className="text-sm font-bold text-foreground">﷼ {deal.price.toLocaleString()}</span>
+                  <span className="text-[10px] text-muted-foreground line-through">﷼ {deal.originalPrice.toLocaleString()}</span>
                 </div>
                 {/* Stock bar */}
                 <div className="mt-1.5">

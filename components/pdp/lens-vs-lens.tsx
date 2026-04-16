@@ -5,7 +5,7 @@ import { ArrowRight, Zap, Weight, Ruler } from "lucide-react"
 const comparisons = [
   {
     name: "Canon RF 24-105mm F4L IS USM",
-    price: "SAR 5,199",
+    price: "﷼ 5,199",
     differences: [
       { icon: Zap, label: "Slower aperture (f/4 vs f/2.8)", favor: "current" },
       { icon: Weight, label: "Lighter (700g vs 900g)", favor: "other" },
@@ -15,7 +15,7 @@ const comparisons = [
   },
   {
     name: "Canon RF 28-70mm F2L USM",
-    price: "SAR 13,499",
+    price: "﷼ 13,499",
     differences: [
       { icon: Zap, label: "Faster aperture (f/2 vs f/2.8)", favor: "other" },
       { icon: Weight, label: "Much heavier (1,430g vs 900g)", favor: "current" },
@@ -36,7 +36,7 @@ export function LensVsLens() {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <p className="text-xs text-muted-foreground">RF 24-70mm F2.8L</p>
-                <p className="text-sm font-bold text-foreground">SAR 8,499</p>
+                <p className="text-sm font-bold text-foreground">﷼ 8,499</p>
               </div>
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-xs font-bold text-muted-foreground">VS</div>
               <div className="text-right">

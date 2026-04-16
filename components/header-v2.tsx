@@ -10,7 +10,7 @@ import Image from 'next/image'
 
 const trustMessages = [
   { icon: ShieldCheck, text: 'Authorized Dealer', highlight: '100% Genuine Products' },
-  { icon: Truck, text: 'Free Shipping', highlight: 'on orders over SAR 49' },
+  { icon: Truck, text: 'Free Shipping', highlight: 'on orders over ﷼ 49' },
   { icon: CreditCard, text: '4 Monthly Installments', highlight: 'with Tamara & Tabby' },
   { icon: Award, text: '3 Years Warranty', highlight: 'on selected products' },
 ]

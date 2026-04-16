@@ -124,7 +124,7 @@ export function ProductCard({
         <div className="mt-auto">
           <div className="flex items-baseline gap-1 md:gap-2">
             <span className="text-base md:text-lg font-bold text-foreground transition-colors group-hover:text-primary">
-              SAR {price.toFixed(2)}
+              ﷼ {price.toFixed(2)}
             </span>
             {discount > 0 && (
               <span className="animate-pulse rounded bg-red-100 px-1 md:px-1.5 py-0.5 text-[9px] md:text-xs font-semibold text-red-600">
@@ -134,7 +134,7 @@ export function ProductCard({
           </div>
           {originalPrice && (
             <span className="text-[9px] md:text-xs text-muted-foreground line-through">
-              SAR {originalPrice.toFixed(2)}
+              ﷼ {originalPrice.toFixed(2)}
             </span>
           )}
         </div>

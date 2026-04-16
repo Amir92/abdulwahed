@@ -48,7 +48,7 @@ const stats = [
 const trustBadges = [
   { icon: Shield, title: "Authorized Dealer", desc: "Canon, Sony & Nikon" },
   { icon: Award, title: "3-Year Warranty", desc: "Official manufacturer" },
-  { icon: Truck, title: "Free Shipping", desc: "Orders over SAR 500" },
+  { icon: Truck, title: "Free Shipping", desc: "Orders over ﷼ 500" },
   { icon: Users, title: "Expert Support", desc: "Camera specialists" },
 ]
 
@@ -157,7 +157,7 @@ const personas = [
   {
     title: "Beginner",
     icon: Sparkles,
-    budget: "SAR 1,500 - 3,500",
+    budget: "﷼ 1,500 - 3,500",
     recommendation: "Entry mirrorless or DSLR with kit lens",
     features: ["Easy auto modes", "Guided shooting", "Wi-Fi sharing", "Lightweight body"],
     topPick: "Canon EOS R50",
@@ -165,7 +165,7 @@ const personas = [
   {
     title: "Enthusiast",
     icon: Aperture,
-    budget: "SAR 3,500 - 8,000",
+    budget: "﷼ 3,500 - 8,000",
     recommendation: "Mid-range mirrorless with fast autofocus",
     features: ["Advanced AF system", "Weather sealing", "4K 60fps video", "Dual card slots"],
     topPick: "Sony A6700",
@@ -173,7 +173,7 @@ const personas = [
   {
     title: "Professional",
     icon: Award,
-    budget: "SAR 8,000 - 18,000",
+    budget: "﷼ 8,000 - 18,000",
     recommendation: "Full-frame mirrorless with pro lens",
     features: ["Full-frame sensor", "8K video", "AI tracking AF", "Pro build quality"],
     topPick: "Canon EOS R5 II",
@@ -181,7 +181,7 @@ const personas = [
   {
     title: "Content Creator",
     icon: Video,
-    budget: "SAR 2,500 - 7,000",
+    budget: "﷼ 2,500 - 7,000",
     recommendation: "Vlog-friendly camera with flip screen",
     features: ["Flip screen", "Mic input", "Eye AF for selfie", "Stabilization"],
     topPick: "Sony ZV-E10 II",
@@ -231,7 +231,7 @@ const comparisonCameras = [
 const articles = [
   { title: "Best Cameras for Landscape Photography in 2026", category: "Buying Guide", image: "/images/clp/blog-landscape.jpg", readTime: "8 min read" },
   { title: "Mirrorless vs DSLR: Which Should You Buy?", category: "Comparison", image: "/images/clp/blog-mirrorless-vs-dslr.jpg", readTime: "12 min read" },
-  { title: "Top Vlogging Cameras Under SAR 5,000", category: "Best Of", image: "/images/clp/blog-vlogging.jpg", readTime: "6 min read" },
+  { title: "Top Vlogging Cameras Under ﷼ 5,000", category: "Best Of", image: "/images/clp/blog-vlogging.jpg", readTime: "6 min read" },
 ]
 
 /* ------------------------------------------------------------------ */
@@ -450,7 +450,7 @@ export default function CamerasLandingPage() {
                   <div className="mt-3 flex items-center gap-4 text-xs text-white/50">
                     <span>{type.count} products</span>
                     <span className="h-1 w-1 rounded-full bg-white/30" />
-                    <span>From SAR {type.from.toLocaleString()}</span>
+                    <span>From ﷼ {type.from.toLocaleString()}</span>
                   </div>
                 </div>
               </a>
@@ -721,7 +721,7 @@ export default function CamerasLandingPage() {
                     <Gift className="h-4 w-4" /> Limited Time
                   </span>
                   <h3 className="mt-4 text-2xl font-bold text-white lg:text-3xl">Camera + Lens Bundles</h3>
-                  <p className="mt-2 max-w-md text-white/60">Save up to SAR 3,500 when you buy a complete kit.</p>
+                  <p className="mt-2 max-w-md text-white/60">Save up to ﷼ 3,500 when you buy a complete kit.</p>
                   <a href="#" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-gradient px-6 py-3 text-sm font-semibold text-white transition-all hover:opacity-90">
                     Shop All Bundles <ArrowRight className="h-4 w-4" />
                   </a>
@@ -734,13 +734,13 @@ export default function CamerasLandingPage() {
               {dealBundles.map((d) => (
                 <div key={d.title} className="group overflow-hidden rounded-xl border border-border bg-card p-6 transition-all hover:shadow-lg hover:-translate-y-0.5">
                   <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-600 dark:bg-red-950/30 dark:text-red-400">
-                    <Package className="h-3 w-3" /> Save SAR {d.savings.toLocaleString()}
+                    <Package className="h-3 w-3" /> Save ﷼ {d.savings.toLocaleString()}
                   </div>
                   <h4 className="text-lg font-bold text-foreground">{d.title}</h4>
                   <p className="mt-1 text-sm text-muted-foreground">{d.desc}</p>
                   <div className="mt-4 flex items-baseline gap-3">
-                    <span className="text-2xl font-bold text-foreground">SAR {d.price.toLocaleString()}</span>
-                    <span className="text-sm text-muted-foreground line-through">SAR {d.originalPrice.toLocaleString()}</span>
+                    <span className="text-2xl font-bold text-foreground">﷼ {d.price.toLocaleString()}</span>
+                    <span className="text-sm text-muted-foreground line-through">﷼ {d.originalPrice.toLocaleString()}</span>
                   </div>
                   <a href="#" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-gradient py-3 text-sm font-semibold text-white transition-all hover:opacity-90">
                     View Bundle <ArrowRight className="h-4 w-4" />
@@ -793,7 +793,7 @@ export default function CamerasLandingPage() {
                   <td className="px-6 py-4 text-sm font-semibold text-muted-foreground">Price</td>
                   {comparisonCameras.map((c) => (
                     <td key={c.name} className="px-6 py-4 text-center">
-                      <p className="text-lg font-bold text-foreground">SAR {c.price.toLocaleString()}</p>
+                      <p className="text-lg font-bold text-foreground">﷼ {c.price.toLocaleString()}</p>
                       <a href="#" className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
                         View Details <ArrowRight className="h-3 w-3" />
                       </a>

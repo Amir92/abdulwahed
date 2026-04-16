@@ -179,7 +179,7 @@ export default function CheckoutPage() {
           <div className="w-full rounded-2xl border border-border bg-card p-4 text-sm space-y-2.5">
             <div className="flex justify-between">
               <span className="text-muted-foreground">Order Total</span>
-              <span className="font-bold text-foreground">SAR {total.toLocaleString()}</span>
+              <span className="font-bold text-foreground">﷼ {total.toLocaleString()}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">Estimated Delivery</span>
@@ -432,7 +432,7 @@ export default function CheckoutPage() {
                   <p className="text-sm font-semibold text-foreground mb-1">Pay in 4 with Tabby</p>
                   <p className="text-xs text-muted-foreground">
                     Split your purchase into 4 interest-free payments of{" "}
-                    <span className="font-bold text-foreground">SAR {Math.round(total / 4).toLocaleString()}</span> every month. No fees, no interest.
+                    <span className="font-bold text-foreground">﷼ {Math.round(total / 4).toLocaleString()}</span> every month. No fees, no interest.
                   </p>
                 </div>
               )}
@@ -443,7 +443,7 @@ export default function CheckoutPage() {
                   <p className="text-sm font-semibold text-foreground mb-1">Split in 3 with Tamara</p>
                   <p className="text-xs text-muted-foreground">
                     Pay{" "}
-                    <span className="font-bold text-foreground">SAR {Math.round(total / 3).toLocaleString()}</span>{" "}
+                    <span className="font-bold text-foreground">﷼ {Math.round(total / 3).toLocaleString()}</span>{" "}
                     now, then in 30 and 60 days. Zero interest.
                   </p>
                 </div>
@@ -469,7 +469,7 @@ export default function CheckoutPage() {
             >
               <span className="text-sm font-semibold text-foreground">Order Summary ({orderItems.length} items)</span>
               <div className="flex items-center gap-2">
-                <span className="text-sm font-bold text-foreground">SAR {total.toLocaleString()}</span>
+                <span className="text-sm font-bold text-foreground">﷼ {total.toLocaleString()}</span>
                 {showSummary ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
               </div>
             </button>
@@ -495,7 +495,7 @@ export default function CheckoutPage() {
                         {item.variant && <p className="text-[10px] text-muted-foreground">{item.variant}</p>}
                       </div>
                       <span className="text-sm font-bold text-foreground flex-shrink-0">
-                        SAR {(item.price * item.qty).toLocaleString()}
+                        ﷼ {(item.price * item.qty).toLocaleString()}
                       </span>
                     </div>
                   ))}
@@ -508,7 +508,7 @@ export default function CheckoutPage() {
                   <div className="flex items-center gap-2 rounded-xl bg-green-50 border border-green-200 px-3 py-2">
                     <Tag className="h-3.5 w-3.5 text-green-600 flex-shrink-0" />
                     <span className="text-xs font-semibold text-green-700 flex-1">{promoCode} applied</span>
-                    <span className="text-xs font-bold text-green-700">-SAR {couponDiscount.toLocaleString()}</span>
+                    <span className="text-xs font-bold text-green-700">-﷼ {couponDiscount.toLocaleString()}</span>
                   </div>
                 )}
 
@@ -516,18 +516,18 @@ export default function CheckoutPage() {
                 <div className="space-y-2.5 text-sm">
                   <div className="flex justify-between text-muted-foreground">
                     <span>Subtotal</span>
-                    <span className="font-medium text-foreground">SAR {subtotal.toLocaleString()}</span>
+                    <span className="font-medium text-foreground">﷼ {subtotal.toLocaleString()}</span>
                   </div>
                   {savings > 0 && (
                     <div className="flex justify-between text-green-600">
                       <span>Item savings</span>
-                      <span className="font-semibold">-SAR {savings.toLocaleString()}</span>
+                      <span className="font-semibold">-﷼ {savings.toLocaleString()}</span>
                     </div>
                   )}
                   {couponDiscount > 0 && (
                     <div className="flex justify-between text-green-600">
                       <span>Coupon ({promoCode})</span>
-                      <span className="font-semibold">-SAR {couponDiscount.toLocaleString()}</span>
+                      <span className="font-semibold">-﷼ {couponDiscount.toLocaleString()}</span>
                     </div>
                   )}
                   <div className="flex justify-between text-muted-foreground">
@@ -539,7 +539,7 @@ export default function CheckoutPage() {
                 <div className="border-t border-border pt-3 flex justify-between items-center">
                   <span className="text-base font-bold text-foreground">Total</span>
                   <div className="text-right">
-                    <span className="text-xl font-bold text-foreground">SAR {total.toLocaleString()}</span>
+                    <span className="text-xl font-bold text-foreground">﷼ {total.toLocaleString()}</span>
                     <p className="text-[10px] text-muted-foreground">Inclusive of VAT</p>
                   </div>
                 </div>
@@ -571,7 +571,7 @@ export default function CheckoutPage() {
       <div className="fixed bottom-16 left-0 right-0 z-40 md:hidden border-t border-border bg-card/95 backdrop-blur-md px-4 py-3">
         <div className="flex items-center justify-between mb-2">
           <span className="text-xs text-muted-foreground">{orderItems.reduce((s, i) => s + i.qty, 0)} items</span>
-          <span className="text-base font-bold text-foreground">SAR {total.toLocaleString()}</span>
+          <span className="text-base font-bold text-foreground">﷼ {total.toLocaleString()}</span>
         </div>
         <Button
           onClick={() => setOrderPlaced(true)}
@@ -579,7 +579,7 @@ export default function CheckoutPage() {
           className="w-full h-12 rounded-xl bg-brand-gradient text-white font-bold text-sm disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <Lock className="h-4 w-4 mr-2" />
-          Place Order · SAR {total.toLocaleString()}
+          Place Order · ﷼ {total.toLocaleString()}
         </Button>
       </div>
 

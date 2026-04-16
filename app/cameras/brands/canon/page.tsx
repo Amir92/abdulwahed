@@ -123,7 +123,7 @@ const newReleases = [
 
 /* Promotions */
 const promotions = [
-  { title: "Canon Summer Cashback", desc: "Get up to SAR 1,500 cashback on EOS R bodies", code: "CANONBACK", validTill: "Mar 31, 2026" },
+  { title: "Canon Summer Cashback", desc: "Get up to ﷼ 1,500 cashback on EOS R bodies", code: "CANONBACK", validTill: "Mar 31, 2026" },
   { title: "Student Discount", desc: "Extra 10% off all Canon cameras with valid ID", code: "CANONSTUDENT", validTill: "Ongoing" },
   { title: "Bundle & Save", desc: "Free RF 50mm f/1.8 with any EOS R5 II purchase", code: "R5BUNDLE", validTill: "Limited Stock" },
 ]
@@ -176,7 +176,7 @@ const compRows = [
   { spec: "IBIS", r5: "8.5 stops", r6: "8 stops", r8: "No", r50: "No" },
   { spec: "Weight", r5: "738g", r6: "670g", r8: "461g", r50: "375g" },
   { spec: "Burst", r5: "30fps", r6: "40fps", r8: "40fps", r50: "15fps" },
-  { spec: "Price", r5: "SAR 16,499", r6: "SAR 10,999", r8: "SAR 5,999", r50: "SAR 2,999" },
+  { spec: "Price", r5: "﷼ 16,499", r6: "﷼ 10,999", r8: "﷼ 5,999", r50: "﷼ 2,999" },
 ]
 
 /* Camera Finder */
@@ -201,10 +201,10 @@ const finderSteps = [
   {
     question: "What's your budget?",
     options: [
-      { label: "Under SAR 4,000", icon: CreditCard },
-      { label: "SAR 4,000 - 8,000", icon: CreditCard },
-      { label: "SAR 8,000 - 15,000", icon: CreditCard },
-      { label: "SAR 15,000+", icon: CreditCard },
+      { label: "Under ﷼ 4,000", icon: CreditCard },
+      { label: "﷼ 4,000 - 8,000", icon: CreditCard },
+      { label: "﷼ 8,000 - 15,000", icon: CreditCard },
+      { label: "﷼ 15,000+", icon: CreditCard },
     ],
   },
 ]
@@ -214,26 +214,26 @@ const finderResults: Record<string, { camera: string; reason: string; price: num
     { camera: "Canon EOS R50", reason: "Best all-round starter with 4K video and Canon's AI AF.", price: 2999, image: "/images/plp/mirrorless/canon-r50.jpg" },
     { camera: "Canon EOS R8", reason: "Full-frame quality at an entry-level price point.", price: 5999, image: "/images/plp/mirrorless/canon-r8.jpg" },
   ],
-  "Portraits & People-Beginner-Under SAR 4,000": [
+  "Portraits & People-Beginner-Under ﷼ 4,000": [
     { camera: "Canon EOS R50", reason: "Lightweight with eye-detect AF and beautiful Canon skin tones.", price: 2999, image: "/images/plp/mirrorless/canon-r50.jpg" },
   ],
-  "Portraits & People-Enthusiast-SAR 4,000 - 8,000": [
+  "Portraits & People-Enthusiast-﷼ 4,000 - 8,000": [
     { camera: "Canon EOS R8", reason: "Full-frame sensor for stunning bokeh and low-light portraits.", price: 5999, image: "/images/plp/mirrorless/canon-r8.jpg" },
   ],
-  "Portraits & People-Professional-SAR 15,000+": [
+  "Portraits & People-Professional-﷼ 15,000+": [
     { camera: "Canon EOS R5 Mark II", reason: "45MP for ultimate detail. Best eye AF in the industry.", price: 16499, image: "/images/plp/mirrorless/canon-r5ii.jpg" },
   ],
-  "Video & Content-Beginner-Under SAR 4,000": [
+  "Video & Content-Beginner-Under ﷼ 4,000": [
     { camera: "Canon PowerShot V10", reason: "Pocket-sized 4K vlogging camera with built-in stand.", price: 1499, image: "/images/brands/canon-v10.jpg" },
     { camera: "Canon EOS R50", reason: "Great for YouTube with 4K, flip screen, and compact size.", price: 2999, image: "/images/plp/mirrorless/canon-r50.jpg" },
   ],
-  "Video & Content-Enthusiast-SAR 8,000 - 15,000": [
+  "Video & Content-Enthusiast-﷼ 8,000 - 15,000": [
     { camera: "Canon EOS R6 Mark III", reason: "6K oversampled 4K, incredible stabilization, and Log recording.", price: 10999, image: "/images/plp/mirrorless/canon-r6iii.jpg" },
   ],
-  "Sports & Action-Professional-SAR 15,000+": [
+  "Sports & Action-Professional-﷼ 15,000+": [
     { camera: "Canon EOS R5 Mark II", reason: "30fps burst, AI tracking, and pre-capture ensure you never miss the moment.", price: 16499, image: "/images/plp/mirrorless/canon-r5ii.jpg" },
   ],
-  "Landscape & Travel-Enthusiast-SAR 4,000 - 8,000": [
+  "Landscape & Travel-Enthusiast-﷼ 4,000 - 8,000": [
     { camera: "Canon EOS R8", reason: "Lightest full-frame Canon. Stunning dynamic range for landscapes.", price: 5999, image: "/images/plp/mirrorless/canon-r8.jpg" },
   ],
 }
@@ -293,7 +293,7 @@ function CameraFinder() {
               <div className="flex-1">
                 <p className="text-sm font-bold text-foreground">{r.camera}</p>
                 <p className="mt-1 text-xs text-muted-foreground">{r.reason}</p>
-                <p className="mt-2 text-sm font-bold text-foreground">SAR {r.price.toLocaleString()}</p>
+                <p className="mt-2 text-sm font-bold text-foreground">﷼ {r.price.toLocaleString()}</p>
               </div>
             </div>
           ))}
@@ -535,11 +535,11 @@ export default function CanonBrandPage() {
                   <span className="text-[10px] text-muted-foreground">({d.reviews})</span>
                 </div>
                 <div className="mt-1.5 flex items-baseline gap-2">
-                  <span className="text-base font-bold text-foreground">SAR {d.price.toLocaleString()}</span>
-                  <span className="text-xs text-muted-foreground line-through">SAR {d.originalPrice.toLocaleString()}</span>
+                  <span className="text-base font-bold text-foreground">﷼ {d.price.toLocaleString()}</span>
+                  <span className="text-xs text-muted-foreground line-through">﷼ {d.originalPrice.toLocaleString()}</span>
                 </div>
                 <span className="mt-1 inline-flex w-fit items-center gap-1 rounded bg-green-50 px-1.5 py-0.5 text-[10px] font-semibold text-green-700">
-                  Save SAR {d.savings.toLocaleString()}
+                  Save ﷼ {d.savings.toLocaleString()}
                 </span>
               </div>
             </a>
@@ -576,8 +576,8 @@ export default function CanonBrandPage() {
                     <span className="text-[10px] text-muted-foreground">({nr.reviews})</span>
                   </div>
                   <div className="mt-2 flex items-baseline gap-2">
-                    <span className="text-lg font-bold text-foreground">SAR {nr.price.toLocaleString()}</span>
-                    {nr.originalPrice && <span className="text-xs text-muted-foreground line-through">SAR {nr.originalPrice.toLocaleString()}</span>}
+                    <span className="text-lg font-bold text-foreground">﷼ {nr.price.toLocaleString()}</span>
+                    {nr.originalPrice && <span className="text-xs text-muted-foreground line-through">﷼ {nr.originalPrice.toLocaleString()}</span>}
                   </div>
                   <button className="mt-3 w-full rounded-lg bg-[#c4161c] py-2 text-xs font-semibold text-white hover:bg-[#a01218] transition-colors">
                     Add to Cart
@@ -603,10 +603,10 @@ export default function CanonBrandPage() {
               </div>
               <div className="mt-4 text-center">
                 <div className="flex items-center justify-center gap-3">
-                  <span className="text-2xl font-bold text-foreground">SAR {flagship.price.toLocaleString()}</span>
-                  {flagship.originalPrice && <span className="text-sm text-muted-foreground line-through">SAR {flagship.originalPrice.toLocaleString()}</span>}
+                  <span className="text-2xl font-bold text-foreground">﷼ {flagship.price.toLocaleString()}</span>
+                  {flagship.originalPrice && <span className="text-sm text-muted-foreground line-through">﷼ {flagship.originalPrice.toLocaleString()}</span>}
                 </div>
-                <p className="mt-1 text-xs text-muted-foreground">or SAR {Math.round(flagship.price / 12).toLocaleString()}/mo with Tamara</p>
+                <p className="mt-1 text-xs text-muted-foreground">or ﷼ {Math.round(flagship.price / 12).toLocaleString()}/mo with Tamara</p>
                 <div className="mt-3 flex justify-center gap-2">
                   <button className="inline-flex items-center gap-2 rounded-xl bg-[#c4161c] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#a01218]">
                     <ShoppingCart className="h-4 w-4" /> Add to Cart
@@ -653,7 +653,7 @@ export default function CanonBrandPage() {
                 {l.badge && <span className="mb-1 inline-block rounded bg-[#c4161c]/10 px-1.5 py-0.5 text-[9px] font-semibold text-[#c4161c]">{l.badge}</span>}
                 <h4 className="text-xs font-bold text-foreground line-clamp-1">{l.name}</h4>
                 <span className="mt-0.5 block text-[10px] text-muted-foreground">{l.type}</span>
-                <p className="mt-1.5 text-sm font-bold text-foreground">SAR {l.price.toLocaleString()}</p>
+                <p className="mt-1.5 text-sm font-bold text-foreground">﷼ {l.price.toLocaleString()}</p>
               </div>
             </a>
           ))}
@@ -812,7 +812,7 @@ export default function CanonBrandPage() {
               <p className="mt-0.5 text-xs text-muted-foreground">Split into 3-12 monthly installments. Zero interest.</p>
             </div>
             <div className="flex-shrink-0 text-center">
-              <p className="text-lg font-bold text-foreground">SAR 125</p>
+              <p className="text-lg font-bold text-foreground">﷼ 125</p>
               <p className="text-[10px] text-muted-foreground">/month from</p>
             </div>
           </div>
