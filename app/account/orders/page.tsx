@@ -241,7 +241,7 @@ function OrderCard({ order }: { order: typeof allOrders[0] }) {
           <div className="h-6 w-px bg-border hidden sm:block" />
           <div>
             <p className="text-xs text-muted-foreground">Total</p>
-            <p className="text-sm font-bold text-foreground">SAR {order.total.toLocaleString()}</p>
+            <p className="text-sm font-bold text-foreground">&#x20C1; {order.total.toLocaleString()}</p>
           </div>
         </div>
         <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold ${status.color} ${status.bg}`}>

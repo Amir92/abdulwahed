@@ -296,9 +296,9 @@ export default function OrderDetailPage() {
                           <span className="text-xs text-muted-foreground">Qty: {item.qty}</span>
                           <div className="flex items-center gap-2">
                             {item.originalPrice > item.price && (
-                              <span className="text-xs line-through text-muted-foreground">SAR {item.originalPrice}</span>
+                              <span className="text-xs line-through text-muted-foreground">&#x20C1; {item.originalPrice}</span>
                             )}
-                            <span className="text-sm font-bold text-foreground">SAR {item.price * item.qty}</span>
+                            <span className="text-sm font-bold text-foreground">&#x20C1; {item.price * item.qty}</span>
                           </div>
                         </div>
                       </div>
@@ -330,18 +330,18 @@ export default function OrderDetailPage() {
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between text-muted-foreground">
                     <span>Subtotal</span>
-                    <span>SAR {order.subtotal.toLocaleString()}</span>
+                    <span>&#x20C1; {order.subtotal.toLocaleString()}</span>
                   </div>
                   {order.discount > 0 && (
                     <div className="flex justify-between text-green-600">
                       <span>Product Discount</span>
-                      <span>- SAR {order.discount}</span>
+                      <span>- &#x20C1; {order.discount}</span>
                     </div>
                   )}
                   {order.couponDiscount > 0 && (
                     <div className="flex justify-between text-green-600">
                       <span>Coupon ({order.coupon})</span>
-                      <span>- SAR {order.couponDiscount}</span>
+                      <span>- &#x20C1; {order.couponDiscount}</span>
                     </div>
                   )}
                   <div className="flex justify-between text-muted-foreground">
@@ -350,7 +350,7 @@ export default function OrderDetailPage() {
                   </div>
                   <div className="border-t border-border pt-2 flex justify-between font-bold text-foreground">
                     <span>Total</span>
-                    <span>SAR {order.total.toLocaleString()}</span>
+                    <span>&#x20C1; {order.total.toLocaleString()}</span>
                   </div>
                   <div className="pt-1 flex items-center justify-between text-xs text-muted-foreground">
                     <span>{order.paymentMethod}</span>

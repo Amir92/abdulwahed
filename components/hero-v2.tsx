@@ -14,7 +14,7 @@ const slides = [
     cta: "Shop Cameras",
     href: "/cameras",
     image: "/images/home/hero-cameras.jpg",
-    price: "From SAR 4,999",
+    price: "From &#x20C1; 4,999",
   },
   {
     id: 2,
@@ -24,7 +24,7 @@ const slides = [
     cta: "Shop Coffee Machines",
     href: "#",
     image: "/images/home/hero-coffee.jpg",
-    price: "From SAR 2,299",
+    price: "From &#x20C1; 2,299",
   },
   {
     id: 3,
@@ -34,7 +34,7 @@ const slides = [
     cta: "Shop Dyson",
     href: "#",
     image: "/images/home/hero-dyson.jpg",
-    price: "From SAR 1,699",
+    price: "From &#x20C1; 1,699",
   },
 ]
 

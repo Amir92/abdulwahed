@@ -65,7 +65,7 @@ export function RecentlyViewed() {
               <h3 className="truncate text-[11px] font-medium text-foreground transition-colors group-hover:text-primary">
                 {product.name}
               </h3>
-              <p className="text-xs font-bold text-foreground">SAR {product.price.toLocaleString()}</p>
+              <p className="text-xs font-bold text-foreground">&#x20C1; {product.price.toLocaleString()}</p>
             </div>
           </a>
         ))}

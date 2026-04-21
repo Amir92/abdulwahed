@@ -127,7 +127,7 @@ export function RecentlyViewed() {
                 </div>
                 <div className="flex items-baseline gap-1.5">
                   <span className="text-sm font-bold text-foreground">
-                    SAR {product.price.toLocaleString()}
+                    &#x20C1; {product.price.toLocaleString()}
                   </span>
                 </div>
                 {discount > 0 && (

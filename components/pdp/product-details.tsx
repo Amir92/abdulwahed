@@ -156,20 +156,20 @@ export function ProductDetails() {
             <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">B</span>
             <div className="flex-1">
               <p className="text-sm font-medium text-foreground">Bank Offer: 5% cashback on Al Rajhi credit cards</p>
-              <p className="text-xs text-muted-foreground">Min transaction SAR 500. Max cashback SAR 200.</p>
+              <p className="text-xs text-muted-foreground">Min transaction &#x20C1; 500. Max cashback &#x20C1; 200.</p>
             </div>
           </div>
           <div className="flex items-start gap-3 rounded-lg border border-purple-200 bg-purple-50/60 p-3 dark:border-purple-800 dark:bg-purple-950/30">
             <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-purple-600 text-xs font-bold text-white">+</span>
             <div className="flex-1">
-              <p className="text-sm font-medium text-foreground">Buy with Canon EOS R6 and save SAR 800</p>
+              <p className="text-sm font-medium text-foreground">Buy with Canon EOS R6 and save &#x20C1; 800</p>
               <p className="text-xs text-muted-foreground">Combo discount applied at checkout.</p>
             </div>
           </div>
           <div className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50/60 p-3 dark:border-amber-800 dark:bg-amber-950/30">
             <Gift className="mt-0.5 h-5 w-5 flex-shrink-0 text-amber-600" />
             <div className="flex-1">
-              <p className="text-sm font-medium text-foreground">FREE Canon Lens Hood EW-88E <span className="font-bold text-amber-700 dark:text-amber-400">(Worth SAR 249)</span></p>
+              <p className="text-sm font-medium text-foreground">FREE Canon Lens Hood EW-88E <span className="font-bold text-amber-700 dark:text-amber-400">(Worth &#x20C1; 249)</span></p>
               <p className="text-xs text-muted-foreground">Free gift included with this purchase. Auto-added to cart.</p>
             </div>
           </div>

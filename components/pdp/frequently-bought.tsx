@@ -100,7 +100,7 @@ export function FrequentlyBought() {
                   </p>
                   <div className="mt-1.5 flex items-baseline gap-1.5">
                     <span className="text-sm font-bold text-foreground">
-                      SAR {item.price.toLocaleString()}
+                      &#x20C1; {item.price.toLocaleString()}
                     </span>
                     {item.originalPrice && (
                       <span className="text-xs text-muted-foreground line-through">
@@ -122,11 +122,11 @@ export function FrequentlyBought() {
               Bundle Price ({selectedItems.length} items)
             </p>
             <p className="mt-1 text-2xl font-bold text-foreground">
-              SAR {totalPrice.toLocaleString()}
+              &#x20C1; {totalPrice.toLocaleString()}
             </p>
             {savings > 0 && (
               <p className="mt-1 text-sm font-semibold text-green-600">
-                Save SAR {savings.toLocaleString()}
+                Save &#x20C1; {savings.toLocaleString()}
               </p>
             )}
             <Button

@@ -50,11 +50,11 @@ const sortOptions: { value: SortOption; label: string }[] = [
 const brandOptions = ["Canon", "Sony", "Nikon", "Fujifilm"]
 const sensorOptions = ["Full Frame", "APS-C"]
 const priceRanges = [
-  { label: "Under SAR 3,000", min: 0, max: 3000 },
-  { label: "SAR 3,000 - 6,000", min: 3000, max: 6000 },
-  { label: "SAR 6,000 - 10,000", min: 6000, max: 10000 },
-  { label: "SAR 10,000 - 15,000", min: 10000, max: 15000 },
-  { label: "Above SAR 15,000", min: 15000, max: 999999 },
+  { label: "Under &#x20C1; 3,000", min: 0, max: 3000 },
+  { label: "&#x20C1; 3,000 - 6,000", min: 3000, max: 6000 },
+  { label: "&#x20C1; 6,000 - 10,000", min: 6000, max: 10000 },
+  { label: "&#x20C1; 10,000 - 15,000", min: 10000, max: 15000 },
+  { label: "Above &#x20C1; 15,000", min: 15000, max: 999999 },
 ]
 const videoOptions = ["4K", "6K", "6.2K", "8K"]
 
@@ -334,7 +334,7 @@ export default function MirrorlessPLP() {
             {/* Quick trust badges */}
             <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
               <span className="flex items-center gap-1.5"><Shield className="h-3.5 w-3.5 text-primary" /> Authorized Dealer</span>
-              <span className="flex items-center gap-1.5"><Truck className="h-3.5 w-3.5 text-primary" /> Free Shipping over SAR 500</span>
+              <span className="flex items-center gap-1.5"><Truck className="h-3.5 w-3.5 text-primary" /> Free Shipping over &#x20C1; 500</span>
               <span className="flex items-center gap-1.5"><Star className="h-3.5 w-3.5 text-primary" /> 3-Year Warranty</span>
             </div>
           </div>

@@ -296,8 +296,8 @@ function WishlistCard({
 
         {/* Price */}
         <div className="flex items-baseline gap-1.5 mb-3">
-          <span className="text-base font-bold text-foreground">SAR {item.price.toLocaleString()}</span>
-          <span className="text-xs text-muted-foreground line-through">SAR {item.originalPrice.toLocaleString()}</span>
+          <span className="text-base font-bold text-foreground">&#x20C1; {item.price.toLocaleString()}</span>
+          <span className="text-xs text-muted-foreground line-through">&#x20C1; {item.originalPrice.toLocaleString()}</span>
         </div>
 
         {/* Actions */}

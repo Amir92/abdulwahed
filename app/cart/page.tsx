@@ -69,7 +69,7 @@ const initialCart: CartItem[] = [
 ]
 
 const availableCoupons = [
-  { code: "EID10", discount: "10% off", desc: "10% off on all orders", min: "Min. order SAR 500", expiry: "Expires Apr 10" },
+  { code: "EID10", discount: "10% off", desc: "10% off on all orders", min: "Min. order &#x20C1; 500", expiry: "Expires Apr 10" },
   { code: "WELCOME5", discount: "5% off", desc: "5% off for new customers", min: "No minimum order", expiry: "Expires Apr 30" },
   { code: "FREESHIP", discount: "Free shipping", desc: "Free shipping on any order", min: "No minimum order", expiry: "Expires Apr 15" },
 ]
@@ -83,7 +83,7 @@ const recommendedProducts = [
 ]
 
 const trustBadges = [
-  { icon: Truck, label: "Free Delivery", sub: "Orders over SAR 49" },
+  { icon: Truck, label: "Free Delivery", sub: "Orders over &#x20C1; 49" },
   { icon: ShieldCheck, label: "Secure Payment", sub: "100% protected" },
   { icon: RotateCcw, label: "Easy Returns", sub: "30-day policy" },
 ]
@@ -212,11 +212,11 @@ export default function CartPage() {
 
                     <div className="flex items-baseline gap-2 mt-auto">
                       <span className="text-base md:text-lg font-bold text-foreground">
-                        SAR {(item.price * item.qty).toLocaleString()}
+                        &#x20C1; {(item.price * item.qty).toLocaleString()}
                       </span>
                       {item.originalPrice && (
                         <span className="text-xs text-muted-foreground line-through">
-                          SAR {(item.originalPrice * item.qty).toLocaleString()}
+                          &#x20C1; {(item.originalPrice * item.qty).toLocaleString()}
                         </span>
                       )}
                       {discountPct > 0 && (
@@ -282,8 +282,8 @@ export default function CartPage() {
                         <span className="text-[10px] font-medium text-muted-foreground">{p.rating} ({p.reviews})</span>
                       </div>
                       <div className="flex items-baseline gap-1.5">
-                        <span className="text-sm font-bold text-foreground">SAR {p.price}</span>
-                        <span className="text-[10px] text-muted-foreground line-through">SAR {p.originalPrice}</span>
+                        <span className="text-sm font-bold text-foreground">&#x20C1; {p.price}</span>
+                        <span className="text-[10px] text-muted-foreground line-through">&#x20C1; {p.originalPrice}</span>
                       </div>
                       <Button className="w-full h-7 rounded-lg bg-brand-gradient text-white text-[10px] font-semibold" style={{ minHeight: 0 }}>
                         Add to Cart
@@ -365,7 +365,7 @@ export default function CartPage() {
             >
               <span className="text-sm font-semibold text-foreground">Order Summary</span>
               <div className="flex items-center gap-2">
-                <span className="text-sm font-bold text-foreground">SAR {total.toLocaleString()}</span>
+                <span className="text-sm font-bold text-foreground">&#x20C1; {total.toLocaleString()}</span>
                 {showOrderSummary ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
               </div>
             </button>
@@ -378,18 +378,18 @@ export default function CartPage() {
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between text-muted-foreground">
                     <span>Subtotal ({items.reduce((s, i) => s + i.qty, 0)} items)</span>
-                    <span className="font-medium text-foreground">SAR {subtotal.toLocaleString()}</span>
+                    <span className="font-medium text-foreground">&#x20C1; {subtotal.toLocaleString()}</span>
                   </div>
                   {savings > 0 && (
                     <div className="flex justify-between text-green-600">
                       <span>You save</span>
-                      <span className="font-semibold">-SAR {savings.toLocaleString()}</span>
+                      <span className="font-semibold">-&#x20C1; {savings.toLocaleString()}</span>
                     </div>
                   )}
                   {appliedCoupon && couponDiscount > 0 && (
                     <div className="flex justify-between text-green-600">
                       <span>Coupon ({appliedCoupon.code})</span>
-                      <span className="font-semibold">-SAR {couponDiscount.toLocaleString()}</span>
+                      <span className="font-semibold">-&#x20C1; {couponDiscount.toLocaleString()}</span>
                     </div>
                   )}
                   {appliedCoupon?.code === "FREESHIP" && (
@@ -401,19 +401,19 @@ export default function CartPage() {
                   <div className="flex justify-between text-muted-foreground">
                     <span>Shipping</span>
                     <span className={`font-medium ${shipping === 0 ? 'text-green-600' : 'text-foreground'}`}>
-                      {shipping === 0 ? "FREE" : `SAR ${shipping}`}
+                      {shipping === 0 ? "FREE" : `&#x20C1; ${shipping}`}
                     </span>
                   </div>
                   {shipping > 0 && (
                     <p className="text-xs text-muted-foreground bg-secondary/50 rounded-lg px-3 py-2">
-                      Add SAR {(49 - subtotal).toLocaleString()} more for free shipping
+                      Add &#x20C1; {(49 - subtotal).toLocaleString()} more for free shipping
                     </p>
                   )}
                 </div>
 
                 <div className="border-t border-border pt-3 flex justify-between items-center">
                   <span className="text-base font-bold text-foreground">Total</span>
-                  <span className="text-xl font-bold text-foreground">SAR {total.toLocaleString()}</span>
+                  <span className="text-xl font-bold text-foreground">&#x20C1; {total.toLocaleString()}</span>
                 </div>
 
                 <Button asChild className="w-full h-12 rounded-xl bg-brand-gradient text-white font-bold text-base hover:opacity-90 transition-opacity">
@@ -483,7 +483,7 @@ export default function CartPage() {
       <div className="fixed bottom-16 left-0 right-0 z-30 md:hidden bg-card border-t border-border px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
         <div>
           <p className="text-xs text-muted-foreground">Total</p>
-          <p className="text-base font-bold text-foreground">SAR {total.toLocaleString()}</p>
+          <p className="text-base font-bold text-foreground">&#x20C1; {total.toLocaleString()}</p>
         </div>
         <Button className="flex-1 h-11 rounded-xl bg-brand-gradient text-white font-bold">
           Checkout

@@ -296,7 +296,7 @@ export default function AccountPage() {
                           </span>
                         </div>
                         <p className="text-xs text-muted-foreground mt-0.5">{order.date} · {order.items} {order.items === 1 ? "item" : "items"}</p>
-                        <p className="text-xs font-bold text-foreground mt-0.5">SAR {order.total.toLocaleString()}</p>
+                        <p className="text-xs font-bold text-foreground mt-0.5">&#x20C1; {order.total.toLocaleString()}</p>
                       </div>
                       <ChevronRight className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                     </a>

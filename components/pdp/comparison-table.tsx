@@ -128,7 +128,7 @@ export function ComparisonTable() {
                     {lens.name}
                   </p>
                   <p className="mt-1 text-base font-bold text-foreground">
-                    SAR {lens.price.toLocaleString()}
+                    &#x20C1; {lens.price.toLocaleString()}
                   </p>
                   <div className="mt-1 flex items-center justify-center gap-1">
                     <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />

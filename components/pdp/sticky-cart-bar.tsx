@@ -55,8 +55,8 @@ export function StickyCartBar() {
         {/* Price + Add to Cart */}
         <div className="flex items-center gap-4">
           <div className="hidden sm:block text-right">
-            <span className="text-lg font-bold text-foreground">SAR 8,499</span>
-            <span className="ml-2 text-sm text-muted-foreground line-through">SAR 9,499</span>
+            <span className="text-lg font-bold text-foreground">&#x20C1; 8,499</span>
+            <span className="ml-2 text-sm text-muted-foreground line-through">&#x20C1; 9,499</span>
           </div>
           <Button
             onClick={handleAddToCart}

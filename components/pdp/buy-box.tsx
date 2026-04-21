@@ -36,11 +36,11 @@ export function BuyBox() {
         {/* Price */}
         <div className="mb-1">
           <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-bold text-foreground">SAR 8,499</span>
-            <span className="text-sm text-muted-foreground line-through">SAR 9,499</span>
+            <span className="text-3xl font-bold text-foreground">&#x20C1; 8,499</span>
+            <span className="text-sm text-muted-foreground line-through">&#x20C1; 9,499</span>
           </div>
           <span className="mt-1 inline-block rounded bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-600 dark:bg-red-950/50 dark:text-red-400">
-            Save SAR 1,000 (11%)
+            Save &#x20C1; 1,000 (11%)
           </span>
           <p className="mt-1 text-xs text-muted-foreground">Inclusive of VAT</p>
         </div>
@@ -150,7 +150,7 @@ export function BuyBox() {
             </div>
             <div className="flex-1">
               <p className="text-sm font-medium text-foreground">
-                4 payments of <span className="font-bold">SAR 2,124.75</span>
+                4 payments of <span className="font-bold">&#x20C1; 2,124.75</span>
               </p>
               <p className="text-xs text-muted-foreground">No interest. No fees.</p>
             </div>
@@ -163,7 +163,7 @@ export function BuyBox() {
               <p className="text-sm font-medium text-foreground">
                 Split in <span className="font-bold">3 payments</span>
               </p>
-              <p className="text-xs text-muted-foreground">SAR 2,833 / month. 0% interest.</p>
+              <p className="text-xs text-muted-foreground">&#x20C1; 2,833 / month. 0% interest.</p>
             </div>
           </div>
           <hr className="border-border" />
