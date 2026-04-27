@@ -582,11 +582,10 @@ export default function CamerasLandingPage() {
               <button
                 key={b.name}
                 onClick={() => setActiveBrand(i)}
-                className={`rounded-full px-6 py-2.5 text-sm font-semibold transition-all ${
-                  activeBrand === i
+                className={`rounded-full px-6 py-2.5 text-sm font-semibold transition-all ${activeBrand === i
                     ? "bg-foreground text-background shadow-lg"
                     : "border border-border bg-card text-foreground hover:border-primary/30"
-                }`}
+                  }`}
               >
                 {b.name}
               </button>
@@ -626,8 +625,8 @@ export default function CamerasLandingPage() {
                   <span className="flex items-center gap-1.5"><Shield className="h-4 w-4 text-primary" /> Official warranty</span>
                   <span className="flex items-center gap-1.5"><Truck className="h-4 w-4 text-primary" /> Same-day delivery</span>
                 </div>
-  <a href={brands[activeBrand].name === "Canon" ? "/cameras/brands/canon" : "#"} className="mt-8 inline-flex w-fit items-center gap-2 rounded-xl bg-brand-gradient px-6 py-3 text-sm font-semibold text-white transition-all hover:opacity-90 hover:scale-105">
-  Shop {brands[activeBrand].name} Cameras <ArrowRight className="h-4 w-4" />
+                <a href={brands[activeBrand].name === "Canon" ? "/cameras/brands/canon" : "#"} className="mt-8 inline-flex w-fit items-center gap-2 rounded-xl bg-brand-gradient px-6 py-3 text-sm font-semibold text-white transition-all hover:opacity-90 hover:scale-105">
+                  Shop {brands[activeBrand].name} Cameras <ArrowRight className="h-4 w-4" />
                 </a>
               </div>
             </div>
