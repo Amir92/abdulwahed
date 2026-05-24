@@ -1,0 +1,671 @@
+{
+  "root_magento_id": 1171,
+  "root_name": "Category-V2",
+  "l1_sections": [
+    {
+      "name_en": "Phones \u0026 Personal Audio",
+      "children": [
+        {
+          "name_en": "Mobile Phones",
+          "children": [
+            {
+              "name_en": "iPhone",
+              "name_ar": "اكسسوارات  لهواتف الايفون"
+            },
+            {
+              "name_en": "Samsung",
+              "name_ar": "Samsung"
+            },
+            {
+              "name_en": "Honor",
+              "name_ar": "هونر"
+            },
+            {
+              "name_en": "Xiaomi"
+            }
+          ]
+        },
+        {
+          "name_en": "Audio",
+          "name_ar": "مشغلات موسيقى",
+          "children": [
+            {
+              "name_en": "Headphones"
+            },
+            {
+              "name_en": "Earphones"
+            },
+            {
+              "name_en": "Bluetooth Speakers"
+            }
+          ]
+        },
+        {
+          "name_en": "Smart Watch",
+          "name_ar": "ساعات ذكية",
+          "children": [
+            {
+              "name_en": "Apple",
+              "name_ar": "Apple"
+            },
+            {
+              "name_en": "Samsung",
+              "name_ar": "Samsung"
+            },
+            {
+              "name_en": "Huawei",
+              "name_ar": "هواوي"
+            },
+            {
+              "name_en": "Smart Watches Acc"
+            }
+          ]
+        },
+        {
+          "name_en": "Phone Accessories",
+          "children": [
+            {
+              "name_en": "Cables",
+              "name_ar": "Cables"
+            },
+            {
+              "name_en": "Chargers",
+              "name_ar": "Chargers"
+            },
+            {
+              "name_en": "Phone Protection"
+            }
+          ]
+        },
+        {
+          "name_en": "Storage Devices",
+          "children": [
+            {
+              "name_en": "Flash Memory"
+            },
+            {
+              "name_en": "Portable SSD"
+            },
+            {
+              "name_en": "Memory Card",
+              "name_ar": "SanDisk Extreme UHS-I microSDHC Memory Card"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name_en": "Gaming",
+      "name_ar": "العاب الفيديو",
+      "children": [
+        {
+          "name_en": "Console",
+          "children": [
+            {
+              "name_en": "PlayStation",
+              "name_ar": "بلاي ستيشن"
+            },
+            {
+              "name_en": "Xbox",
+              "name_ar": "إكس بوكس"
+            },
+            {
+              "name_en": "Nintendo"
+            }
+          ]
+        },
+        {
+          "name_en": "Gaming Accessories",
+          "name_ar": "إكسسوارات",
+          "children": [
+            {
+              "name_en": "Controller"
+            },
+            {
+              "name_en": "Headset",
+              "name_ar": "سماعات الأذن"
+            },
+            {
+              "name_en": "Cables",
+              "name_ar": "Cables"
+            },
+            {
+              "name_en": "Cases",
+              "name_ar": "Cases"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name_en": "TV \u0026 Entertainment",
+      "children": [
+        {
+          "name_en": "Television",
+          "children": [
+            {
+              "name_en": "LED TV"
+            },
+            {
+              "name_en": "Mini LED TV"
+            },
+            {
+              "name_en": "QNED TV"
+            },
+            {
+              "name_en": "Smart QLED TV"
+            },
+            {
+              "name_en": "Smart OLED TV"
+            }
+          ]
+        },
+        {
+          "name_en": "Home Entertainment",
+          "children": [
+            {
+              "name_en": "Home Theatre"
+            },
+            {
+              "name_en": "Soundbar"
+            },
+            {
+              "name_en": "Receivers \u0026 TV Box"
+            }
+          ]
+        },
+        {
+          "name_en": "TV Accessories",
+          "name_ar": "إكسسوارات",
+          "children": [
+            {
+              "name_en": "TV Stand"
+            },
+            {
+              "name_en": "Wall Brackets"
+            },
+            {
+              "name_en": "Cables",
+              "name_ar": "Cables"
+            }
+          ]
+        },
+        {
+          "name_en": "Monitors \u0026 Projectors",
+          "children": [
+            {
+              "name_en": "Monitors"
+            },
+            {
+              "name_en": "Projectors"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name_en": "Small Appliances",
+      "name_ar": "الأجهزه المنزليه الصغيره",
+      "children": [
+        {
+          "name_en": "Air Care",
+          "name_ar": "العنايه بالجو",
+          "children": [
+            {
+              "name_en": "Air Purifier",
+              "name_ar": "منقيات الهواء"
+            },
+            {
+              "name_en": "Fan",
+              "name_ar": "مراوح هوائيه"
+            }
+          ]
+        },
+        {
+          "name_en": "Coffee Makers \u0026 Grinders",
+          "name_ar": "محضرات القهوه",
+          "children": [
+            {
+              "name_en": "Accessories",
+              "name_ar": "الأكسسورات"
+            },
+            {
+              "name_en": "Coffee Bean",
+              "name_ar": "حبوب البن"
+            },
+            {
+              "name_en": "Coffee Grinder",
+              "name_ar": "مطحنة البن"
+            },
+            {
+              "name_en": "Fully Automatic Coffee Machine",
+              "name_ar": "ماكينات القهوه الاوتوماتيكيه"
+            },
+            {
+              "name_en": "Manual Coffee Machine",
+              "name_ar": "ماكينات القهوه اليدويه"
+            },
+            {
+              "name_en": "Maunal Coffee Machine",
+              "name_ar": "ماكينات القهوه اليدويه"
+            }
+          ]
+        },
+        {
+          "name_en": "Cooking",
+          "name_ar": "أدوات الطبخ",
+          "children": [
+            {
+              "name_en": "Air Fryer",
+              "name_ar": "القلايات الهوائيه"
+            },
+            {
+              "name_en": "Grill",
+              "name_ar": "الشوايات"
+            },
+            {
+              "name_en": "Microwave",
+              "name_ar": "أجهزة الميكروويف"
+            },
+            {
+              "name_en": "Oven",
+              "name_ar": "الأفران الكهربائيه"
+            },
+            {
+              "name_en": "Sandwich Maker",
+              "name_ar": "صانع السندوتشات"
+            },
+            {
+              "name_en": "Toaster",
+              "name_ar": "الحماصات"
+            }
+          ]
+        },
+        {
+          "name_en": "Floor Care",
+          "name_ar": "العنايه بالأرضيات",
+          "children": [
+            {
+              "name_en": "Bagged Vacuum",
+              "name_ar": "مكانس اسطوانيه بكيس"
+            },
+            {
+              "name_en": "Bagless Vacuum",
+              "name_ar": "مكانس بدون كيس"
+            },
+            {
+              "name_en": "Carpet Wash",
+              "name_ar": "مكانس غسيل السجاد"
+            },
+            {
+              "name_en": "Drum Vacuum",
+              "name_ar": "مكانس برميل"
+            },
+            {
+              "name_en": "Robotic Vacuum",
+              "name_ar": "المكانس الروبوتيه الذكيه"
+            },
+            {
+              "name_en": "Spot Cleaner",
+              "name_ar": "المكانس المحموله"
+            },
+            {
+              "name_en": "Upright Vacuum",
+              "name_ar": "المكانس العموديه"
+            },
+            {
+              "name_en": "Vacuum Accessories",
+              "name_ar": "اكسسورات المكانس"
+            }
+          ]
+        },
+        {
+          "name_en": "Food Preparation",
+          "name_ar": "أدوات المطبخ",
+          "children": [
+            {
+              "name_en": "Blender",
+              "name_ar": "الخلاطات"
+            },
+            {
+              "name_en": "Chopper",
+              "name_ar": "أدوات تقطيع الطعام"
+            },
+            {
+              "name_en": "Food Processor",
+              "name_ar": "محضرات الطعام"
+            },
+            {
+              "name_en": "Hand Blender",
+              "name_ar": "الخلاطات اليدويه"
+            },
+            {
+              "name_en": "Hand Mixer",
+              "name_ar": "الخلاطات اليدويه"
+            },
+            {
+              "name_en": "Kitchen Machine",
+              "name_ar": "العجانات"
+            },
+            {
+              "name_en": "Kitchen Machine Accessories",
+              "name_ar": "اكسسورات العجانات"
+            },
+            {
+              "name_en": "Meat Mincer",
+              "name_ar": "مفرمة اللحم"
+            }
+          ]
+        },
+        {
+          "name_en": "Garment Care",
+          "name_ar": "العنايه بالملابس",
+          "children": [
+            {
+              "name_en": "Garment Steamer",
+              "name_ar": "الكاويات العموديه"
+            },
+            {
+              "name_en": "Steam Iron",
+              "name_ar": "كاويات البخار"
+            }
+          ]
+        },
+        {
+          "name_en": "Juicer",
+          "name_ar": "عصارات"
+        },
+        {
+          "name_en": "Kettle \u0026 Tea Maker",
+          "name_ar": "غلايات ماء"
+        },
+        {
+          "name_en": "Water Dispenser",
+          "name_ar": "برادات الماء",
+          "children": [
+            {
+              "name_en": "Bottom Load",
+              "name_ar": "برادات تعبئه سفليه"
+            },
+            {
+              "name_en": "Top Load",
+              "name_ar": "برادات تعبئه علويه"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name_en": "Personal Care",
+      "name_ar": "العنايه الشخصيه",
+      "children": [
+        {
+          "name_en": "Men’s Grooming",
+          "name_ar": "العنايه الرجاليه",
+          "children": [
+            {
+              "name_en": "Body Groomer",
+              "name_ar": "مكائن حلاقة الجسم"
+            },
+            {
+              "name_en": "Hair Clipper",
+              "name_ar": "مكائن حلاقة الشعر"
+            },
+            {
+              "name_en": "Shavers",
+              "name_ar": "ماكينات الحلاقه"
+            },
+            {
+              "name_en": "Trimmer",
+              "name_ar": "مكائن التشذيب"
+            }
+          ]
+        },
+        {
+          "name_en": "Woman's Care",
+          "name_ar": "العنايه النسائيه",
+          "children": [
+            {
+              "name_en": "Accessories",
+              "name_ar": "الأكسسورات"
+            },
+            {
+              "name_en": "Air Styler",
+              "name_ar": "مصفف الشعر"
+            },
+            {
+              "name_en": "Bikini Trimmer",
+              "name_ar": "ماكينة تشذيب البيكيني"
+            },
+            {
+              "name_en": "Curler",
+              "name_ar": "مجعد الشعر"
+            },
+            {
+              "name_en": "Hair Dryer",
+              "name_ar": "مجفف الشعر"
+            },
+            {
+              "name_en": "Straightener",
+              "name_ar": "مملس الشعر"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name_en": "Photography",
+      "name_ar": "التصوير",
+      "source": "legacy_magento_868",
+      "children": [
+        {
+          "name_en": "Accessories",
+          "name_ar": "الاكسسوارات",
+          "source": "legacy_magento_868",
+          "children": [
+            {
+              "name_en": "Action Camera Accessories",
+              "name_ar": "اكسسوارات كاميرات الاكشن",
+              "source": "legacy_magento_868"
+            },
+            {
+              "name_en": "Bags and Cases",
+              "name_ar": "حقائب",
+              "source": "legacy_magento_868"
+            },
+            {
+              "name_en": "Batteries and Chargers",
+              "name_ar": "البطاريات و الشواحن",
+              "source": "legacy_magento_868"
+            },
+            {
+              "name_en": "Filters",
+              "name_ar": "الفلاتر",
+              "source": "legacy_magento_868"
+            },
+            {
+              "name_en": "Gimbals",
+              "name_ar": "الجيمبال",
+              "source": "legacy_magento_868"
+            },
+            {
+              "name_en": "Microphones and Wireless Transmitter ",
+              "name_ar": "المايكروفون و اجهزة الارسال الاسلكية",
+              "source": "legacy_magento_868"
+            },
+            {
+              "name_en": "More Accessories",
+              "name_ar": "اكسسوارات منوعة",
+              "source": "legacy_magento_868"
+            },
+            {
+              "name_en": "Photo Tripods",
+              "name_ar": "حامل الكاميرا",
+              "source": "legacy_magento_868"
+            },
+            {
+              "name_en": "Video Accessories",
+              "name_ar": "اكسسوارات الفيديو",
+              "source": "legacy_magento_868"
+            },
+            {
+              "name_en": "Video Tripods",
+              "name_ar": "حامل كاميرا تصوير الفيديو",
+              "source": "legacy_magento_868"
+            }
+          ]
+        },
+        {
+          "name_en": "All Cameras",
+          "name_ar": "جميع الكاميرات",
+          "source": "legacy_magento_868",
+          "children": [
+            {
+              "name_en": "Digital Cameras",
+              "name_ar": "الكاميرات الرقمية",
+              "source": "legacy_magento_868",
+              "children": [
+                {
+                  "name_en": "APS-C Cameras",
+                  "name_ar": "APS-C Cameras",
+                  "source": "legacy_magento_868"
+                },
+                {
+                  "name_en": "Action Cameras",
+                  "name_ar": "الكاميرات الاكشن",
+                  "source": "legacy_magento_868"
+                },
+                {
+                  "name_en": "Best Cameras for Vlogging",
+                  "name_ar": "أفضل الكاميرات ل Vlog",
+                  "source": "legacy_magento_868"
+                },
+                {
+                  "name_en": "DSLR Cameras",
+                  "name_ar": "كاميرات ال DSLR",
+                  "source": "legacy_magento_868"
+                },
+                {
+                  "name_en": "Full Frame Cameras",
+                  "name_ar": "كاميرات كامل الإطار",
+                  "source": "legacy_magento_868"
+                },
+                {
+                  "name_en": "Mirrorless Cameras",
+                  "name_ar": "كاميرات بدون مرآه",
+                  "source": "legacy_magento_868"
+                },
+                {
+                  "name_en": "Point \u0026 Shoot",
+                  "name_ar": "Point \u0026 Shoot",
+                  "source": "legacy_magento_868"
+                },
+                {
+                  "name_en": "Powerzoom",
+                  "name_ar": "Powerzoom",
+                  "source": "legacy_magento_868"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name_en": "All Lenses",
+          "name_ar": "جميع العدسات",
+          "source": "legacy_magento_868",
+          "children": [
+            {
+              "name_en": "DSLR Lenses",
+              "name_ar": "عدسات ال DSLR",
+              "source": "legacy_magento_868"
+            },
+            {
+              "name_en": "Mirrorless Lenses",
+              "name_ar": "عدسات بدون مرآه",
+              "source": "legacy_magento_868"
+            }
+          ]
+        },
+        {
+          "name_en": "Binoculars",
+          "name_ar": "المناظير (الدرابيل)",
+          "source": "legacy_magento_868"
+        },
+        {
+          "name_en": "Lighting",
+          "name_ar": "الاضاءة",
+          "source": "legacy_magento_868",
+          "children": [
+            {
+              "name_en": "Background",
+              "name_ar": "خلفيات",
+              "source": "legacy_magento_868"
+            },
+            {
+              "name_en": "Background Accessories",
+              "name_ar": "اكسسوارات خلفيات",
+              "source": "legacy_magento_868"
+            },
+            {
+              "name_en": "Continuous Lighting",
+              "name_ar": "إضاءة مستمرة",
+              "source": "legacy_magento_868",
+              "children": [
+                {
+                  "name_en": "Godox UL Series",
+                  "name_ar": "Godox UL Series",
+                  "source": "legacy_magento_868"
+                }
+              ]
+            },
+            {
+              "name_en": "Flash Accessories",
+              "name_ar": "اكسسوارات الفلاش",
+              "source": "legacy_magento_868"
+            },
+            {
+              "name_en": "Light Modifier",
+              "name_ar": "محسنات الإضاءة",
+              "source": "legacy_magento_868"
+            },
+            {
+              "name_en": "Lighting Accessories",
+              "name_ar": "اكسسوارات الاضاءة",
+              "source": "legacy_magento_868"
+            },
+            {
+              "name_en": "On Camera Flash",
+              "name_ar": "فلاش فوق الكاميرا ",
+              "source": "legacy_magento_868"
+            },
+            {
+              "name_en": "On Camera LED",
+              "name_ar": "إضاءة مستمرة فوق الكاميرا",
+              "source": "legacy_magento_868"
+            },
+            {
+              "name_en": "Strobe Lighting",
+              "name_ar": "فلاش استديو",
+              "source": "legacy_magento_868"
+            },
+            {
+              "name_en": "Studio Light",
+              "name_ar": "اضاءة الاستوديو",
+              "source": "legacy_magento_868"
+            }
+          ]
+        },
+        {
+          "name_en": "Nikon Z Series",
+          "name_ar": "Nikon Z Series",
+          "source": "legacy_magento_868"
+        },
+        {
+          "name_en": "Printing",
+          "name_ar": "طابعات و احبار",
+          "source": "legacy_magento_868"
+        }
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 import { useState, useRef, useCallback } from "react"
 import { ChevronUp, ChevronDown, ZoomIn, Share2, Heart } from "lucide-react"
 
-const images = [
+const FALLBACK_IMAGES = [
   "https://images.unsplash.com/photo-1606986628192-e0ec4e6a1319?w=800&h=800&fit=crop",
   "https://images.unsplash.com/photo-1617005082133-548c4dd27f35?w=800&h=800&fit=crop",
   "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&h=800&fit=crop",
@@ -11,7 +11,36 @@ const images = [
   "https://images.unsplash.com/photo-1581591524425-c7e0978865fc?w=800&h=800&fit=crop",
 ]
 
-export function ProductGallery() {
+export type ProductGalleryProps = {
+  /** When set and non-empty, replaces the demo Unsplash set (e.g. PDP test API gallery URLs). */
+  images?: string[];
+  productName?: string;
+  /** `api`: no Unsplash fallback — show empty state when there are no images. */
+  mode?: "demo" | "api";
+};
+
+export function ProductGallery(props: ProductGalleryProps = {}) {
+  const { images: imagesOverride, productName = "Product", mode = "demo" } = props
+  const images =
+    imagesOverride && imagesOverride.length > 0
+      ? imagesOverride
+      : mode === "api"
+        ? []
+        : FALLBACK_IMAGES
+
+  if (images.length === 0 && mode === "api") {
+    return (
+      <div className="md:sticky md:top-28">
+        <div className="flex aspect-square max-w-[580px] flex-col items-center justify-center rounded-xl border border-dashed border-border bg-muted/20 p-8 text-center">
+          <p className="text-sm font-medium text-foreground">No gallery images</p>
+          <p className="mt-2 max-w-sm text-xs text-muted-foreground">
+            The product API returned no usable <code className="rounded bg-muted px-1">images</code> or{" "}
+            <code className="rounded bg-muted px-1">gallery</code> URLs (check media host and paths).
+          </p>
+        </div>
+      </div>
+    )
+  }
   const [activeImage, setActiveImage] = useState(0)
   const [zoomed, setZoomed] = useState(false)
   const [zoomPos, setZoomPos] = useState({ x: 50, y: 50 })
@@ -95,7 +124,6 @@ export function ProductGallery() {
                   src={img}
                   alt={`View ${i + 1}`}
                   className="h-full w-full object-cover"
-                  crossOrigin="anonymous"
                 />
               </button>
             ))}
@@ -118,9 +146,8 @@ export function ProductGallery() {
           >
             <img
               src={images[activeImage]}
-              alt="Canon RF 24-70mm"
+              alt={productName}
               className="h-full w-full object-contain p-4 transition-transform duration-300"
-              crossOrigin="anonymous"
               style={
                 zoomed
                   ? { transform: "scale(2.5)", transformOrigin: `${zoomPos.x}% ${zoomPos.y}%` }
@@ -146,9 +173,8 @@ export function ProductGallery() {
           >
             <img
               src={images[activeImage]}
-              alt="Canon RF 24-70mm zoom"
+              alt={`${productName} zoom`}
               className="h-full w-full object-contain p-4 transition-transform duration-100"
-              crossOrigin="anonymous"
               style={{
                 transform: `scale(${mobileScale})`,
                 transformOrigin: `${mobileOrigin.x}% ${mobileOrigin.y}%`,
@@ -170,7 +196,7 @@ export function ProductGallery() {
                   activeImage === i ? "border-primary" : "border-transparent opacity-50"
                 }`}
               >
-                <img src={img} alt={`View ${i + 1}`} className="h-full w-full object-cover" crossOrigin="anonymous" />
+                <img src={img} alt={`View ${i + 1}`} className="h-full w-full object-cover" />
               </button>
             ))}
           </div>

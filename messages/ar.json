@@ -1,0 +1,32 @@
+{
+  "LocaleSwitcher": {
+    "label": "اللغة",
+    "ar": "العربية",
+    "en": "English"
+  },
+  "Header": {
+    "searchPlaceholder": "ابحث عن المنتجات...",
+    "searchPlaceholderShort": "بحث...",
+    "allCategories": "جميع الفئات",
+    "recent": "عمليات البحث الأخيرة",
+    "trending": "الأكثر بحثاً",
+    "account": "الحساب",
+    "myAccount": "حسابي",
+    "signIn": "تسجيل الدخول",
+    "orders": "طلباتي",
+    "cart": "السلة",
+    "menu": "القائمة",
+    "deliverTo": "التوصيل إلى:",
+    "categories": "الأقسام",
+    "myOrders": "طلباتي",
+    "language": "اللغة",
+    "logout": "تسجيل الخروج"
+  },
+  "ProductNotFound": {
+    "eyebrow": "404",
+    "title": "المنتج غير موجود",
+    "description": "ربما تمت إزالة هذا المنتج، أو لم يعد متاحاً، أو أن الرابط غير صحيح.",
+    "home": "العودة للرئيسية",
+    "browse": "تصفح الكاميرات"
+  }
+}

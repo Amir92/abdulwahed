@@ -118,7 +118,7 @@ export function NewArrivals() {
         ref={scrollRef}
         className="scrollbar-hide flex gap-3 overflow-x-auto pb-2"
       >
-        {newProducts.map((p) => (
+        {newProducts.map((p, idx) => (
           <div key={p.name} className="relative w-[180px] flex-shrink-0 sm:w-[200px]">
             <ProductCard
               name={p.name}
@@ -128,6 +128,7 @@ export function NewArrivals() {
               reviews={p.reviews}
               image={p.image}
               badge={p.badge}
+              sku={`newarrival-${idx}`}
             />
             <div className="mt-1 px-1">
               <span className="text-[10px] text-muted-foreground">Added {p.daysAgo} days ago</span>

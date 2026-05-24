@@ -4,7 +4,7 @@ import { useState } from "react"
 import { ChevronDown, ThumbsUp, MessageSquare, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-const questions = [
+const DEFAULT_QUESTIONS = [
   {
     id: 1,
     question: "Does this lens work with Canon EOS R7 in crop mode?",
@@ -57,15 +57,41 @@ const questions = [
   },
 ]
 
-export function QASection() {
-  const [expandedIds, setExpandedIds] = useState<number[]>([1])
+export type QAItem = {
+  id: number
+  question: string
+  answer: string
+  answeredBy: string
+  date: string
+  helpful: number
+  isOfficial: boolean
+}
+
+export type QASectionProps = {
+  /**
+   * When `undefined`, built-in demo Q&A is shown.
+   * When an array (possibly empty), that list is used as-is (PDP test API / v2 PDP).
+   */
+  items?: QAItem[]
+  title?: string
+  subtitle?: string
+}
+
+export function QASection(props: QASectionProps = {}) {
+  const { items: itemsProp, title, subtitle } = props
+  const useDefaultQuestions = itemsProp === undefined
+  const questions = useDefaultQuestions ? DEFAULT_QUESTIONS : itemsProp
+  const heading = title ?? "Questions & Answers"
+  const sub = subtitle ?? "Have a question? Search below or ask our team."
+
+  const [expandedIds, setExpandedIds] = useState<number[]>(() =>
+    questions.length > 0 ? [questions[0].id] : []
+  )
   const [searchQuery, setSearchQuery] = useState("")
   const [showAll, setShowAll] = useState(false)
 
   const toggleQuestion = (id: number) => {
-    setExpandedIds((prev) =>
-      prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
-    )
+    setExpandedIds((prev) => (prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]))
   }
 
   const filtered = questions.filter(
@@ -81,14 +107,10 @@ export function QASection() {
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-xl font-bold text-foreground">
-            Questions & Answers
-            <span className="ml-2 text-sm font-normal text-muted-foreground">
-              ({questions.length})
-            </span>
+            {heading}
+            <span className="ml-2 text-sm font-normal text-muted-foreground">({questions.length})</span>
           </h2>
-          <p className="text-sm text-muted-foreground">
-            Have a question? Search below or ask our team.
-          </p>
+          <p className="text-sm text-muted-foreground">{sub}</p>
         </div>
         <Button variant="outline" className="gap-2 rounded-lg">
           <MessageSquare className="h-4 w-4" /> Ask a Question
@@ -109,76 +131,70 @@ export function QASection() {
 
       {/* Questions List */}
       <div className="space-y-3">
-        {displayed.map((q) => (
-          <div
-            key={q.id}
-            className="overflow-hidden rounded-xl border border-border bg-card transition-all duration-200 hover:border-primary/20"
-          >
-            <button
-              onClick={() => toggleQuestion(q.id)}
-              className="flex w-full items-start gap-3 p-4 text-left"
+        {questions.length === 0 ? (
+          <p className="text-sm text-muted-foreground">No Q&A items in the product payload.</p>
+        ) : (
+          displayed.map((q) => (
+            <div
+              key={q.id}
+              className="overflow-hidden rounded-xl border border-border bg-card transition-all duration-200 hover:border-primary/20"
             >
-              <span className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-                Q
-              </span>
-              <p className="flex-1 text-sm font-medium text-foreground">
-                {q.question}
-              </p>
-              <ChevronDown
-                className={`h-4 w-4 flex-shrink-0 text-muted-foreground transition-transform duration-200 ${
-                  expandedIds.includes(q.id) ? "rotate-180" : ""
-                }`}
-              />
-            </button>
+              <button
+                onClick={() => toggleQuestion(q.id)}
+                className="flex w-full items-start gap-3 p-4 text-left"
+              >
+                <span className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+                  Q
+                </span>
+                <p className="flex-1 text-sm font-medium text-foreground">{q.question}</p>
+                <ChevronDown
+                  className={`h-4 w-4 flex-shrink-0 text-muted-foreground transition-transform duration-200 ${
+                    expandedIds.includes(q.id) ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
 
-            {expandedIds.includes(q.id) && (
-              <div className="border-t border-border bg-secondary/20 px-4 py-4">
-                <div className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-green-100 text-xs font-bold text-green-700 dark:bg-green-950/40 dark:text-green-400">
-                    A
-                  </span>
-                  <div className="flex-1">
-                    <p className="text-sm leading-relaxed text-muted-foreground">
-                      {q.answer}
-                    </p>
-                    <div className="mt-3 flex flex-wrap items-center gap-3">
-                      <span className="text-xs text-muted-foreground">
-                        By{" "}
-                        <span
-                          className={`font-medium ${q.isOfficial ? "text-primary" : "text-foreground"}`}
-                        >
-                          {q.answeredBy}
-                        </span>
-                        {q.isOfficial && (
-                          <span className="ml-1.5 inline-flex items-center rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
-                            Official
+              {expandedIds.includes(q.id) && (
+                <div className="border-t border-border bg-secondary/20 px-4 py-4">
+                  <div className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-green-100 text-xs font-bold text-green-700 dark:bg-green-950/40 dark:text-green-400">
+                      A
+                    </span>
+                    <div className="flex-1">
+                      <p className="text-sm leading-relaxed text-muted-foreground">{q.answer}</p>
+                      <div className="mt-3 flex flex-wrap items-center gap-3">
+                        <span className="text-xs text-muted-foreground">
+                          By{" "}
+                          <span
+                            className={`font-medium ${q.isOfficial ? "text-primary" : "text-foreground"}`}
+                          >
+                            {q.answeredBy}
                           </span>
-                        )}
-                      </span>
-                      <span className="text-xs text-muted-foreground">{q.date}</span>
-                      <button className="flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-primary">
-                        <ThumbsUp className="h-3 w-3" /> Helpful ({q.helpful})
-                      </button>
+                          {q.isOfficial && (
+                            <span className="ml-1.5 inline-flex items-center rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
+                              Official
+                            </span>
+                          )}
+                        </span>
+                        <span className="text-xs text-muted-foreground">{q.date}</span>
+                        <button className="flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-primary">
+                          <ThumbsUp className="h-3 w-3" /> Helpful ({q.helpful})
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            )}
-          </div>
-        ))}
+              )}
+            </div>
+          ))
+        )}
       </div>
 
       {filtered.length > 3 && (
         <div className="mt-4 text-center">
-          <Button
-            variant="outline"
-            onClick={() => setShowAll(!showAll)}
-            className="gap-1 rounded-lg"
-          >
+          <Button variant="outline" onClick={() => setShowAll(!showAll)} className="gap-1 rounded-lg">
             {showAll ? "Show Less" : `View All ${filtered.length} Questions`}
-            <ChevronDown
-              className={`h-4 w-4 transition-transform ${showAll ? "rotate-180" : ""}`}
-            />
+            <ChevronDown className={`h-4 w-4 transition-transform ${showAll ? "rotate-180" : ""}`} />
           </Button>
         </div>
       )}

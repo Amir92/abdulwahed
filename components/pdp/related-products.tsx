@@ -62,7 +62,7 @@ export function RelatedProducts({ products }: RelatedProductsProps) {
             className="w-[200px] flex-shrink-0 opacity-0 animate-slide-up"
             style={{ animationDelay: `${i * 0.08}s`, animationFillMode: "forwards" }}
           >
-            <ProductCard {...product} />
+            <ProductCard {...product} sku={String(product.id)} />
           </div>
         ))}
       </div>

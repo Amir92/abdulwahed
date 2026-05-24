@@ -7,12 +7,14 @@ interface BreadcrumbItem {
 
 interface BreadcrumbsProps {
   items: BreadcrumbItem[]
+  /** Root link for the home icon (e.g. `/en` when using locale-prefixed routes). Defaults to `/`. */
+  homeHref?: string
 }
 
-export function Breadcrumbs({ items }: BreadcrumbsProps) {
+export function Breadcrumbs({ items, homeHref = "/" }: BreadcrumbsProps) {
   return (
     <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm">
-      <a href="/" className="text-muted-foreground transition-colors hover:text-primary">
+      <a href={homeHref} className="text-muted-foreground transition-colors hover:text-primary">
         <Home className="h-4 w-4" />
         <span className="sr-only">Home</span>
       </a>

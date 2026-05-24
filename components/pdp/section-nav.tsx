@@ -2,7 +2,9 @@
 
 import { useState, useEffect, useRef } from "react"
 
-const sections = [
+export type SectionNavItem = { id: string; label: string }
+
+const DEFAULT_SECTIONS: SectionNavItem[] = [
   { id: "product-top", label: "Overview" },
   { id: "cross-sell", label: "Bundle" },
   { id: "description", label: "Description" },
@@ -15,7 +17,13 @@ const sections = [
   { id: "why-buy", label: "Why Us" },
 ]
 
-export function SectionNav() {
+export type SectionNavProps = {
+  /** When set (e.g. API PDP), only these anchors are shown — must match `id`s on the page. */
+  sections?: SectionNavItem[]
+}
+
+export function SectionNav({ sections: sectionsProp }: SectionNavProps = {}) {
+  const sections = sectionsProp ?? DEFAULT_SECTIONS
   const [visible, setVisible] = useState(false)
   const [activeSection, setActiveSection] = useState("product-top")
   const navRef = useRef<HTMLDivElement>(null)
@@ -39,7 +47,7 @@ export function SectionNav() {
     }
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+  }, [sections])
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id)

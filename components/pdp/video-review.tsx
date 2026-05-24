@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { Play, ExternalLink } from "lucide-react"
 
-const videos = [
+const DEFAULT_VIDEOS = [
   {
     id: 1,
     title: "Canon RF 24-70mm F2.8L IS USM - Full Review",
@@ -33,16 +33,44 @@ const videos = [
   },
 ]
 
-export function VideoReview() {
-  const [playingId, setPlayingId] = useState<number | null>(null)
+export type VideoReviewItem = {
+  id: string | number
+  title: string
+  channel: string
+  youtubeId: string
+  thumbnail: string
+  duration: string
+  views: string
+}
+
+export type VideoReviewProps = {
+  title?: string
+  subtitle?: string
+  /**
+   * When `undefined`, built-in demo clips are shown.
+   * When an array (possibly empty), that list is used as-is (PDP test API / v2 PDP).
+   */
+  videos?: VideoReviewItem[]
+}
+
+export function VideoReview(props: VideoReviewProps = {}) {
+  const {
+    title = "Video Reviews",
+    subtitle = "Watch expert reviews and hands-on videos of this lens",
+    videos: videosProp,
+  } = props
+  const useDefaultVideos = videosProp === undefined
+  const videos = useDefaultVideos ? DEFAULT_VIDEOS : videosProp
+  const [playingId, setPlayingId] = useState<string | number | null>(null)
 
   return (
     <section className="mt-12">
-      <h2 className="mb-2 text-xl font-bold text-foreground">Video Reviews</h2>
-      <p className="mb-6 text-sm text-muted-foreground">
-        Watch expert reviews and hands-on videos of this lens
-      </p>
+      <h2 className="mb-2 text-xl font-bold text-foreground">{title}</h2>
+      <p className="mb-6 text-sm text-muted-foreground">{subtitle}</p>
 
+      {videos.length === 0 ? (
+        <p className="text-sm text-muted-foreground">No video reviews in the product payload.</p>
+      ) : (
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {videos.map((video) => (
           <div
@@ -105,6 +133,7 @@ export function VideoReview() {
           </div>
         ))}
       </div>
+      )}
     </section>
   )
 }

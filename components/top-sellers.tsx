@@ -151,6 +151,7 @@ export function TopSellers() {
               reviews={p.reviews}
               image={p.image}
               badge={p.badge}
+              sku={`topseller-${p.rank}`}
             />
           </div>
         ))}
@@ -175,6 +176,7 @@ export function TopSellers() {
               reviews={p.reviews}
               image={p.image}
               badge={p.badge}
+              sku={`topseller-${p.rank}`}
             />
           </div>
         ))}

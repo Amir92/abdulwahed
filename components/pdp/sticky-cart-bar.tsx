@@ -3,10 +3,30 @@
 import { useState, useEffect } from "react"
 import { ShoppingCart, Check, Star } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { useAddToCart } from "@/components/cart/use-add-to-cart"
+import { Loader2 } from "lucide-react"
 
-export function StickyCartBar() {
+type StickyCartBarProps = {
+  sku: string
+  /** API PDP: drive labels from product JSON; omit for static demo copy. */
+  summary?: {
+    title: string
+    imageUrl?: string | null
+    price?: { amount: number; original_amount: number; currency: string } | null
+    ratingAverage?: number
+    inStockLabel?: string | null
+  }
+}
+
+function formatStickyPrice(amount: number, currency: string): string {
+  const formatted = amount.toLocaleString("en-SA", { maximumFractionDigits: 0 })
+  if (currency === "SAR") return `\u20c1 ${formatted}`
+  return `${formatted} ${currency}`
+}
+
+export function StickyCartBar({ sku, summary }: StickyCartBarProps) {
   const [visible, setVisible] = useState(false)
-  const [addedToCart, setAddedToCart] = useState(false)
+  const { pending, addedToCart, addToCart } = useAddToCart(sku)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,11 +35,6 @@ export function StickyCartBar() {
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
-
-  const handleAddToCart = () => {
-    setAddedToCart(true)
-    setTimeout(() => setAddedToCart(false), 2000)
-  }
 
   return (
     <div
@@ -31,23 +46,38 @@ export function StickyCartBar() {
         {/* Product Info */}
         <div className="flex items-center gap-3 overflow-hidden">
           <div className="h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg border border-border bg-white">
-            <img
-              src="https://images.unsplash.com/photo-1606986628192-e0ec4e6a1319?w=100&h=100&fit=crop"
-              alt="Canon RF 24-70mm"
-              className="h-full w-full object-contain p-1"
-              crossOrigin="anonymous"
-            />
+            {summary?.imageUrl ? (
+              <img
+                src={summary.imageUrl}
+                alt={summary.title}
+                className="h-full w-full object-contain p-1"
+                crossOrigin="anonymous"
+              />
+            ) : (
+              <div className="h-full w-full bg-muted" aria-hidden />
+            )}
           </div>
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-foreground">
-              Canon RF 24-70mm F2.8L IS USM
+              {summary?.title ?? "Canon RF 24-70mm F2.8L IS USM"}
             </p>
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-0.5">
-                <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
-                <span className="text-xs text-muted-foreground">4.9</span>
-              </div>
-              <span className="text-xs text-green-600 font-medium">In Stock</span>
+              {summary?.ratingAverage != null ? (
+                <div className="flex items-center gap-0.5">
+                  <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
+                  <span className="text-xs text-muted-foreground">{summary.ratingAverage.toFixed(1)}</span>
+                </div>
+              ) : !summary ? (
+                <div className="flex items-center gap-0.5">
+                  <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
+                  <span className="text-xs text-muted-foreground">4.9</span>
+                </div>
+              ) : null}
+              {summary?.inStockLabel ? (
+                <span className="text-xs font-medium text-green-600">{summary.inStockLabel}</span>
+              ) : !summary ? (
+                <span className="text-xs text-green-600 font-medium">In Stock</span>
+              ) : null}
             </div>
           </div>
         </div>
@@ -55,11 +85,27 @@ export function StickyCartBar() {
         {/* Price + Add to Cart */}
         <div className="flex items-center gap-4">
           <div className="hidden sm:block text-right">
-            <span className="text-lg font-bold text-foreground">&#x20C1; 8,499</span>
-            <span className="ml-2 text-sm text-muted-foreground line-through">&#x20C1; 9,499</span>
+            {summary?.price ? (
+              <>
+                <span className="text-lg font-bold text-foreground">
+                  {formatStickyPrice(summary.price.amount, summary.price.currency)}
+                </span>
+                {summary.price.original_amount > summary.price.amount ? (
+                  <span className="ml-2 text-sm text-muted-foreground line-through">
+                    {formatStickyPrice(summary.price.original_amount, summary.price.currency)}
+                  </span>
+                ) : null}
+              </>
+            ) : !summary ? (
+              <>
+                <span className="text-lg font-bold text-foreground">&#x20C1; 8,499</span>
+                <span className="ml-2 text-sm text-muted-foreground line-through">&#x20C1; 9,499</span>
+              </>
+            ) : null}
           </div>
           <Button
-            onClick={handleAddToCart}
+            onClick={() => addToCart(1)}
+            disabled={pending || !sku}
             size="lg"
             className={`whitespace-nowrap transition-all duration-300 ${
               addedToCart
@@ -67,7 +113,11 @@ export function StickyCartBar() {
                 : "bg-brand-gradient hover:opacity-90"
             }`}
           >
-            {addedToCart ? (
+            {pending ? (
+              <span className="flex items-center gap-2">
+                <Loader2 className="h-4 w-4 animate-spin" />
+              </span>
+            ) : addedToCart ? (
               <span className="flex items-center gap-2">
                 <Check className="h-4 w-4" /> Added
               </span>

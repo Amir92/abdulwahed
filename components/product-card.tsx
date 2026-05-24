@@ -1,7 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Heart, Star, Truck, ShoppingCart, Eye } from "lucide-react"
+import { isSkuWishlisted, toggleWishlistSkuInStorage } from "@/lib/wishlist/local-wishlist"
 
 interface ProductCardProps {
   name: string
@@ -14,6 +15,10 @@ interface ProductCardProps {
   expressDelivery?: boolean
   href?: string
   specs?: string[]
+  /** When set, heart saves to `localStorage.wishlist` (same key as legacy). */
+  sku?: string
+  category?: string
+  inStock?: boolean
 }
 
 export function ProductCard({
@@ -27,9 +32,33 @@ export function ProductCard({
   expressDelivery = true,
   href,
   specs,
+  sku,
+  category,
+  inStock = true,
 }: ProductCardProps) {
   const [isWishlisted, setIsWishlisted] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
+
+  useEffect(() => {
+    if (sku) setIsWishlisted(isSkuWishlisted(sku))
+  }, [sku])
+
+  const onWishlistClick = (e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    if (!sku) return
+    const next = toggleWishlistSkuInStorage(sku, {
+      name,
+      price,
+      originalPrice: originalPrice ?? price,
+      rating,
+      reviews,
+      image,
+      inStock,
+      category: category ?? "",
+    })
+    setIsWishlisted(next)
+  }
   
   const discount = originalPrice
     ? Math.round(((originalPrice - price) / originalPrice) * 100)
@@ -54,9 +83,14 @@ export function ProductCard({
 
       {/* Action Buttons */}
       <div className="absolute right-2 top-2 z-10 flex flex-col gap-2">
-        <button 
-          onClick={() => setIsWishlisted(!isWishlisted)}
+        <button
+          type="button"
+          onClick={onWishlistClick}
+          disabled={!sku}
+          title={sku ? (isWishlisted ? "Remove from wishlist" : "Save to wishlist") : "Wishlist needs product SKU"}
           className={`rounded-full p-2 shadow-md transition-all duration-300 ${
+            !sku ? "cursor-not-allowed opacity-40" : ""
+          } ${
             isWishlisted 
               ? 'bg-red-500 text-white scale-110' 
               : 'bg-white/90 text-foreground opacity-0 group-hover:opacity-100 hover:bg-white hover:scale-110'

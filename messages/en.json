@@ -1,0 +1,32 @@
+{
+  "LocaleSwitcher": {
+    "label": "Language",
+    "ar": "العربية",
+    "en": "English"
+  },
+  "Header": {
+    "searchPlaceholder": "Search products...",
+    "searchPlaceholderShort": "Search...",
+    "allCategories": "All Categories",
+    "recent": "Recent",
+    "trending": "Trending",
+    "account": "Account",
+    "myAccount": "My account",
+    "signIn": "Sign in",
+    "orders": "Orders",
+    "cart": "Cart",
+    "menu": "Menu",
+    "deliverTo": "Deliver to:",
+    "categories": "Categories",
+    "myOrders": "My Orders",
+    "language": "Language",
+    "logout": "Logout"
+  },
+  "ProductNotFound": {
+    "eyebrow": "404",
+    "title": "Product not found",
+    "description": "This product may have been removed, is no longer available, or the link is incorrect.",
+    "home": "Back to home",
+    "browse": "Browse cameras"
+  }
+}

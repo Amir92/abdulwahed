@@ -1,6 +1,6 @@
 import { Check } from "lucide-react"
 
-const compatibilityData = [
+const DEFAULT_COMPATIBILITY = [
   {
     category: "Full-Frame Mirrorless (RF Mount)",
     models: [
@@ -33,7 +33,18 @@ const compatibilityData = [
   },
 ]
 
-export function CompatibilitySection() {
+export type CompatibilityGroup = {
+  category: string
+  models: string[]
+}
+
+export type CompatibilitySectionProps = {
+  groups?: CompatibilityGroup[]
+}
+
+export function CompatibilitySection(props: CompatibilitySectionProps = {}) {
+  const { groups } = props
+  const compatibilityData = groups && groups.length > 0 ? groups : DEFAULT_COMPATIBILITY
   return (
     <div id="compatibility-full">
       <h2 className="text-xl font-bold text-foreground mb-6">Full Compatibility List</h2>

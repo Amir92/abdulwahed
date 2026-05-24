@@ -18,16 +18,33 @@ import {
   Users,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { useAddToCart } from "@/components/cart/use-add-to-cart"
+import { Loader2 } from "lucide-react"
 
-export function BuyBox() {
-  const [qty, setQty] = useState(1)
-  const [addedToCart, setAddedToCart] = useState(false)
+type BuyBoxProps = {
+  sku: string
+  maxQty?: number
+  /** When set, overrides the hard-coded demo price card (PDP test API / future v2 PDP). */
+  price?: {
+    amount: number
+    original_amount: number
+    currency: string
+    tax_label?: string | null
+    discount_amount?: number
+    discount_percentage?: number
+  } | null
+}
 
-
-  const handleAddToCart = () => {
-    setAddedToCart(true)
-    setTimeout(() => setAddedToCart(false), 2000)
+function formatMoney(amount: number, currency: string): string {
+  const formatted = amount.toLocaleString("en-SA", { maximumFractionDigits: 0 })
+  if (currency === "SAR") {
+    return `\u20c1 ${formatted}`
   }
+  return `${formatted} ${currency}`
+}
+
+export function BuyBox({ sku, maxQty = 99, price }: BuyBoxProps) {
+  const { qty, setQty, pending, addedToCart, error, addToCart } = useAddToCart(sku)
 
   return (
     <div className="sticky top-28 space-y-4">
@@ -36,13 +53,37 @@ export function BuyBox() {
         {/* Price */}
         <div className="mb-1">
           <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-bold text-foreground">&#x20C1; 8,499</span>
-            <span className="text-sm text-muted-foreground line-through">&#x20C1; 9,499</span>
+            {price ? (
+              <>
+                <span className="text-3xl font-bold text-foreground">
+                  {formatMoney(price.amount, price.currency)}
+                </span>
+                {price.original_amount > price.amount ? (
+                  <span className="text-sm text-muted-foreground line-through">
+                    {formatMoney(price.original_amount, price.currency)}
+                  </span>
+                ) : null}
+              </>
+            ) : (
+              <>
+                <span className="text-3xl font-bold text-foreground">&#x20C1; 8,499</span>
+                <span className="text-sm text-muted-foreground line-through">&#x20C1; 9,499</span>
+              </>
+            )}
           </div>
-          <span className="mt-1 inline-block rounded bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-600 dark:bg-red-950/50 dark:text-red-400">
-            Save &#x20C1; 1,000 (11%)
-          </span>
-          <p className="mt-1 text-xs text-muted-foreground">Inclusive of VAT</p>
+          {price?.discount_amount != null && price.discount_amount > 0 ? (
+            <span className="mt-1 inline-block rounded bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-600 dark:bg-red-950/50 dark:text-red-400">
+              Save {formatMoney(price.discount_amount, price.currency)}
+              {price.discount_percentage != null ? ` (${price.discount_percentage.toFixed(1)}%)` : ""}
+            </span>
+          ) : !price ? (
+            <span className="mt-1 inline-block rounded bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-600 dark:bg-red-950/50 dark:text-red-400">
+              Save &#x20C1; 1,000 (11%)
+            </span>
+          ) : null}
+          <p className="mt-1 text-xs text-muted-foreground">
+            {price?.tax_label?.trim() || "Inclusive of VAT"}
+          </p>
         </div>
 
         {/* Price History */}
@@ -110,7 +151,7 @@ export function BuyBox() {
                 {qty}
               </span>
               <button
-                onClick={() => setQty(Math.min(2, qty + 1))}
+                onClick={() => setQty(Math.min(maxQty, qty + 1))}
                 className="px-3 py-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               >
                 <Plus className="h-4 w-4" />
@@ -121,14 +162,19 @@ export function BuyBox() {
 
         {/* Add to Cart */}
         <Button
-          onClick={handleAddToCart}
+          onClick={() => addToCart()}
+          disabled={pending || !sku}
           className={`w-full py-6 text-base font-semibold transition-all duration-300 ${
             addedToCart
               ? "bg-green-600 hover:bg-green-700"
               : "bg-brand-gradient hover:opacity-90"
           }`}
         >
-          {addedToCart ? (
+          {pending ? (
+            <span className="flex items-center gap-2">
+              <Loader2 className="h-5 w-5 animate-spin" /> Adding…
+            </span>
+          ) : addedToCart ? (
             <span className="flex items-center gap-2">
               <Check className="h-5 w-5" /> Added to Cart
             </span>
@@ -138,6 +184,7 @@ export function BuyBox() {
             </span>
           )}
         </Button>
+        {error ? <p className="mt-2 text-xs text-destructive">{error}</p> : null}
       </div>
 
       {/* Payment Options - Tabby, Tamara & more */}
@@ -150,7 +197,12 @@ export function BuyBox() {
             </div>
             <div className="flex-1">
               <p className="text-sm font-medium text-foreground">
-                4 payments of <span className="font-bold">&#x20C1; 2,124.75</span>
+                4 payments of{" "}
+                <span className="font-bold">
+                  {price
+                    ? formatMoney(price.amount / 4, price.currency)
+                    : "\u20c1 2,124.75"}
+                </span>
               </p>
               <p className="text-xs text-muted-foreground">No interest. No fees.</p>
             </div>
@@ -163,7 +215,11 @@ export function BuyBox() {
               <p className="text-sm font-medium text-foreground">
                 Split in <span className="font-bold">3 payments</span>
               </p>
-              <p className="text-xs text-muted-foreground">&#x20C1; 2,833 / month. 0% interest.</p>
+              <p className="text-xs text-muted-foreground">
+                {price
+                  ? `${formatMoney(price.amount / 3, price.currency)} / month. 0% interest.`
+                  : "\u20c1 2,833 / month. 0% interest."}
+              </p>
             </div>
           </div>
           <hr className="border-border" />

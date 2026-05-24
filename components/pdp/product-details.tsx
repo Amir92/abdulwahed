@@ -47,7 +47,15 @@ const specs = [
   { label: "Warranty", value: "3 Years Official Canon Warranty" },
 ]
 
-export function ProductDetails() {
+export type ProductDetailsProps = {
+  /** When set, replaces the demo product title in the main heading. */
+  headline?: string
+  /** Optional line under the title (e.g. API SKU). */
+  skuNote?: string
+}
+
+export function ProductDetails(props: ProductDetailsProps = {}) {
+  const { headline, skuNote } = props
   const [showAllSpecs, setShowAllSpecs] = useState(false)
   const [couponCopied, setCouponCopied] = useState(false)
   const [countdown, setCountdown] = useState({ days: 2, hours: 14, mins: 32, secs: 15 })
@@ -84,8 +92,12 @@ export function ProductDetails() {
 
       {/* Title */}
       <h1 className="text-xl font-bold leading-snug text-foreground lg:text-2xl text-balance">
-        Canon RF 24-70mm F2.8L IS USM Lens - Professional L-Series Standard Zoom Lens
+        {headline ??
+          "Canon RF 24-70mm F2.8L IS USM Lens - Professional L-Series Standard Zoom Lens"}
       </h1>
+      {skuNote ? (
+        <p className="mt-1 text-xs text-muted-foreground">{skuNote}</p>
+      ) : null}
 
       {/* Rating */}
       <div className="flex flex-wrap items-center gap-3">

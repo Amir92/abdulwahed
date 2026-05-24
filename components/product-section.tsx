@@ -47,7 +47,7 @@ export function ProductSection({ title, products }: ProductSectionProps) {
             className="flex-shrink-0"
             style={{ width: 'calc((100vw - 2rem - 1.5rem) / 2.3)' }}
           >
-            <ProductCard {...product} />
+            <ProductCard {...product} sku={String(product.id)} />
           </div>
         ))}
       </div>
@@ -60,7 +60,7 @@ export function ProductSection({ title, products }: ProductSectionProps) {
             className="opacity-0 animate-slide-up"
             style={{ animationDelay: `${index * 0.05}s`, animationFillMode: 'forwards' }}
           >
-            <ProductCard {...product} />
+            <ProductCard {...product} sku={String(product.id)} />
           </div>
         ))}
       </div>

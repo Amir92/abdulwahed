@@ -2,7 +2,10 @@ import React from "react"
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { getCartBadgeAction } from '@/app/actions/cart'
+import { CartSessionProvider } from '@/components/cart/cart-session-provider'
 import { ThemeSwitcher } from '@/components/theme-switcher'
+import { readCustomerProfile } from '@/lib/session/read-customer-profile'
 import './globals.css'
 
 const _geist = Geist({ subsets: ["latin"] });
@@ -38,15 +41,22 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const [{ count: initialCartCount }, customer] = await Promise.all([
+    getCartBadgeAction(),
+    readCustomerProfile(),
+  ])
+
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <body className={`font-sans antialiased min-h-screen`} style={{ paddingLeft: 'env(safe-area-inset-left)', paddingRight: 'env(safe-area-inset-right)', paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
-        {children}
+        <CartSessionProvider initialCartCount={initialCartCount} customer={customer}>
+          {children}
+        </CartSessionProvider>
         <ThemeSwitcher />
         <Analytics />
       </body>
