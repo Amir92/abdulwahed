@@ -7,7 +7,7 @@ export type HomeCategoryTile = {
   imageClassName?: string;
 };
 
-export type HomeCategoryIconSet = "legacy" | "teal" | "genai";
+export type HomeCategoryIconSet = "legacy" | "teal" | "genai" | "v4";
 
 export function buildHomeCategoryTiles(
   hrefs: CategoryHrefs,
@@ -33,6 +33,47 @@ export function buildHomeCategoryTiles(
       { name: "Air Fryer", image: "/images/home/cat-airfryer.jpg", href: hrefs.smallAppliances },
       { name: "Home Lighting", image: "/images/home/cat-lighting.jpg", href: hrefs.lighting },
       { name: "Garment Care", image: "/images/home/cat-garment.jpg", href: hrefs.smallAppliances },
+    ];
+  }
+
+  if (iconSet === "v4") {
+    return [
+      { name: "Cameras", image: "/images/home/cat-v4/cameras.png", href: hrefs.photography },
+      {
+        name: "Coffee Machines",
+        image: "/images/home/cat-v4/coffee.png",
+        href: hrefs.coffeeMakersGrinders,
+      },
+      {
+        name: "Vacuum Cleaners",
+        image: "/images/home/cat-v4/vacuum.png",
+        href: hrefs.floorCare,
+      },
+      { name: "Personal Care", image: "/images/home/cat-v4/personal-care.png", href: hrefs.personalCare },
+      { name: "Gaming & Acc", image: "/images/home/cat-v4/gaming.png", href: hrefs.gaming },
+      {
+        name: "Hand Blender",
+        image: "/images/home/cat-v4/hand-blender.png",
+        href: hrefs.smallAppliances,
+      },
+      {
+        name: "Kitchen Machine",
+        image: "/images/home/cat-v4/kitchen-machine.png",
+        href: hrefs.smallAppliances,
+      },
+      { name: "Air Fryer", image: "/images/home/cat-v4/air-fryer.png", href: hrefs.smallAppliances },
+      { name: "Home Lighting", image: "/images/home/cat-v4/lighting.png", href: hrefs.lighting },
+      {
+        name: "Garment Care",
+        image: "/images/home/cat-v4/garment-care.png",
+        href: hrefs.smallAppliances,
+      },
+      { name: "Microwave", image: "/images/home/cat-v4/microwave.png", href: hrefs.smallAppliances },
+      {
+        name: "Sandwich Maker",
+        image: "/images/home/cat-v4/sandwich-maker.png",
+        href: hrefs.smallAppliances,
+      },
     ];
   }
 

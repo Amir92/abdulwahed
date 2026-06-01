@@ -36,9 +36,28 @@ export function HomeV5({ categoryHrefs }: HomeV5Props) {
 
       <main className="mx-auto max-w-[1440px] px-4 py-4 lg:px-6">
         <Hero categoryHrefs={categoryHrefs} />
-        <CategoryGrid categoryHrefs={categoryHrefs} iconSet="genai" />
-        <HomePromoGrid categoryHrefs={categoryHrefs} />
+        <CategoryGrid categoryHrefs={categoryHrefs} iconSet="v4" />
         <FlashDeals />
+        <HomePromoGrid
+          categoryHrefs={categoryHrefs}
+          equalColumns={{
+            left: {
+              href: categoryHrefs.photography,
+              image: "/images/home/banner-promo-cameras-v3.jpg",
+              imageAlt: "Capture Beyond Reality — Canon precision, power, perfection",
+            },
+            center: {
+              href: categoryHrefs.personalCare,
+              image: "/images/home/banner-promo-personal-care-v3.jpg",
+              imageAlt: "Personal Care — Care for you, every day",
+            },
+            right: {
+              href: categoryHrefs.coffeeMakersGrinders,
+              image: "/images/home/banner-promo-delonghi-v3.jpg",
+              imageAlt: "De'Longhi coffee machines — Better coffee, every day",
+            },
+          }}
+        />
         <TopSellers />
         <ProductSection title="Cameras & Photography" products={cameraProducts} />
         <PromoBanner

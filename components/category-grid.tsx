@@ -183,7 +183,7 @@ function CategoryNavControls({
 type CategoryGridProps = {
   /** Resolved from `GET /api/categories` on the server (`slug` per `magento_id`). */
   categoryHrefs: CategoryHrefs;
-  /** V1 uses `teal` icons; V2–V5 use `genai` gradient product shots. */
+  /** V1 uses `teal`; V2–V3 use `genai`; V4–V5 use `v4` blue product shots. */
   iconSet?: HomeCategoryIconSet;
 };
 

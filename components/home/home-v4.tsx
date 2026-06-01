@@ -36,8 +36,37 @@ export function HomeV4({ categoryHrefs }: HomeV4Props) {
 
       <main className="mx-auto max-w-[1440px] px-4 py-4 lg:px-6">
         <Hero categoryHrefs={categoryHrefs} />
-        <CategoryGrid categoryHrefs={categoryHrefs} iconSet="genai" />
-        <HomePromoGrid categoryHrefs={categoryHrefs} />
+        <CategoryGrid categoryHrefs={categoryHrefs} iconSet="v4" />
+        <HomePromoGrid
+          categoryHrefs={categoryHrefs}
+          leftBanner={{
+            image: "/images/home/banner-upgrade-home-v2.png",
+            imageAlt: "Upgrade your home — Premium kitchen essentials",
+          }}
+          centerTopBanner={{
+            href: categoryHrefs.floorCare,
+            image: "/images/home/banner-promo-dyson-v2.jpg",
+            imageAlt: "Dyson V15 and Airwrap — Powerful. Intelligent. Engineered for life.",
+            aspectRatio: "1024 / 337",
+          }}
+          centerBottomLeftBanner={{
+            href: categoryHrefs.photography,
+            image: "/images/home/banner-promo-cameras-v4-mosaic.jpg",
+            imageAlt: "Capture Beyond Reality — Canon precision, power, perfection",
+            aspectRatio: "524 / 1024",
+          }}
+          centerBottomRightBanner={{
+            href: categoryHrefs.personalCare,
+            image: "/images/home/banner-promo-personal-care-v4-mosaic.jpg",
+            imageAlt: "Personal Care — Care for you, every day",
+            aspectRatio: "524 / 1024",
+          }}
+          rightBanner={{
+            image: "/images/home/banner-promo-delonghi-v4-mosaic.jpg",
+            imageAlt: "De'Longhi coffee machines — Better coffee, every day",
+            aspectRatio: "308 / 526",
+          }}
+        />
         <FlashDeals />
         <TopSellers />
         <ProductSection title="Cameras & Photography" products={cameraProducts} />

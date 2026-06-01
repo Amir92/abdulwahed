@@ -39,9 +39,22 @@ export function HomeV3({ categoryHrefs }: HomeV3Props) {
         <CategoryGrid categoryHrefs={categoryHrefs} iconSet="genai" />
         <HomePromoGrid
           categoryHrefs={categoryHrefs}
-          leftBanner={{
-            image: "/images/home/banner-upgrade-home-v3.png",
-            imageAlt: "Upgrade your home — Premium kitchen essentials",
+          equalColumns={{
+            left: {
+              href: categoryHrefs.photography,
+              image: "/images/home/banner-promo-cameras-v3.jpg",
+              imageAlt: "Capture Beyond Reality — Canon precision, power, perfection",
+            },
+            center: {
+              href: categoryHrefs.personalCare,
+              image: "/images/home/banner-promo-personal-care-v3.jpg",
+              imageAlt: "Personal Care — Care for you, every day",
+            },
+            right: {
+              href: categoryHrefs.coffeeMakersGrinders,
+              image: "/images/home/banner-promo-delonghi-v3.jpg",
+              imageAlt: "De'Longhi coffee machines — Better coffee, every day",
+            },
           }}
         />
         <FlashDeals />

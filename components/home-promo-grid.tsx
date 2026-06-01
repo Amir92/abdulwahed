@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
 import type { CategoryHrefs } from "@/lib/catalog/category-hrefs-types";
+import { cn } from "@/lib/utils";
 
 type CompactPromoProps = {
   href: string;
@@ -102,15 +103,28 @@ function CompactCreativeBannerTile({
   href,
   image,
   imageAlt,
+  aspectRatio,
 }: {
   href: string;
   image: string;
   imageAlt: string;
+  /** Match image aspect ratio on mobile so object-cover does not crop copy. */
+  aspectRatio?: string;
 }) {
+  const mobileAspectClass =
+    aspectRatio === "524 / 1024"
+      ? "max-md:aspect-[524/1024]"
+      : aspectRatio === "308 / 526"
+        ? "max-md:aspect-[308/526]"
+        : undefined;
+
   return (
     <Link
       href={href}
-      className="group relative flex min-h-[148px] overflow-hidden rounded-2xl border border-border/60 shadow-sm transition-all hover:shadow-md md:min-h-0 md:h-full"
+      className={cn(
+        "group relative flex min-h-[148px] overflow-hidden rounded-2xl border border-border/60 shadow-sm transition-all hover:shadow-md md:aspect-auto md:min-h-0 md:h-full",
+        mobileAspectClass
+      )}
     >
       <Image
         src={image}
@@ -141,11 +155,13 @@ function CenterPromoColumn({
     href?: string;
     image: string;
     imageAlt: string;
+    aspectRatio?: string;
   };
   centerBottomRightBanner?: {
     href?: string;
     image: string;
     imageAlt: string;
+    aspectRatio?: string;
   };
 }) {
   const centerTop = {
@@ -160,6 +176,7 @@ function CenterPromoColumn({
     imageAlt:
       centerBottomLeftBanner?.imageAlt ??
       "Capture. Create. Inspire. — Premium photography equipment",
+    aspectRatio: centerBottomLeftBanner?.aspectRatio ?? "524 / 1024",
   };
   const centerBottomRight = {
     href: centerBottomRightBanner?.href ?? categoryHrefs.phonesPersonalAudio,
@@ -167,6 +184,7 @@ function CenterPromoColumn({
     imageAlt:
       centerBottomRightBanner?.imageAlt ??
       "Buy phones — Latest models, best prices, unbeatable performance",
+    aspectRatio: centerBottomRightBanner?.aspectRatio ?? "524 / 1024",
   };
 
   return (
@@ -182,11 +200,13 @@ function CenterPromoColumn({
           href={centerBottomLeft.href}
           image={centerBottomLeft.image}
           imageAlt={centerBottomLeft.imageAlt}
+          aspectRatio={centerBottomLeft.aspectRatio}
         />
         <CompactCreativeBannerTile
           href={centerBottomRight.href}
           image={centerBottomRight.image}
           imageAlt={centerBottomRight.imageAlt}
+          aspectRatio={centerBottomRight.aspectRatio}
         />
       </div>
     </div>
@@ -224,8 +244,20 @@ function CreativeBannerTile({
 }
 
 
+type PromoBannerSlot = {
+  href?: string;
+  image: string;
+  imageAlt: string;
+};
+
 type HomePromoGridProps = {
   categoryHrefs: CategoryHrefs;
+  /** Three equal columns — left, center, right (replaces mosaic layout). */
+  equalColumns?: {
+    left: PromoBannerSlot;
+    center: PromoBannerSlot;
+    right: PromoBannerSlot;
+  };
   /** Override left masonry tile (defaults to kitchen upgrade banner). */
   leftBanner?: {
     href?: string;
@@ -244,27 +276,84 @@ type HomePromoGridProps = {
     href?: string;
     image: string;
     imageAlt: string;
+    aspectRatio?: string;
   };
   /** Override center column bottom-right tile (defaults to phones banner). */
   centerBottomRightBanner?: {
     href?: string;
     image: string;
     imageAlt: string;
+    aspectRatio?: string;
+  };
+  /** Override right masonry tile (defaults to De'Longhi banner). */
+  rightBanner?: {
+    href?: string;
+    image: string;
+    imageAlt: string;
+    aspectRatio?: string;
   };
 };
+
+function EqualColumnsPromoGrid({
+  categoryHrefs,
+  equalColumns,
+}: {
+  categoryHrefs: CategoryHrefs;
+  equalColumns: NonNullable<HomePromoGridProps["equalColumns"]>;
+}) {
+  const columns = [
+    equalColumns.left,
+    equalColumns.center,
+    equalColumns.right,
+  ] as const;
+
+  const defaultHrefs = [
+    categoryHrefs.photography,
+    categoryHrefs.personalCare,
+    categoryHrefs.coffeeMakersGrinders,
+  ] as const;
+
+  return (
+    <section className="py-4 md:py-5" aria-label="Featured promotions">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:min-h-[520px]">
+        {columns.map((column, index) => (
+          <CreativeBannerTile
+            key={column.image}
+            className="aspect-[897/1024] min-h-0 md:aspect-auto md:h-full md:min-h-0"
+            href={column.href ?? defaultHrefs[index]}
+            image={column.image}
+            imageAlt={column.imageAlt}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
 
 /** Walmart-inspired promo mosaic — placed above Flash Deals on the homepage. */
 export function HomePromoGrid({
   categoryHrefs,
+  equalColumns,
   leftBanner,
   centerTopBanner,
   centerBottomLeftBanner,
   centerBottomRightBanner,
+  rightBanner,
 }: HomePromoGridProps) {
+  if (equalColumns) {
+    return <EqualColumnsPromoGrid categoryHrefs={categoryHrefs} equalColumns={equalColumns} />;
+  }
+
   const left = {
     href: leftBanner?.href ?? categoryHrefs.smallAppliances,
     image: leftBanner?.image ?? "/images/home/banner-home-kitchen.png",
     imageAlt: leftBanner?.imageAlt ?? "Upgrade your home — Premium appliances, up to 40% off",
+  };
+  const right = {
+    href: rightBanner?.href ?? categoryHrefs.coffeeMakersGrinders,
+    image: rightBanner?.image ?? "/images/home/banner-promo-delonghi.png",
+    imageAlt: rightBanner?.imageAlt ?? "De'Longhi coffee machines — Better coffee, every day",
+    aspectRatio: rightBanner?.aspectRatio ?? "308 / 526",
   };
 
   return (
@@ -285,10 +374,10 @@ export function HomePromoGrid({
         />
 
         <CreativeBannerTile
-          className="md:col-span-3 md:row-span-2 md:min-h-0"
-          href={categoryHrefs.coffeeMakersGrinders}
-          image="/images/home/banner-promo-delonghi.png"
-          imageAlt="De'Longhi coffee machines — Better coffee, every day"
+          className="aspect-[308/526] min-h-0 md:aspect-auto md:col-span-3 md:row-span-2 md:h-full md:min-h-0"
+          href={right.href}
+          image={right.image}
+          imageAlt={right.imageAlt}
         />
       </div>
 
